@@ -1,0 +1,16 @@
+{
+  "name": "gogium",
+  "version": "0.2.0",
+  "private": true,
+  "description": "Chrome extension gợi ý bình luận tiếng Việt theo xưng hô và dịp.",
+  "type": "module",
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "test": "node --test \"test/**/*.test.js\"",
+    "serve": "node scripts/serve.mjs",
+    "icons": "node scripts/make-icons.mjs",
+    "check": "node scripts/check-manifest.mjs"
+  }
+}

@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Gõ Giùm · trang thử</title>
+  <style>
+    body { font-family: system-ui, "Segoe UI", sans-serif; max-width: 640px; margin: 24px auto; padding: 0 16px 400px; color: #1c1e21; background: #f0f2f5; }
+    h1 { font-size: 20px; }
+    .note { color: #65676b; font-size: 14px; }
+    [role="article"] { background: #fff; border-radius: 12px; padding: 16px; margin: 0 0 24px; }
+    h3 { margin: 0 0 6px; font-size: 15px; }
+    h3 a { color: inherit; text-decoration: none; }
+    .comment { background: #f0f2f5; border-radius: 12px; padding: 6px 10px; margin: 6px 0; font-size: 14px; }
+    [role="textbox"] { min-height: 36px; border-radius: 18px; background: #f0f2f5; padding: 8px 14px; outline: none; font-size: 15px; margin-top: 10px; }
+    [role="textbox"] p { margin: 0; }
+    pre { background: #f7f7f8; padding: 8px; border-radius: 8px; font-size: 12px; white-space: pre-wrap; min-height: 1em; }
+  </style>
+</head>
+<body>
+  <h1>Gõ Giùm · trang thử</h1>
+  <p class="note">Trang giả lập một bài Facebook với ô bình luận Lexical. AI được thay bằng dữ liệu mẫu (không gọi mạng, không cần key). Bấm vào ô bình luận rồi bấm ✨.</p>
+
+  <div role="article">
+    <h3><a href="https://www.facebook.com/thu.ba.demo">Thu Ba</a></h3>
+    <div data-ad-rendering-role="story_message"><div dir="auto">Hôm nay con gái út nhà mình chính thức lên xe hoa rồi mọi người ơi! Cảm ơn cả nhà đã đến chung vui.</div></div>
+    <div role="article" class="comment"><a href="/someone">Người A</a><div dir="auto">Chúc mừng hai bạn trẻ nha!</div></div>
+    <div id="lexical-box" contenteditable="true" role="textbox" aria-label="Viết bình luận"></div>
+    <pre id="lexical-state" aria-live="polite"></pre>
+    <ol id="posted-comments" aria-label="Bình luận đã gửi"></ol>
+  </div>
+
+  <script type="module">
+    import { createEditor, $getRoot, KEY_ENTER_COMMAND, COMMAND_PRIORITY_HIGH } from 'https://esm.sh/lexical@0.17.1';
+    import { registerPlainText } from 'https://esm.sh/@lexical/plain-text@0.17.1?deps=lexical@0.17.1';
+    import { start } from '../src/content/main.js';
+    import { createFakeBridge } from './fake-bridge.js';
+
+    const editor = createEditor({ namespace: 'gogium-test', onError: (error) => console.error(error) });
+    editor.setRootElement(document.getElementById('lexical-box'));
+    registerPlainText(editor);
+
+    const stateView = document.getElementById('lexical-state');
+    editor.registerUpdateListener(({ editorState }) => {
+      editorState.read(() => {
+        stateView.textContent = $getRoot().getTextContent();
+      });
+    });
+
+    // Like Facebook: Enter posts the comment and clears the box; Shift+Enter is a new line.
+    const posted = document.getElementById('posted-comments');
+    editor.registerCommand(KEY_ENTER_COMMAND, (event) => {
+      if (event?.shiftKey) return false;
+      event?.preventDefault();
+      const text = editor.getEditorState().read(() => $getRoot().getTextContent()).trim();
+      if (!text) return true;
+      const item = document.createElement('li');
+      item.textContent = text;
+      posted.append(item);
+      editor.update(() => $getRoot().clear());
+      return true;
+    }, COMMAND_PRIORITY_HIGH);
+
+    start({ bridge: createFakeBridge() });
+  </script>
+</body>
+</html>
