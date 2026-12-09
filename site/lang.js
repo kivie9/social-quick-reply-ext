@@ -17,6 +17,10 @@
     }
     document.documentElement.lang = lang;
     document.title = lang === 'en' ? 'Privacy policy | Gõ Giùm' : 'Chính sách quyền riêng tư | Gõ Giùm';
+    const desc = document.querySelector('meta[name="description"]');
+    if (desc) desc.content = lang === 'en'
+      ? 'What Gõ Giùm reads, where it sends it and where it stores it. No server of our own, no analytics, no ads.'
+      : 'Gõ Giùm đọc gì, gửi đi đâu và lưu ở đâu. Không máy chủ riêng, không analytics, không quảng cáo.';
     if (remember) { try { localStorage.setItem(KEY, lang); } catch { /* ignore */ } }
     if (history.replaceState) history.replaceState(null, '', `#${lang}`);
     if (scroll) window.scrollTo({ top: 0 });
