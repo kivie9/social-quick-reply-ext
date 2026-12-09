@@ -111,7 +111,7 @@ Gõ Giùm suggests Vietnamese comments on Facebook, Threads and X with the right
 | Ô quảng cáo nhỏ | 440×280 PNG/JPEG | Không, nhưng nên có |
 | Ô quảng cáo lớn | 1400×560 | Không |
 
-Bộ 5 ảnh đề xuất, chụp ở cửa sổ Chrome 1280×800:
+Bộ 5 ảnh 1280×800 đã tạo sẵn trong `store/screenshots/` bằng `node dev/make-store-shots.mjs` (cần `npm run serve` đang chạy). Ảnh dùng giao diện thật của tiện ích trên trang giả lập với người và nội dung bịa, không có dữ liệu người thật. Bộ ảnh gồm: gợi ý dịp cưới, giao diện tối, chia buồn, tab Tùy chỉnh và trang cài đặt. Nếu muốn ảnh trên Facebook thật, dùng bộ đề xuất dưới đây:
 
 1. Khung ✨ mở dưới một bài chúc mừng cưới, tab Kiểu nói chuyện, 3 câu gợi ý.
 2. Tab Tùy chỉnh với các ô quan hệ, dịp, giọng.
