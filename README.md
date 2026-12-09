@@ -21,8 +21,6 @@ Gõ Giùm là tiện ích Chrome (Manifest V3) gợi ý bình luận tiếng Vi�
 
 | Tài liệu | Nội dung |
 | --- | --- |
-| [Nghiên cứu](docs/nghien-cuu.md) | Khảo sát đối thủ, xưng hô tiếng Việt, lựa chọn AI, chính sách |
-| [Kế hoạch bước 1](docs/ke-hoach-buoc-1.md) | Thử nghiệm chèn chữ vào ô bình luận |
 | [Chính sách quyền riêng tư](docs/privacy-policy.md) | Dữ liệu được đọc, gửi và lưu |
 | [Hướng dẫn đưa lên Chrome Web Store](docs/huong-dan-len-store.md) | Quy trình đóng gói và gửi duyệt |
 
