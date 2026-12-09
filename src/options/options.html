@@ -25,6 +25,7 @@
         <p class="nav-group">Cách viết</p>
         <a href="#templates" data-page="templates"><span class="nav-label">Kiểu nói chuyện</span><span class="nav-count" id="nav-templates-count"></span></a>
         <a href="#people" data-page="people"><span class="nav-label">Người quen</span><span class="nav-count" id="nav-people-count"></span></a>
+        <a href="#prompt" data-page="prompt"><span class="nav-label">Prompt</span></a>
         <a href="#catalog" data-page="catalog"><span class="nav-label">Danh mục</span></a>
         <p class="nav-group">Khung &amp; dữ liệu</p>
         <a href="#panel" data-page="panel"><span class="nav-label">Khung ✨</span></a>
@@ -259,6 +260,50 @@
         <div id="catalog-root" class="catalog-root"></div>
       </section>
 
+      <!-- ---------- 4b. prompt ---------- -->
+      <section class="page" id="page-prompt" data-page="prompt" aria-labelledby="prompt-title" hidden>
+        <header class="page-head">
+          <p class="eyebrow">Cách viết</p>
+          <h1 id="prompt-title">Prompt</h1>
+          <p>Nội dung Gõ Giùm gửi cho AI mỗi lần viết. Sửa phần quy tắc viết theo ý bạn; thay đổi tự lưu.</p>
+        </header>
+
+        <div class="card">
+          <h2>Cách AI viết</h2>
+          <div class="grid">
+            <label class="field">Độ dài mặc định cho các kiểu nói chuyện <select id="pref-length"></select></label>
+            <label class="field" id="pref-chars-field" hidden>Số ký tự mong muốn <input type="number" id="pref-chars" min="20" max="800" step="10" inputmode="numeric"></label>
+          </div>
+          <p class="muted">Tab Tùy chỉnh trong khung ✨ có chọn độ dài riêng.</p>
+          <label class="field">Dặn thêm AI (prompt riêng của bạn)
+            <textarea id="pref-prompt" rows="4" maxlength="800" placeholder="Không dùng từ &quot;nhé&quot;. Thêm một câu hỏi ngắn ở cuối. Viết kiểu người Sài Gòn."></textarea>
+          </label>
+          <p class="muted">Được thêm vào mọi yêu cầu gửi tới AI, cho cả kiểu nói chuyện lẫn tab Tùy chỉnh. AI vẫn giữ đúng cặp xưng hô đã chọn. <span id="pref-prompt-count"></span></p>
+          <p class="status" id="pref-status" role="status"></p>
+        </div>
+
+        <div class="card" id="prompt-card">
+          <h2>Prompt gửi cho AI</h2>
+          <p class="muted">Nội dung Gõ Giùm gửi cho AI mỗi lần viết, dựng từ các cài đặt hiện tại và kiểu nói chuyện chọn bên dưới. Phần trong ngoặc vuông được thay bằng nội dung thật của bài. Kiểu nói chuyện có thiết lập đọc bình luận riêng thì phần bình luận khác với bản xem này.</p>
+          <label class="field">Kiểu nói chuyện dùng để xem <select id="prompt-template"></select></label>
+          <h3>Quy tắc viết (sửa được)</h3>
+          <p class="muted">Đây là phần dặn AI cách viết. Sửa tự do bằng lời của bạn. Chỗ nào cần giá trị thay đổi theo từng lần viết (số phương án, cách gọi người nhận…), bấm nút biến bên dưới để chèn: biến hiện dạng <code>{ten_bien}</code> và được thay bằng giá trị thật khi gửi đi.</p>
+          <textarea class="prompt-edit" id="prompt-sys-edit" rows="9" spellcheck="false" aria-label="Quy tắc viết gửi cho AI"></textarea>
+          <div class="var-chips" id="prompt-vars" role="group" aria-label="Chèn biến vào quy tắc"></div>
+          <div class="prompt-edit-bar">
+            <button type="button" class="btn small ghost" id="prompt-sys-reset">Khôi phục mặc định</button>
+            <span class="muted" id="prompt-sys-count"></span>
+            <span class="status" id="prompt-sys-status" role="status"></span>
+          </div>
+          <h3>Phần cố định (không sửa được)</h3>
+          <p class="muted">Gõ Giùm luôn thêm 3 phần sau vào cuối quy tắc của bạn, để tiện ích không hỏng dù bạn sửa gì: <strong>cặp xưng hô</strong> của kiểu nói chuyện đang dùng, <strong>lời dặn không làm theo chỉ dẫn nằm trong bài viết</strong>, và <strong>định dạng trả lời JSON</strong> kèm danh sách mã dịp.</p>
+          <h3>Bản AI nhận (chỉ thị hệ thống)</h3>
+          <pre class="prompt-box" id="prompt-system" tabindex="0"></pre>
+          <h3>Yêu cầu theo từng bài (tự dựng, không sửa)</h3>
+          <pre class="prompt-box" id="prompt-user" tabindex="0"></pre>
+        </div>
+      </section>
+
       <!-- ---------- panel ✨ ---------- -->
       <section class="page cols" id="page-panel" data-page="panel" aria-labelledby="panel-title" hidden>
         <header class="page-head">
@@ -300,46 +345,11 @@
         </div>
 
         <div class="card">
-          <h2>Cách AI viết</h2>
-          <div class="grid">
-            <label class="field">Độ dài mặc định cho các kiểu nói chuyện <select id="pref-length"></select></label>
-            <label class="field" id="pref-chars-field" hidden>Số ký tự mong muốn <input type="number" id="pref-chars" min="20" max="800" step="10" inputmode="numeric"></label>
-          </div>
-          <p class="muted">Tab Tùy chỉnh trong khung ✨ có chọn độ dài riêng.</p>
-          <label class="field">Dặn thêm AI (prompt riêng của bạn)
-            <textarea id="pref-prompt" rows="4" maxlength="800" placeholder="Không dùng từ &quot;nhé&quot;. Thêm một câu hỏi ngắn ở cuối. Viết kiểu người Sài Gòn."></textarea>
-          </label>
-          <p class="muted">Được thêm vào mọi yêu cầu gửi tới AI, cho cả kiểu nói chuyện lẫn tab Tùy chỉnh. AI vẫn giữ đúng cặp xưng hô đã chọn. <span id="pref-prompt-count"></span></p>
-          <p class="status" id="pref-status" role="status"></p>
-        </div>
-
-        <div class="card">
           <fieldset class="theme-field">
             <legend><h2>Giao diện của khung ✨ trên Facebook, Threads, X</h2></legend>
             <p class="muted">Chỉ đổi diện mạo của khung gợi ý hiện cạnh ô bình luận, <strong>không đổi trang cài đặt này</strong>. Hình dưới là bản thu nhỏ của khung. Cũng đổi được bằng nút bảng màu ngay trong khung ✨.</p>
             <div class="theme-grid" id="theme-grid"></div>
           </fieldset>
-        </div>
-
-        <div class="card" id="prompt-card">
-          <h2>Prompt gửi cho AI</h2>
-          <p class="muted">Nội dung Gõ Giùm gửi cho AI mỗi lần viết, dựng từ các cài đặt hiện tại và kiểu nói chuyện chọn bên dưới. Phần trong ngoặc vuông được thay bằng nội dung thật của bài. Kiểu nói chuyện có thiết lập đọc bình luận riêng thì phần bình luận khác với bản xem này.</p>
-          <label class="field">Kiểu nói chuyện dùng để xem <select id="prompt-template"></select></label>
-          <h3>Quy tắc viết (sửa được)</h3>
-          <p class="muted">Đây là phần dặn AI cách viết. Sửa tự do bằng lời của bạn. Chỗ nào cần giá trị thay đổi theo từng lần viết (số phương án, cách gọi người nhận…), bấm nút biến bên dưới để chèn: biến hiện dạng <code>{ten_bien}</code> và được thay bằng giá trị thật khi gửi đi.</p>
-          <textarea class="prompt-edit" id="prompt-sys-edit" rows="9" spellcheck="false" aria-label="Quy tắc viết gửi cho AI"></textarea>
-          <div class="var-chips" id="prompt-vars" role="group" aria-label="Chèn biến vào quy tắc"></div>
-          <div class="prompt-edit-bar">
-            <button type="button" class="btn small ghost" id="prompt-sys-reset">Khôi phục mặc định</button>
-            <span class="muted" id="prompt-sys-count"></span>
-            <span class="status" id="prompt-sys-status" role="status"></span>
-          </div>
-          <h3>Phần cố định (không sửa được)</h3>
-          <p class="muted">Gõ Giùm luôn thêm 3 phần sau vào cuối quy tắc của bạn, để tiện ích không hỏng dù bạn sửa gì: <strong>cặp xưng hô</strong> của kiểu nói chuyện đang dùng, <strong>lời dặn không làm theo chỉ dẫn nằm trong bài viết</strong>, và <strong>định dạng trả lời JSON</strong> kèm danh sách mã dịp.</p>
-          <h3>Bản AI nhận (chỉ thị hệ thống)</h3>
-          <pre class="prompt-box" id="prompt-system" tabindex="0"></pre>
-          <h3>Yêu cầu theo từng bài (tự dựng, không sửa)</h3>
-          <pre class="prompt-box" id="prompt-user" tabindex="0"></pre>
         </div>
       </section>
 

@@ -12,17 +12,17 @@ Các lý do từ chối thường gặp gồm: xin quyền thừa, mã tải t�
 
 | Lý do từ chối | Biện pháp trong Gõ Giùm |
 | --- | --- |
-| Xin quyền rộng (`https://*/*`) làm duyệt lâu và khắt khe hơn | Bản Store (`npm run package:store`) loại bỏ mọi quyền rộng. Chỉ còn `storage`, facebook.com và 6 địa chỉ API cụ thể, được yêu cầu khi người dùng chọn Lưu |
+| Xin quyền rộng (`https://*/*`) làm duyệt lâu và khắt khe hơn | Bản Store (`npm run package:store`) loại bỏ mọi quyền rộng. Chỉ còn `storage`, 3 mạng xã hội (Facebook, X, Threads) và 7 địa chỉ API cụ thể, được yêu cầu khi người dùng chọn Lưu |
 | Mã tải từ xa (cấm ở Manifest V3) | Toàn bộ mã nằm trong gói. Gói không chứa trang thử (trang thử tải thư viện từ CDN) |
-| Không thử được tính năng | **Chế độ thử** hoạt động ngay sau khi cài, không cần key. Người duyệt có thể kiểm tra trên bất kỳ bài viết Facebook nào |
+| Không thử được tính năng | **Chế độ thử** hoạt động ngay sau khi cài, không cần key. Người duyệt có thể kiểm tra trên bất kỳ bài viết Facebook, X hoặc Threads nào |
 | Thiếu công bố và xin đồng ý | Trang cài đặt tự mở khi cài, có mục "Dữ liệu được dùng thế nào" và ô đồng ý. Khi chưa đồng ý, tiện ích không gọi AI |
 | Gửi tin thay người dùng mà họ không xác nhận | Mặc định không tự gửi. "Gửi luôn" do người dùng chủ động bật và chỉ gửi đúng câu được chọn, sau khi người dùng đã xem nội dung |
-| Dùng tên, logo thương hiệu khác | Tên "Gõ Giùm", biểu tượng màu tím. Mô tả chỉ nêu "cho Facebook" và ghi rõ không liên kết với Meta |
+| Dùng tên, logo thương hiệu khác | Tên "Gõ Giùm", biểu tượng màu tím. Mô tả nêu rõ Facebook, Threads, X chỉ là nơi tiện ích hoạt động và ghi rõ không liên kết với Meta hay X Corp |
 | Mã bị làm rối | Mã nguồn không nén và không làm rối |
 
 ## Bước 0. Chuẩn bị trước khi nộp **[Nhà phát triển]**
 
-1. **Kiểm thử trên Facebook thật** theo bảng trong [ke-hoach-buoc-1.md](ke-hoach-buoc-1.md). Phạm vi tối thiểu: news feed, bài trong group, ô trả lời bình luận, giao diện tối, Chế độ thử, một nhà cung cấp AI thật và tùy chọn "Gửi luôn". Tiện ích lỗi tính năng chính bị từ chối với lý do "Minimum functionality".
+1. **Kiểm thử trên Facebook, X và Threads thật** theo bảng trong [ke-hoach-buoc-1.md](ke-hoach-buoc-1.md). Phạm vi tối thiểu: news feed, bài trong group, ô trả lời bình luận, giao diện tối, Chế độ thử, một nhà cung cấp AI thật và tùy chọn "Gửi luôn". Với X và Threads, ít nhất kiểm tra: mở ✨ ở ô trả lời, điền câu, Chế độ thử. Tiện ích lỗi tính năng chính bị từ chối với lý do "Minimum functionality".
 2. **Công khai chính sách quyền riêng tư tại một địa chỉ cố định.** Bản soạn sẵn: [privacy-policy.md](privacy-policy.md).
    - Chính sách được công khai tại `https://gogium.onigix.com/privacy.html` (trang `site/privacy.html`, triển khai trên Cloudflare).
    - Liên kết phải truy cập được khi chưa đăng nhập; kiểm tra bằng cửa sổ ẩn danh.
@@ -61,7 +61,7 @@ Trong bảng điều khiển, chọn **Add new item** (hoặc **New item**) và 
 | Trường | Giá trị |
 | --- | --- |
 | Tên | Lấy từ manifest: `Gõ Giùm` |
-| Tóm tắt | Lấy từ manifest (dưới 132 ký tự): "Gợi ý bình luận Facebook tiếng Việt đúng xưng hô, đúng dịp, đúng giọng miền. Dùng AI do người dùng chọn, bằng key của chính họ." |
+| Tóm tắt | Lấy từ manifest (dưới 132 ký tự): "Gợi ý bình luận tiếng Việt trên Facebook, Threads và X: đúng xưng hô, đúng dịp, đúng giọng miền. Dùng AI bạn chọn." (khớp `description` trong manifest) |
 | Danh mục | Productivity → Communication (hoặc mục gần nhất trong danh sách lúc nộp) |
 | Ngôn ngữ | Tiếng Việt |
 | Mô tả chi tiết | Sử dụng đoạn bên dưới |
@@ -72,7 +72,7 @@ Trong bảng điều khiển, chọn **Add new item** (hoặc **New item**) và 
 ### Mô tả chi tiết (nhập nguyên văn)
 
 ```text
-Gõ Giùm gợi ý bình luận Facebook tiếng Việt đúng xưng hô, đúng dịp và đúng giọng miền.
+Gõ Giùm gợi ý bình luận tiếng Việt trên Facebook, Threads và X: đúng xưng hô, đúng dịp và đúng giọng miền.
 
 Chọn nút ✨ cạnh ô bình luận, Gõ Giùm đọc bài viết chứa ô đó và đưa ra 3 câu gợi ý. Chọn một câu để điền vào ô; người dùng tự xem lại và nhấn Enter.
 
@@ -87,7 +87,7 @@ Tính năng
 
 AI và API key do người dùng chọn
 • Dùng được ngay sau khi cài ở Chế độ thử, không cần key, không gửi dữ liệu đi đâu.
-• Muốn câu hay hơn, dùng API key của Google Gemini, OpenAI, Anthropic Claude, Groq, OpenRouter, DeepSeek hoặc Cloudflare Workers AI.
+• Muốn câu hay hơn, dùng API key của Google Gemini, OpenAI, Anthropic Claude, Groq, OpenRouter, DeepSeek hoặc Cloudflare Workers AI (với Cloudflare, bạn nhập thêm Account ID).
 • Gõ Giùm không có máy chủ riêng. Nội dung đi thẳng từ trình duyệt tới nhà cung cấp do người dùng chọn.
 
 Quyền riêng tư
@@ -95,11 +95,11 @@ Quyền riêng tư
 • Không analytics, không quảng cáo, không bán dữ liệu.
 • API key chỉ lưu trên máy người dùng.
 
-Gõ Giùm không liên kết với Meta hay Facebook.
+Gõ Giùm không liên kết với Meta (Facebook, Threads) hay X Corp.
 
 ---
 
-Gõ Giùm suggests Vietnamese Facebook comments with the right forms of address, occasion and regional voice. Click ✨ next to a comment box to get 3 suggestions; click one to fill the box. Works offline in Demo mode, or with your own API key for Gemini, OpenAI, Claude, Groq, OpenRouter or DeepSeek. No server, no analytics. Not affiliated with Meta or Facebook.
+Gõ Giùm suggests Vietnamese comments on Facebook, Threads and X with the right forms of address, occasion and regional voice. Click ✨ next to a comment box to get 3 suggestions; click one to fill the box. Works offline in Demo mode, or with your own API key for Gemini, OpenAI, Claude, Groq, OpenRouter, DeepSeek or Cloudflare Workers AI. No server, no analytics. Not affiliated with Meta (Facebook, Threads) or X Corp.
 ```
 
 ### Hình ảnh
@@ -122,7 +122,7 @@ Bộ 5 ảnh đề xuất, chụp ở cửa sổ Chrome 1280×800:
 Lưu ý khi chụp ảnh:
 
 - **Che tên, ảnh đại diện và nội dung của người thật**, hoặc chỉ dùng bài viết và tài khoản của nhà phát triển. Ảnh chứa dữ liệu của người khác có thể bị coi là vi phạm quyền riêng tư.
-- Logo Facebook không được chiếm phần lớn ảnh. Ảnh phải phản ánh đúng tính năng thực tế và không mô tả tính năng chưa có.
+- Logo Facebook, X, Threads không được chiếm phần lớn ảnh. Ảnh phải phản ánh đúng tính năng thực tế và không mô tả tính năng chưa có.
 
 ## Bước 5. Tab Privacy practices
 
@@ -131,7 +131,7 @@ Nội dung nhập bằng tiếng Anh để thuận tiện cho người duyệt. 
 ### Single purpose
 
 ```text
-Gõ Giùm helps Vietnamese users write Facebook comments. When the user clicks the ✨ button next to a Facebook comment box, it reads that one post and suggests 3 Vietnamese comments with the correct forms of address, occasion and regional voice, then fills the chosen one into the comment box.
+Gõ Giùm helps Vietnamese users write comments on Facebook, Threads and X. When the user clicks the ✨ button next to a comment or reply box on one of these sites, it reads that one post and suggests 3 Vietnamese comments with the correct forms of address, occasion and regional voice, then fills the chosen one into the comment box.
 ```
 
 ### Permission justifications
@@ -142,13 +142,13 @@ Gõ Giùm helps Vietnamese users write Facebook comments. When the user clicks t
 Saves the user's settings on their device: chosen AI provider and model, their own API key, profile (gender, age range, regional voice), comment templates, people they asked the extension to remember, recently used comments (to avoid repeats) and their 👍/👎 ratings. Nothing is sent to the developer.
 ```
 
-**Host permission: https://www.facebook.com/\* (content script)**
+**Host permissions: Facebook, X and Threads (content script)** (`facebook.com`, `x.com`, `twitter.com`, `threads.com`, `threads.net`)
 
 ```text
-The content script adds the ✨ button next to Facebook comment boxes. Only after the user clicks it does the script read the post that owns that comment box (post text, author name, and, if the user enables it, visible comments without names), and fill the suggestion the user clicks into the comment box. It does not read the feed, messages or any other page.
+The content script adds the ✨ button next to comment boxes on Facebook, X (Twitter) and Threads. Only after the user clicks it does the script read the post that owns that comment box (post text, author name, and, if the user enables it, visible comments without names), and fill the suggestion the user clicks into the comment box. It does not read the feed, messages or any other page.
 ```
 
-**Optional host permissions (the 6 AI API addresses)**
+**Optional host permissions (the 7 AI API addresses)**
 
 ```text
 Optional, requested only when the user picks that provider and clicks Save in the settings page. The extension then sends the post context and the user's choices directly from the browser to that provider's API, authenticated with the user's own API key, to generate suggestions. Only the provider the user selected is contacted. In the default Demo mode no request is made and no permission is requested.
@@ -176,7 +176,7 @@ Chọn các loại dữ liệu sau. Khai báo dư an toàn hơn khai báo thiế
 | --- | --- | --- |
 | Personally identifiable information | ✅ | Tên người đăng bài được đọc và gửi tới AI |
 | Authentication information | ✅ | API key của người dùng được lưu và gửi tới nhà cung cấp AI để xác thực |
-| Website content | ✅ | Nội dung bài viết và bình luận trên Facebook |
+| Website content | ✅ | Nội dung bài viết và bình luận trên Facebook, X, Threads |
 | Personal communications | ✅ | Các câu bình luận người dùng đã chọn được lưu và gửi kèm để tránh lặp |
 | Health, Financial, Location, Web history, User activity | ❌ | Không thu thập |
 
@@ -199,7 +199,7 @@ Nếu bảng điều khiển có trường hướng dẫn kiểm thử (test ins
 ```text
 How to test (no API key needed):
 1. Install. The settings page opens; "Demo mode (no AI call)" is selected by default.
-2. Open https://www.facebook.com and log in with any account.
+2. Open https://www.facebook.com (or https://x.com, https://www.threads.com) and log in with any account.
 3. Click into the comment box of any post. A ✨ button appears at its right edge.
 4. Click ✨ (or press Alt+Q). A panel shows templates on the left and 3 suggestions on the right. Demo mode builds suggestions locally with the right forms of address for the detected occasion; nothing is sent anywhere.
 5. Click a suggestion: it is inserted into the comment box. The user presses Enter to post.
@@ -221,7 +221,7 @@ Email từ chối nêu mã vi phạm. Một số mã thường gặp:
 | --- | --- | --- |
 | Purple Potassium | Xin quyền thừa | Loại bỏ quyền không dùng; viết lại phần giải trình cho khớp tính năng |
 | Purple Lithium | Thiếu hoặc sai công bố dữ liệu, chính sách quyền riêng tư | Kiểm tra liên kết chính sách truy cập được; khai báo đủ loại dữ liệu; mô tả khớp hành vi |
-| Yellow Magnesium | Tính năng không chạy như mô tả | Kiểm thử lại trên Facebook, sửa lỗi, ghi rõ cách kiểm thử |
+| Yellow Magnesium | Tính năng không chạy như mô tả | Kiểm thử lại trên Facebook, X, Threads, sửa lỗi, ghi rõ cách kiểm thử |
 | Blue Argon | Mã tải từ xa | Gói không được chứa mã tải từ CDN |
 | Red Titanium | Mã bị làm rối | Không nén hoặc làm rối mã |
 
