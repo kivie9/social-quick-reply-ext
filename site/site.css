@@ -119,6 +119,8 @@ h1, h2, h3 { font-family: var(--serif); line-height: 1.2; margin: 0; letter-spac
 .top nav { display: flex; gap: 22px; flex-wrap: wrap; }
 .top nav a { color: var(--muted); text-decoration: none; font-size: 15px; }
 .top nav a:hover { color: var(--ink); }
+.top nav a.gh-link { display: inline-flex; align-items: center; gap: 6px; }
+.gh-icon { width: 16px; height: 16px; fill: currentColor; flex: none; vertical-align: -3px; margin-right: 4px; }
 
 main { width: min(100% - 2 * var(--gutter), var(--container)); margin: 0 auto; }
 
