@@ -1,0 +1,158 @@
+<!doctype html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self'; script-src 'self'; img-src 'self'; base-uri 'none'; form-action 'none'">
+  <meta name="referrer" content="strict-origin-when-cross-origin">
+  <title>Chính sách quyền riêng tư | Gõ Giùm</title>
+  <meta name="description" content="Gõ Giùm đọc gì, gửi đi đâu và lưu ở đâu. Không máy chủ riêng, không analytics, không quảng cáo.">
+  <meta name="color-scheme" content="light dark">
+  <link rel="icon" href="assets/icon-32.png" sizes="32x32">
+  <link rel="stylesheet" href="site.css">
+  <script src="motion.js" defer></script>
+</head>
+<body>
+  <header class="top">
+    <a class="brand" href="index.html">
+      <img src="assets/icon-128.png" alt="" width="32" height="32">
+      <span>Gõ Giùm</span>
+    </a>
+    <nav aria-label="Mục chính">
+      <a href="index.html">Trang chủ</a>
+      <a href="#vi">Tiếng Việt</a>
+      <a href="#en">English</a>
+      <a href="https://github.com/kivie9/social-quick-reply-ext">GitHub</a>
+    </nav>
+  </header>
+
+  <main id="main" class="policy">
+    <article id="vi" lang="vi">
+      <h1>Chính sách quyền riêng tư của Gõ Giùm</h1>
+      <p class="meta">Có hiệu lực từ ngày 09/12/2026.</p>
+      <p>Gõ Giùm là tiện ích Chrome gợi ý bình luận tiếng Việt trên Facebook, Threads và X, đúng xưng hô và đúng dịp. Gõ Giùm <strong>không có máy chủ riêng</strong>. Nhà phát triển không nhận, không lưu và không truy cập dữ liệu của người dùng.</p>
+      <p>Gõ Giùm không liên kết với, không được tài trợ hay chứng nhận bởi Meta Platforms, Inc. (Facebook, Threads) hoặc X Corp.</p>
+
+      <h2>1. Dữ liệu được đọc và thời điểm đọc</h2>
+      <p>Gõ Giùm chỉ đọc trang khi <strong>người dùng chọn nút ✨</strong> (hoặc phím tắt) tại một ô bình luận. Khi đó, tiện ích đọc các dữ liệu sau:</p>
+      <div class="table-wrap"><table>
+        <thead><tr><th>Dữ liệu</th><th>Mục đích</th></tr></thead>
+        <tbody>
+          <tr><td>Nội dung chữ của bài viết chứa ô bình luận, và mô tả ảnh do trang tự tạo</td><td>Xác định nội dung bài viết để gợi ý câu phù hợp với dịp</td></tr>
+          <tr><td>Tên người đăng bài và đường dẫn tới trang cá nhân của họ</td><td>Tạo câu gợi ý có tên; ghi nhớ kiểu nói chuyện đã chọn cho người này (khi người dùng bật tùy chọn)</td></tr>
+          <tr><td>Tối đa 10 bình luận đang hiển thị dưới bài, <strong>không kèm tên người bình luận</strong></td><td>Chỉ khi người dùng bật "Đọc bình luận có sẵn", nhằm tránh trùng ý và phù hợp giọng điệu</td></tr>
+        </tbody>
+      </table></div>
+      <p>Nếu bài viết bị rút gọn, Gõ Giùm chọn liên kết "Xem thêm" của chính bài viết đó để đọc đầy đủ, tương đương thao tác thủ công.</p>
+      <p>Gõ Giùm không đọc news feed, tin nhắn, danh sách bạn bè hoặc bất kỳ trang nào khác, và không theo dõi lịch sử duyệt web.</p>
+
+      <h2>2. Nơi dữ liệu được gửi tới</h2>
+      <p>Khi người dùng chọn nhà cung cấp AI và nhập API key <strong>của chính mình</strong>, dữ liệu nêu ở mục 1 được gửi <strong>trực tiếp từ trình duyệt</strong> tới nhà cung cấp đó, kèm theo:</p>
+      <ul>
+        <li>các lựa chọn của người dùng (quan hệ, xưng hô, tính cách, dịp, độ dài, giọng vùng miền);</li>
+        <li>tối đa 15 câu đã chọn gần đây, để AI tránh lặp lại;</li>
+        <li>API key của người dùng, dùng để xác thực với nhà cung cấp.</li>
+      </ul>
+      <p>Các nhà cung cấp được hỗ trợ: Google (Gemini API), OpenAI, Anthropic, Groq, OpenRouter, DeepSeek, Cloudflare Workers AI. Dữ liệu chỉ được gửi tới nhà cung cấp đang được chọn. Mỗi nhà cung cấp xử lý dữ liệu theo chính sách riêng; ví dụ, ở gói miễn phí, Google có thể dùng nội dung để cải thiện sản phẩm. Người dùng cần đọc chính sách của nhà cung cấp trước khi sử dụng.</p>
+      <p>Ở <strong>Chế độ thử (không gọi AI)</strong>, là chế độ mặc định sau khi cài đặt, không có dữ liệu nào rời khỏi máy.</p>
+
+      <h2>3. Dữ liệu lưu trên máy</h2>
+      <p>Gõ Giùm lưu dữ liệu trong bộ nhớ tiện ích của Chrome (<code>chrome.storage</code>):</p>
+      <div class="table-wrap"><table>
+        <thead><tr><th>Dữ liệu</th><th>Nơi lưu</th></tr></thead>
+        <tbody>
+          <tr><td>API key, nhà cung cấp, tên mô hình</td><td>Chỉ trên máy này</td></tr>
+          <tr><td>Danh sách người quen (tên, đường dẫn trang cá nhân và kiểu nói chuyện được gắn)</td><td>Chỉ trên máy này</td></tr>
+          <tr><td>Tối đa 30 câu đã chọn gần đây</td><td>Chỉ trên máy này</td></tr>
+          <tr><td>Đánh giá 👍/👎 cho các câu gợi ý</td><td>Chỉ trên máy này</td></tr>
+          <tr><td>Thống kê sử dụng: chỉ gồm số đếm (số lần viết, số câu chọn, số lỗi) theo ngày, kiểu nói chuyện, trang và AI; không chứa nội dung bài viết, câu viết hoặc tên người; lưu tối đa 90 ngày</td><td>Chỉ trên máy này</td></tr>
+          <tr><td>Thông tin người viết (giới tính, khoảng tuổi, giọng), kiểu nói chuyện, lựa chọn ở tab Tùy chỉnh, giao diện khung ✨, cài đặt "Gửi luôn"</td><td>Trong Chrome trên máy này; khi bật đồng bộ Chrome, Chrome lưu thêm một bản trong tài khoản Google</td></tr>
+        </tbody>
+      </table></div>
+      <p>"Chỉ trên máy này" nghĩa là dữ liệu nằm trong <code>chrome.storage.local</code> và không rời khỏi máy. Nhóm dữ liệu cuối nằm trong <code>chrome.storage.sync</code>: khi người dùng đăng nhập Chrome và bật đồng bộ, Chrome (không phải Gõ Giùm) gửi nhóm này lên máy chủ của Google để các máy dùng chung tài khoản có cùng kiểu nói chuyện và cài đặt. Việc này tuân theo <a href="https://policies.google.com/privacy">chính sách quyền riêng tư của Google</a>; nhà phát triển Gõ Giùm không truy cập được. Nhóm này không chứa API key, nội dung bài viết, tên người đăng hoặc các câu đã dùng. Để tắt: Cài đặt Chrome → Bạn và Google → Đồng bộ hóa → tắt mục Tiện ích.</p>
+      <p>API key được lưu dạng văn bản thuần. Tiện ích khác không đọc được, nhưng người dùng chung máy và chung hồ sơ Chrome có thể đọc.</p>
+      <p>Toàn bộ dữ liệu có thể được xóa trong trang cài đặt của Gõ Giùm: xóa key, xóa người quen, xóa câu đã dùng và đánh giá, hoặc xóa toàn bộ dữ liệu. Gỡ cài đặt tiện ích cũng xóa toàn bộ dữ liệu này.</p>
+
+      <h2>4. Gửi bình luận</h2>
+      <p>Gõ Giùm điền câu được chọn vào ô bình luận. Theo mặc định, người dùng tự xem lại và nhấn Enter để gửi. Chỉ khi người dùng bật <strong>"Gửi luôn khi bấm chọn câu"</strong>, Gõ Giùm mới nhấn Enter, ngay sau khi người dùng chọn một câu cụ thể. Gõ Giùm không tự viết hoặc gửi bình luận khi chưa có thao tác chọn của người dùng.</p>
+
+      <h2>5. Những việc Gõ Giùm không thực hiện</h2>
+      <ul>
+        <li>Không bán, cho thuê hoặc chia sẻ dữ liệu với bất kỳ bên nào ngoài nhà cung cấp AI do người dùng chọn.</li>
+        <li>Không dùng dữ liệu cho quảng cáo, phân tích hành vi hoặc xét duyệt tín dụng.</li>
+        <li>Không sử dụng analytics, cookie theo dõi hoặc mã bên thứ ba.</li>
+        <li>Không tải và thực thi mã từ xa.</li>
+      </ul>
+      <p><strong>Cam kết Limited Use:</strong> việc sử dụng và chuyển giao dữ liệu người dùng của Gõ Giùm tuân thủ <a href="https://developer.chrome.com/docs/webstore/program-policies/policies">Chính sách chương trình Chrome Web Store</a>, bao gồm yêu cầu Limited Use. Dữ liệu chỉ được dùng để cung cấp tính năng gợi ý bình luận nêu trên.</p>
+
+      <h2>6. Trẻ em</h2>
+      <p>Nhiều nhà cung cấp AI, trong đó có Gemini API, yêu cầu người dùng từ 18 tuổi trở lên. Gõ Giùm không dành cho người dưới 13 tuổi.</p>
+
+      <h2>7. Thay đổi và liên hệ</h2>
+      <p>Khi chính sách thay đổi, ngày hiệu lực ở đầu trang được cập nhật, và các thay đổi quan trọng được thông báo trong tiện ích. Góp ý hoặc câu hỏi: <a href="https://github.com/kivie9/social-quick-reply-ext/issues">trang góp ý của dự án</a>.</p>
+    </article>
+
+    <article id="en" lang="en">
+      <h1>Privacy policy of Gõ Giùm</h1>
+      <p class="meta">Effective December 9, 2026.</p>
+      <p>Gõ Giùm is a Chrome extension that suggests Vietnamese comments on Facebook, Threads and X with the right forms of address and occasion. Gõ Giùm <strong>has no server</strong>. The developer does not receive, store or see any of your data.</p>
+      <p>Gõ Giùm is not affiliated with, sponsored or endorsed by Meta Platforms, Inc. (Facebook, Threads) or X Corp.</p>
+
+      <h2>1. What Gõ Giùm reads, and when</h2>
+      <p>Gõ Giùm reads the page only when <strong>you click the ✨ button</strong> (or its shortcut) at a comment box. It then reads:</p>
+      <div class="table-wrap"><table>
+        <thead><tr><th>Data</th><th>Purpose</th></tr></thead>
+        <tbody>
+          <tr><td>The text of the post that owns that comment box, and the site's automatic image descriptions</td><td>Understand the post so suggestions fit the occasion</td></tr>
+          <tr><td>The post author's name and profile link</td><td>Suggestions that use the name; remember the template you chose for this person (if you turn it on)</td></tr>
+          <tr><td>Up to 10 visible comments under the post, <strong>without commenter names</strong></td><td>Only if you turn on "Read existing comments", so suggestions do not repeat them and match their tone</td></tr>
+        </tbody>
+      </table></div>
+      <p>If the post is truncated, Gõ Giùm clicks that post's own "See more" link, as you would.</p>
+      <p>Gõ Giùm does not read your news feed, messages, friend list or any other page, and does not track browsing history.</p>
+
+      <h2>2. Where data is sent</h2>
+      <p>When you choose an AI provider and enter <strong>your own</strong> API key, the data in section 1 is sent <strong>directly from your browser</strong> to that provider, together with:</p>
+      <ul>
+        <li>your choices (relationship, forms of address, personality, occasion, length, regional voice);</li>
+        <li>up to 15 comments you picked recently, so the AI avoids repeating them;</li>
+        <li>your API key, used to authenticate with the provider.</li>
+      </ul>
+      <p>Available providers: Google (Gemini API), OpenAI, Anthropic, Groq, OpenRouter, DeepSeek, Cloudflare Workers AI. Data goes only to the provider you selected, which handles it under its own policy (for example, Google may use content from its free tier to improve its products).</p>
+      <p>In <strong>Demo mode (no AI call)</strong>, the default after installation, no data leaves your device.</p>
+
+      <h2>3. Data stored on your device</h2>
+      <p>Stored in Chrome's extension storage (<code>chrome.storage</code>):</p>
+      <ul>
+        <li><strong>This device only</strong> (<code>chrome.storage.local</code>, never leaves the computer): your API key, provider and model; remembered people (name, profile link, chosen template); up to 30 recently picked comments; your 👍/👎 ratings.</li>
+        <li><strong>Synced if Chrome sync is on</strong> (<code>chrome.storage.sync</code>): your profile (gender, age range, regional voice), templates, Custom-tab choices, panel theme and the "send on pick" setting. When you are signed in to Chrome with sync on, Chrome itself (not Gõ Giùm) keeps a copy in your Google Account so your other computers get the same templates and settings, under <a href="https://policies.google.com/privacy">Google's privacy policy</a>. The developer cannot read it. This group never contains your API key, post content, author names or picked comments. To turn it off: Chrome Settings → You and Google → Sync → turn off Extensions.</li>
+      </ul>
+      <p>The API key is stored as plain text: other extensions cannot read it, but someone using the same Chrome profile on the same computer could.</p>
+      <p>You can delete everything from the Gõ Giùm settings page. Uninstalling the extension also deletes this data.</p>
+
+      <h2>4. Posting comments</h2>
+      <p>Gõ Giùm fills the comment box with the suggestion you click. By default you review it and press Enter yourself. Only if you turn on <strong>"Send on pick"</strong> does Gõ Giùm press Enter for you, right after you click a specific suggestion. It never writes or posts anything without your click.</p>
+
+      <h2>5. What Gõ Giùm does not do</h2>
+      <ul>
+        <li>It does not sell, rent or share data with anyone other than the AI provider you chose.</li>
+        <li>It does not use data for advertising, behavioural profiling or credit decisions.</li>
+        <li>It has no analytics, tracking cookies or third-party scripts.</li>
+        <li>It does not download or execute remote code.</li>
+      </ul>
+      <p><strong>Limited Use:</strong> Gõ Giùm's use and transfer of user data complies with the <a href="https://developer.chrome.com/docs/webstore/program-policies/policies">Chrome Web Store Program Policies</a>, including the Limited Use requirements. Data is used only to provide the comment suggestion feature described above.</p>
+
+      <h2>6. Children</h2>
+      <p>Many AI providers, including the Gemini API, require users to be 18 or older. Gõ Giùm is not intended for children under 13.</p>
+
+      <h2>7. Changes and contact</h2>
+      <p>If this policy changes, the effective date above will be updated, and material changes will be announced in the extension. Questions or feedback: <a href="https://github.com/kivie9/social-quick-reply-ext/issues">project issue tracker</a>.</p>
+    </article>
+  </main>
+
+  <footer class="foot">
+    <p>Gõ Giùm không liên kết với Meta hay Facebook.</p>
+    <p><a href="index.html">Về trang chủ</a> · <a href="https://github.com/kivie9/social-quick-reply-ext">GitHub</a></p>
+  </footer>
+</body>
+</html>
