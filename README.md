@@ -2,6 +2,21 @@
 
 Gõ Giùm là tiện ích Chrome (Manifest V3) gợi ý bình luận tiếng Việt trên **Facebook, Threads và X**, đúng xưng hô và đúng dịp. Khung gợi ý (nút ✨) có 6 giao diện, chọn bằng nút bảng màu trong khung. Theo mặc định, người dùng tự xem lại và tự gửi bình luận. Tùy chọn **Gửi luôn khi bấm chọn câu** cho phép gửi ngay khi chọn một câu gợi ý.
 
+## Tính năng chính
+
+- Kiểu nói chuyện: ghép người nhận, tính cách và style; xưng hô theo quan hệ và giọng vùng miền.
+- Độ dài tùy chọn, prompt riêng và bản xem prompt gửi cho AI.
+- Nhiều nguồn AI (Gemini, OpenAI, Claude, Groq, OpenRouter, DeepSeek, Cloudflare Workers AI, máy chủ tương thích OpenAI) có dự phòng.
+- Trang cài đặt giao diện sáng/tối, thống kê sử dụng lưu trên máy.
+
+## Các trang được hỗ trợ
+
+| Trang | Địa chỉ |
+| --- | --- |
+| Facebook | `www.facebook.com`, `web.facebook.com` |
+| X (Twitter) | `x.com`, `twitter.com` |
+| Threads | `www.threads.com`, `www.threads.net` |
+
 ## Tài liệu
 
 | Tài liệu | Nội dung |
@@ -13,7 +28,7 @@ Gõ Giùm là tiện ích Chrome (Manifest V3) gợi ý bình luận tiếng Vi�
 
 Trang giới thiệu nằm tại [docs/index.html](docs/index.html) và có bản demo tương tác. Để xuất bản bằng GitHub Pages: **Settings → Pages → Deploy from a branch → `main`, thư mục `/docs`**. Để xem trên máy cục bộ, chạy `npm run serve` và mở `http://localhost:5173/docs/index.html`.
 
-## Cài đặt để dùng thử
+## Cài đặt (dành cho dev)
 
 1. Mở `chrome://extensions` (Cốc Cốc: `coccoc://extensions`; Edge: `edge://extensions`).
 2. Bật **Developer mode**.
@@ -23,17 +38,9 @@ Trang giới thiệu nằm tại [docs/index.html](docs/index.html) và có bả
    - Chọn **Tôi đã hiểu và đồng ý**.
    - Chọn nhà cung cấp AI, nhập API key và chọn **Lưu**. Chrome yêu cầu cấp quyền gọi địa chỉ API của nhà cung cấp; chọn Cho phép. Sau đó chọn **Kiểm tra**.
    - Khai báo giới tính, độ tuổi và giọng của người viết.
-6. Truy cập facebook.com, nhấp vào ô bình luận rồi chọn ✨ hoặc nhấn **Alt+Q**.
+6. Truy cập facebook.com, nhấp vào ô bình luận rồi chọn ✨ hoặc nhấn **Alt+Q**. Phím tắt đổi được tại `chrome://extensions/shortcuts`.
 
-Trang cài đặt mở lại bằng cách chọn biểu tượng Gõ Giùm trên thanh công cụ.
-
-Ghi chú: Google Gemini cung cấp gói miễn phí; API key lấy tại Google AI Studio. Khi gặp lỗi "Không tìm thấy mô hình", chọn **Tải danh sách** và đổi sang mô hình khác.
-
-## Sử dụng
-
-- **Tab Kiểu nói chuyện** (mặc định): chọn một kiểu nói chuyện (người nhận, tính cách và style) để nhận 3 câu gợi ý. Tùy chọn "Luôn dùng kiểu nói chuyện này cho …" ghi nhớ lựa chọn cho từng người.
-- **Tab Tùy chỉnh**: chọn riêng từng thuộc tính (quan hệ, dịp, độ dài, emoji, giọng, đọc bình luận) rồi chọn **Viết**. **Lưu thành kiểu nói chuyện** cho phép tái sử dụng cấu hình.
-- Chọn một câu gợi ý để điền vào ô bình luận. Khi công tắc **Gửi luôn khi bấm chọn câu** bật (trong khung hoặc trang cài đặt), câu được gửi ngay sau khi chọn. Các nút **Viết khác / Ngắn hơn / Vui hơn / Trang trọng hơn** tạo lại câu gợi ý.
+Trang cài đặt mở lại bằng cách chọn biểu tượng Gõ Giùm trên thanh công cụ. Các bước lấy API key của từng nhà cung cấp nằm trong form thêm AI của trang cài đặt.
 
 ## Cấu trúc
 
@@ -41,8 +48,8 @@ Ghi chú: Google Gemini cung cấp gói miễn phí; API key lấy tại Google 
 manifest.json
 src/background/   service worker: dựng prompt, gọi AI, đọc kết quả
 src/content/      chạy trên Facebook/Threads/X (selectors.js chứa mọi hook DOM theo trang): nút ✨, khung 2 tab, đọc bài, điền chữ
-src/options/      trang cài đặt
-src/shared/       danh mục xưng hô/dịp/tính cách, nhà cung cấp, lưu trữ
+src/options/      trang cài đặt: kết nối AI, kiểu nói chuyện, người quen, danh mục, khung ✨, dữ liệu và thống kê
+src/shared/       danh mục xưng hô/dịp/tính cách, nhà cung cấp AI và hướng dẫn lấy key, lưu trữ, thống kê
 dev/              trang thử chạy ngoài Chrome (AI giả lập)
 test/             unit test (node:test)
 scripts/          server thử, tạo icon, kiểm tra tĩnh
@@ -74,7 +81,8 @@ npm run serve
 
 - **Mã nguồn không chứa khóa hoặc mật khẩu.** API key do người dùng nhập và được lưu trong `chrome.storage.local` trên máy. Chỉ service worker và trang cài đặt đọc được key; script chạy trên trang web không truy cập key.
 - Key được gửi qua header, không đặt trong URL. Nếu thông báo lỗi của nhà cung cấp chứa key, key được che trước khi hiển thị.
-- Quyền: chỉ `storage` và các trang được hỗ trợ. Quyền gọi địa chỉ API chỉ được yêu cầu khi người dùng chọn Lưu, và chỉ áp dụng cho địa chỉ của nhà cung cấp đã chọn.
+- Quyền: chỉ `storage` và các trang được hỗ trợ (bảng ở trên). Quyền gọi địa chỉ API chỉ được yêu cầu khi người dùng chọn Lưu, và chỉ áp dụng cho địa chỉ của nhà cung cấp đã chọn. Trang cài đặt (mục Dữ liệu) liệt kê các trang và quyền này.
+- Thống kê sử dụng chỉ gồm số đếm theo ngày, kiểu nói chuyện, trang và AI; không chứa nội dung bài viết, câu viết hay tên người. Dữ liệu nằm trong `chrome.storage.local`, giữ tối đa 90 ngày và xóa được trong trang cài đặt.
 - Service worker chỉ nhận thông điệp từ chính tiện ích, gửi từ các trang được hỗ trợ. Dữ liệu từ trang được kiểm tra và giới hạn độ dài trước khi sử dụng.
 - Nội dung bài viết được đánh dấu là dữ liệu trong prompt nhằm chống prompt injection. Kết quả AI chỉ hiển thị dưới dạng văn bản; các câu chứa liên kết bị loại.
 - Giao diện chèn vào trang nằm trong Shadow DOM ở chế độ `closed`; mã không dùng `innerHTML` hoặc `eval`. Trang cài đặt áp dụng CSP chặt.

@@ -1,20 +1,20 @@
 # Nghiên cứu: Chrome extension AI viết bình luận Facebook
 
-Dec 8, 2026 · @Kivie
+Cập nhật: 09/12/2026 · Tác giả: @Kivie
 
 ## Tóm tắt
 
-Dự án khả thi, được phép phát hành trên Chrome Web Store, và có một khoảng trống rõ ràng: chưa extension nào hiểu xưng hô và văn hoá chúc tụng tiếng Việt. Đối thủ hiện có đều làm cho tiếng Anh, chỉ cho chọn "tone" (vui, chuyên nghiệp, hài).
+Dự án khả thi và đủ điều kiện phát hành trên Chrome Web Store. Thị trường còn một khoảng trống: chưa có tiện ích nào xử lý xưng hô và văn hóa chúc tụng tiếng Việt. Các đối thủ hiện có hỗ trợ tiếng Anh và chỉ cho chọn "tone" (vui, chuyên nghiệp, hài).
 
-- **Sản phẩm:** nút AI cạnh ô bình luận Facebook. Chọn người nhận (preset xưng hô) + dịp + style, AI đưa 2–3 phương án, người dùng sửa rồi tự bấm gửi.
-- **Điều kiện để lên Store:** người dùng luôn tự bấm gửi; có chính sách quyền riêng tư và màn hình xin đồng ý; không dùng tên/logo Facebook làm thương hiệu; không tải code từ xa.
-- **AI nên dùng:** hai cách — (1) mượn tài khoản web ChatGPT/Gemini, (2) API key của người dùng với 7 nhà cung cấp (Gemini, OpenAI, Anthropic, DeepSeek, Groq, OpenRouter, Cloudflare). Mặc định: Gemini Flash-Lite. AI có sẵn trong Chrome (Gemini Nano) chưa hỗ trợ tiếng Việt nên chưa dùng được.
-- **Rủi ro kỹ thuật lớn nhất:** ô bình luận Facebook là trình soạn thảo đặc biệt, chèn chữ phải dùng `execCommand('insertText')` và giao diện Facebook đổi thường xuyên.
-- **Tên đề xuất:** **Gõ Giùm (xem** mục Tên dự án).
+- **Sản phẩm:** nút AI cạnh ô bình luận Facebook. Người dùng chọn người nhận (preset xưng hô), dịp và style; AI đưa ra 2–3 phương án; người dùng chỉnh sửa và tự gửi.
+- **Điều kiện phát hành lên Store:** người dùng luôn tự gửi bình luận; có chính sách quyền riêng tư và màn hình xin đồng ý; không dùng tên hoặc logo Facebook làm thương hiệu; không tải mã từ xa.
+- **Phương án AI:** (1) dùng tài khoản web ChatGPT/Gemini của người dùng; (2) API key của người dùng với 7 nhà cung cấp (Gemini, OpenAI, Anthropic, DeepSeek, Groq, OpenRouter, Cloudflare). Mặc định: Gemini Flash-Lite. AI tích hợp trong Chrome (Gemini Nano) chưa hỗ trợ tiếng Việt nên chưa áp dụng được.
+- **Rủi ro kỹ thuật lớn nhất:** ô bình luận Facebook dùng trình soạn thảo riêng, việc chèn chữ phải dùng `execCommand('insertText')`, và giao diện Facebook thay đổi thường xuyên.
+- **Tên dự án:** **Gõ Giùm** (xem mục Tên dự án).
 
 ## Đối thủ
 
-Có khoảng chục extension AI viết bình luận, đa số nhắm LinkedIn hoặc nhiều mạng cùng lúc, đều bằng tiếng Anh. Không cái nào xử lý xưng hô theo quan hệ.
+Có khoảng mười tiện ích AI viết bình luận; đa số nhắm tới LinkedIn hoặc nhiều mạng xã hội cùng lúc và dùng tiếng Anh. Không tiện ích nào xử lý xưng hô theo quan hệ.
 
 | Extension | Nền tảng | Cách tuỳ chỉnh | Mô hình thu tiền | Điểm đáng học |
 | --- | --- | --- | --- | --- |
@@ -28,13 +28,13 @@ Có khoảng chục extension AI viết bình luận, đa số nhắm LinkedIn h
 | [Universal Comment Writer](https://chromewebstore.google.com/detail/universal-comment-writer/knchhagpmpflbhhloomojgehcbebokhb) | Facebook, Reddit, TikTok | Một kiểu tự nhiên | OpenAI | Nút "Write Another" tạo phương án khác |
 | [CommentGPT](https://addons.mozilla.org/firefox/addon/commentgpt/) | Nhiều mạng | Loại bình luận + ngôn ngữ, đọc cả ảnh | Miễn phí | Phân tích ảnh trong bài (ảnh cưới, ảnh em bé) |
 
-Công cụ tiếng Việt hiện có là web viết status/lời chúc (ví dụ [tool viết lời chúc](https://quantrimang.com/tool-viet-loi-chuc-217687) trên Quản Trị Mạng): phải copy–dán, không gắn vào Facebook, không nhớ người nhận.
+Công cụ tiếng Việt hiện có là web viết status/lời chúc (ví dụ [tool viết lời chúc](https://quantrimang.com/tool-viet-loi-chuc-217687) trên Quản Trị Mạng): yêu cầu sao chép và dán thủ công, không tích hợp vào Facebook và không ghi nhớ người nhận.
 
-**Khoảng trống để chiếm:** (1) xưng hô theo quan hệ họ hàng/xã hội Việt; (2) dịp lễ nghi Việt (cưới, đầy tháng, tân gia, giỗ, chia buồn, Tết); (3) nhớ preset theo từng người; (4) giọng vùng miền.
+**Khoảng trống thị trường:** (1) xưng hô theo quan hệ họ hàng/xã hội Việt; (2) dịp lễ nghi Việt (cưới, đầy tháng, tân gia, giỗ, chia buồn, Tết); (3) nhớ preset theo từng người; (4) giọng vùng miền.
 
 ## Xưng hô và bối cảnh tiếng Việt
 
-Xưng hô là "bộ não" của sản phẩm: AI phải được cho biết rõ cặp xưng hô, không tự đoán. Tiếng Việt dùng từ chỉ quan hệ họ hàng (cô, chú, bác, cháu…) thay cho đại từ, và sai cặp xưng hô là lỗi dễ thấy nhất trong một lời chúc.
+Xưng hô là thành phần cốt lõi của sản phẩm: AI phải nhận cặp xưng hô được chỉ định rõ, không tự suy đoán. Tiếng Việt dùng từ chỉ quan hệ họ hàng (cô, chú, bác, cháu…) thay cho đại từ, và sai cặp xưng hô là lỗi dễ thấy nhất trong một lời chúc.
 
 ### Bảng quan hệ → cặp xưng hô (bộ mặc định)
 
@@ -64,20 +64,20 @@ Theo [VOH](https://voh.com.vn/thuong-thuc/so-do-cach-xung-ho-trong-ho-hang-57576
 - Miền Bắc gọi cha mẹ là "bố mẹ", miền Nam là "ba má" (miền Tây có nơi gọi "tía má").
 - Miền Nam trong giao tiếp hằng ngày hay xưng "con" kể cả với người không phải cha mẹ ruột.
 
-Vì vậy extension cần một tuỳ chọn **giọng: Bắc / Trung / Nam**, ảnh hưởng cả từ vựng ("vui quá trời" vs "vui quá") lẫn cách xưng.
+Do đó tiện ích cần tùy chọn **giọng: Bắc / Trung / Nam**, ảnh hưởng cả từ vựng ("vui quá trời" vs "vui quá") lẫn cách xưng.
 
 ### Dịp / bối cảnh nên có sẵn
 
 - **Vui:** cưới hỏi, đính hôn, sinh nhật, đầy tháng/thôi nôi, tân gia, tốt nghiệp, đỗ đại học, lên chức, khai trương, khoe ảnh du lịch, kỷ niệm ngày cưới.
 - **Lễ Tết:** Tết Nguyên Đán, 8/3, 20/10, 20/11, Trung thu, Ngày của Mẹ/Cha.
-- **Trang nghiêm:** chia buồn, ốm đau, giỗ. Với nhóm này AI phải tắt emoji và đùa, viết ngắn, chân thành.
+- **Trang nghiêm:** chia buồn, ốm đau, giỗ. Với nhóm này, AI phải tắt emoji và nội dung đùa, viết ngắn gọn và chân thành.
 - **Khác:** hỏi thăm, cảm ơn, khen ảnh, bình luận chung.
 
-AI có thể tự đoán dịp từ nội dung bài ("Hôm nay em chính thức lên xe hoa" → cưới), nhưng luôn hiển thị để người dùng đổi.
+AI suy ra dịp từ nội dung bài ("Hôm nay em chính thức lên xe hoa" → cưới), và luôn hiển thị để người dùng thay đổi.
 
 ## Thiết kế tính năng
 
-Mỗi bình luận được ghép từ 5 lớp thiết lập; người dùng chỉ phải chọn 1–2 lớp mỗi lần nhờ preset.
+Mỗi bình luận được tạo từ 5 lớp thiết lập; nhờ preset, người dùng chỉ cần chọn 1–2 lớp mỗi lần.
 
 | Lớp | Ví dụ giá trị | Ai đặt | Lưu ở đâu |
 | --- | --- | --- | --- |
@@ -89,12 +89,12 @@ Mỗi bình luận được ghép từ 5 lớp thiết lập; người dùng ch�
 
 ### Luồng dùng
 
-1. Người dùng bấm vào ô bình luận dưới một bài; nút ✨ hiện cạnh ô.
-2. Bấm ✨ → khung nhỏ mở ra, tự điền tên tác giả bài và dịp AI đoán được.
-3. Chọn preset người nhận (hoặc "Người lạ" mặc định), chỉnh style nếu muốn.
-4. Bấm "Viết" → AI trả 3 phương án khác nhau trong khoảng 1–3 giây.
-5. Bấm một phương án → chữ được điền vào ô bình luận; người dùng sửa nếu cần.
-6. Người dùng tự nhấn Enter để gửi. Extension không bao giờ tự gửi.
+1. Người dùng nhấp vào ô bình luận dưới một bài; nút ✨ hiển thị cạnh ô.
+2. Chọn ✨ để mở khung nhỏ, trong đó tên tác giả bài và dịp do AI suy ra được điền sẵn.
+3. Chọn preset người nhận (mặc định "Người lạ") và điều chỉnh style nếu cần.
+4. Chọn "Viết"; AI trả về 3 phương án khác nhau trong khoảng 1–3 giây.
+5. Chọn một phương án; chữ được điền vào ô bình luận và người dùng chỉnh sửa nếu cần.
+6. Người dùng tự nhấn Enter để gửi. Tiện ích không tự gửi.
 
 ### Tính năng theo giai đoạn
 
@@ -124,7 +124,7 @@ Yêu cầu trả JSON giúp tách 3 phương án chắc chắn; nội dung trả
 
 ### Thư viện tính cách có sẵn
 
-Người dùng không phải tự mô tả tính cách: chọn một mẫu có sẵn, extension chỉ đưa phần **quy tắc** của mẫu vào prompt. Mỗi mẫu gồm tên, mô tả ngắn cho người dùng đọc, và 4–6 quy tắc cho AI (từ hay dùng, độ dài câu, emoji, dấu câu, cách mở và kết câu). Người dùng có thể nhân bản một mẫu rồi sửa, hoặc tạo mẫu riêng.
+Người dùng không cần tự mô tả tính cách: chỉ cần chọn một mẫu có sẵn, và tiện ích đưa phần **quy tắc** của mẫu vào prompt. Mỗi mẫu gồm tên, mô tả ngắn cho người dùng đọc, và 4–6 quy tắc cho AI (từ hay dùng, độ dài câu, emoji, dấu câu, cách mở và kết câu). Người dùng có thể nhân bản một mẫu để chỉnh sửa, hoặc tạo mẫu riêng.
 
 | Tính cách | Người dùng thấy | Quy tắc đưa vào prompt |
 | --- | --- | --- |
@@ -137,44 +137,44 @@ Người dùng không phải tự mô tả tính cách: chọn một mẫu có s
 | Người lớn, điềm đạm | Giọng cô chú dặn dò | Gọi "con/cháu"; câu khuyên nhủ; chúc sức khỏe, bình an; không emoji hoặc 👍 |
 | Thơ vần | Câu có vần, hợp chúc mừng | Viết 2–4 câu lục bát hoặc vần đơn giản; không ép vần làm sai nghĩa |
 
-Tính cách khác với style: tính cách là **giọng của bạn** (ổn định), còn style là **không khí của lần bình luận này** (vui, trang trọng…). Cả hai cùng đưa vào prompt.
+Tính cách khác với style: tính cách là **giọng của người viết** (ổn định), còn style là **sắc thái của lần bình luận này** (vui, trang trọng…). Cả hai được đưa vào prompt.
 
 ### Gắn người đăng bài với phong cách cố định
 
-Khi bình luận cho một người, bạn có thể bấm "Nhớ cho người này". Lần sau mở ✨ trên bài của họ, extension tự chọn sẵn preset xưng hô và tính cách đã gắn, hiển thị dòng "Đã nhớ: Cô Ba · Lễ phép" để bạn đổi nếu cần.
+Khi bình luận cho một người, người dùng có thể chọn "Nhớ cho người này". Ở lần sau, khi mở ✨ trên bài của người đó, tiện ích tự chọn preset xưng hô và tính cách đã gắn, kèm dòng "Đã nhớ: Cô Ba · Lễ phép" để người dùng thay đổi nếu cần.
 
-- **Nhận diện người** bằng ID hoặc đường dẫn trang cá nhân lấy từ link tên người đăng, không dùng tên hiển thị (tên trùng và đổi được).
-- **Tự đề xuất:** nếu bạn chọn cùng một preset cho cùng một người 3 lần liên tiếp, extension hỏi "Luôn dùng cho người này?".
-- **Danh sách quản lý** trong trang cài đặt: xem, sửa, xóa từng người đã gắn.
-- **Lưu ở `chrome.storage.local`**, chỉ trên máy, không gửi đi đâu. Đây là dữ liệu về người khác nên phải nêu rõ trong chính sách quyền riêng tư và có nút xóa tất cả.
+- **Nhận diện người** bằng ID hoặc đường dẫn trang cá nhân lấy từ liên kết tên người đăng, không dùng tên hiển thị (tên có thể trùng và có thể đổi).
+- **Tự đề xuất:** khi người dùng chọn cùng một preset cho cùng một người 3 lần liên tiếp, tiện ích hỏi "Luôn dùng cho người này?".
+- **Danh sách quản lý** trong trang cài đặt: xem, sửa và xóa từng người đã gắn.
+- **Lưu trong `chrome.storage.local`**, chỉ trên máy, không gửi đi. Đây là dữ liệu về người khác nên phải nêu rõ trong chính sách quyền riêng tư và có chức năng xóa tất cả.
 
 ### Tùy chọn đọc bình luận trước khi viết
 
-Một công tắc trong khung ✨: **"Đọc bình luận có sẵn"**, mặc định tắt. Khi bật, extension đọc tối đa 10 bình luận đang hiển thị dưới bài rồi đưa vào prompt, để AI:
+Công tắc **"Đọc bình luận có sẵn"** trong khung ✨, mặc định tắt. Khi bật, tiện ích đọc tối đa 10 bình luận đang hiển thị dưới bài rồi đưa vào prompt, để AI:
 
-- Không viết trùng ý hoặc trùng câu với người khác (tránh kiểu 10 người cùng "Chúc mừng hạnh phúc").
-- Bắt đúng không khí: bài đang được trêu vui hay đang chia buồn.
-- Biết thông tin mà bài viết không nói (tên em bé, ngày cưới…) nếu người khác đã nhắc.
+- Tránh trùng ý hoặc trùng câu với các bình luận khác (ví dụ 10 bình luận cùng "Chúc mừng hạnh phúc").
+- Nắm bắt sắc thái của bài: đang trêu vui hay đang chia buồn.
+- Bổ sung thông tin bài viết không nêu (tên em bé, ngày cưới…) khi các bình luận khác đã đề cập.
 
-Chi tiết cần làm:
+Yêu cầu chi tiết:
 
-- **Chỉ đọc bình luận đã hiện trên màn hình,** không tự bấm "Xem thêm bình luận".
-- **Ẩn tên người bình luận** trước khi gửi cho AI (thay bằng "Người 1", "Người 2"), vì đó là dữ liệu của người thứ ba.
+- **Chỉ đọc bình luận đang hiển thị trên màn hình**; không tự chọn "Xem thêm bình luận".
+- **Ẩn tên người bình luận** trước khi gửi cho AI (thay bằng "Người 1", "Người 2"), vì đây là dữ liệu của bên thứ ba.
 - **Chi phí** tăng khoảng 500–1.500 token mỗi lần, vẫn dưới $0,001 với các mô hình rẻ.
-- **Khai báo trên Store:** mô tả tính năng và màn hình đồng ý phải nói rõ bình luận của người khác được gửi tới nhà cung cấp AI khi công tắc bật.
-- **Nhớ lựa chọn:** công tắc có thể gắn theo người, ví dụ luôn bật với bài của bạn thân, luôn tắt với bài của sếp.
+- **Khai báo trên Store:** mô tả tính năng và màn hình đồng ý phải nêu rõ bình luận của người khác được gửi tới nhà cung cấp AI khi công tắc bật.
+- **Ghi nhớ lựa chọn:** công tắc có thể gắn theo từng người, ví dụ luôn bật với bài của bạn thân, luôn tắt với bài của cấp trên.
 
 ## Lựa chọn AI
 
-Dùng Gemini API, bắt đầu với Gemini 2.5 Flash-Lite qua API key của chính người dùng: rẻ nhất, có gói miễn phí, không cần server. AI có sẵn trong Chrome (Gemini Nano) hấp dẫn vì miễn phí và chạy trên máy, nhưng chưa dùng được cho tiếng Việt.
+Khuyến nghị dùng Gemini API, bắt đầu với Gemini 2.5 Flash-Lite qua API key của chính người dùng: chi phí thấp nhất, có gói miễn phí và không cần máy chủ. AI tích hợp trong Chrome (Gemini Nano) miễn phí và chạy trên máy, nhưng chưa hỗ trợ tiếng Việt.
 
 | Lựa chọn | Chi phí | Tiếng Việt | Ưu điểm | Nhược điểm |
 | --- | --- | --- | --- | --- |
 | [Chrome Prompt API](https://developer.chrome.com/docs/ai/prompt-api) (Gemini Nano trên máy) | Miễn phí | Chưa: chỉ en, ja, es, de, fr | Dữ liệu không rời máy, không cần key | Cần 22 GB trống, GPU >4 GB VRAM hoặc 16 GB RAM; không có trên điện thoại |
 | [Gemini 2.5 Flash-Lite](https://ai.google.dev/gemini-api/docs/pricing) | Free tier; trả phí $0,10 / $0,40 mỗi 1M token vào/ra | Tốt | Rẻ nhất, nhanh | Free tier: Google dùng nội dung để cải thiện sản phẩm |
-| [Gemini 3.1 Flash-Lite](https://ai.google.dev/gemini-api/docs/pricing) | Free tier; $0,25 / $1,50 | Tốt hơn | Cân bằng giá/chất | Đắt gấp \~3 lần 2.5 Flash-Lite |
+| [Gemini 3.1 Flash-Lite](https://ai.google.dev/gemini-api/docs/pricing) | Free tier; $0,25 / $1,50 | Tốt hơn | Cân bằng giá/chất | Đắt gấp khoảng 3 lần 2.5 Flash-Lite |
 | [Gemini 2.5 Flash](https://ai.google.dev/gemini-api/docs/pricing) | Free tier; $0,30 / $2,50 | Tốt | Văn mượt hơn | Đắt hơn |
-| OpenAI / Claude | Chỉ trả phí | Tốt | Chất lượng văn cao | Không có gói miễn phí tương đương; thêm sau dưới dạng tùy chọn |
+| OpenAI / Claude | Chỉ trả phí | Tốt | Chất lượng văn cao | Không có gói miễn phí tương đương; bổ sung sau dưới dạng tùy chọn |
 
 Giá lấy từ trang giá Gemini API ngày 08/12/2026.
 
@@ -185,31 +185,31 @@ Một lần viết ≈ 600 token vào (prompt + nội dung bài) và 150 token r
 - Gemini 2.5 Flash-Lite: ≈ $0,00012 mỗi lần, tức khoảng 8.000 lần viết cho $1.
 - Gemini 3.1 Flash-Lite: ≈ $0,00038 mỗi lần, khoảng 2.700 lần cho $1.
 
-Với người dùng cá nhân, chi phí gần như bằng 0.
+Với người dùng cá nhân, chi phí gần như không đáng kể.
 
 ### BYOK hay server riêng
 
 | Cách | Khi nào dùng | Cần làm |
 | --- | --- | --- |
-| BYOK (người dùng dán key Gemini của họ) | Bản cá nhân và bản Store đầu tiên, miễn phí | Trang hướng dẫn lấy key tại Google AI Studio; key lưu trong `chrome.storage.local` |
-| Server trung gian giữ key của bạn | Khi muốn người dùng không cần key, hoặc bán gói credit | Server nhỏ (ví dụ Cloudflare Workers), đăng nhập, giới hạn lượt, thanh toán |
+| BYOK (người dùng nhập key Gemini của chính họ) | Bản cá nhân và bản Store đầu tiên, miễn phí | Trang hướng dẫn lấy key tại Google AI Studio; key lưu trong `chrome.storage.local` |
+| Máy chủ trung gian giữ key của nhà phát triển | Khi người dùng không cần tự có key, hoặc bán gói credit | Máy chủ nhỏ (ví dụ Cloudflare Workers), đăng nhập, giới hạn lượt, thanh toán |
 
-Không bao giờ nhúng key của bạn vào code extension phát hành: ai cũng giải nén và lấy được.
+Không nhúng key của nhà phát triển vào mã tiện ích phát hành, vì bất kỳ ai cũng có thể giải nén và lấy key.
 
-Có thể viết sẵn lớp "AI provider" để sau này khi Gemini Nano hỗ trợ tiếng Việt thì bật nó làm lựa chọn miễn phí, riêng tư.
+Nên xây dựng sẵn lớp "AI provider" để khi Gemini Nano hỗ trợ tiếng Việt, có thể bật làm lựa chọn miễn phí và riêng tư.
 
 ## Hai cách kết nối AI
 
-Extension hỗ trợ hai cách: **Cách 1** mượn tài khoản web ChatGPT/Gemini người dùng đang đăng nhập (không cần key), **Cách 2** gọi API bằng key của người dùng. Cách 2 là chế độ chính vì ổn định; Cách 1 dành cho người không muốn tạo key.
+Tiện ích hỗ trợ hai cách: **Cách 1** dùng tài khoản web ChatGPT/Gemini mà người dùng đang đăng nhập (không cần key); **Cách 2** gọi API bằng key của người dùng. Cách 2 là chế độ chính vì độ ổn định; Cách 1 dành cho người dùng không muốn tạo key.
 
 ### Cách 1 — Qua web ChatGPT / Gemini
 
 | Chế độ | Cách chạy | Rủi ro |
 | --- | --- | --- |
-| Điền sẵn (mặc định) | Mở tab chatgpt.com, điền prompt; người dùng tự gửi và copy về, extension dán vào ô bình luận | Gần như không có; giống [Send to ChatGPT](https://chromewebstore.google.com/detail/imfgbkigkgceiiomjccjkeiidkndbapb) khi tắt tự gửi |
-| Tự động (thử nghiệm, tắt sẵn) | Extension tự gửi prompt trong tab ChatGPT, đợi trả lời xong, đọc chữ và đưa về Facebook | [Điều khoản OpenAI](https://openai.com/policies/row-terms-of-use/) cấm tự động trích xuất Output; OpenAI hay chặn bằng Cloudflare; giao diện ChatGPT đổi thường xuyên |
+| Điền sẵn (mặc định) | Mở tab chatgpt.com và điền prompt; người dùng tự gửi và sao chép kết quả, tiện ích dán vào ô bình luận | Gần như không có; tương tự [Send to ChatGPT](https://chromewebstore.google.com/detail/imfgbkigkgceiiomjccjkeiidkndbapb) khi tắt tự gửi |
+| Tự động (thử nghiệm, tắt sẵn) | Tiện ích tự gửi prompt trong tab ChatGPT, chờ phản hồi hoàn tất, đọc nội dung và đưa về Facebook | [Điều khoản OpenAI](https://openai.com/policies/row-terms-of-use/) cấm tự động trích xuất Output; OpenAI thường chặn bằng Cloudflare; giao diện ChatGPT thay đổi thường xuyên |
 
-Trên Store đã có nhiều extension dùng tài khoản web, nên Cách 1 nhiều khả năng được duyệt: [ChatHub](https://chromewebstore.google.com/detail/chathub-gpt-4-gemini-clau/iaakpnchhognanibcahlpcplchdfmgma) (\~200.000 người dùng), [Simple Chat Hub](https://chromewebstore.google.com/detail/simple-chat-hub/dpfkgaedamhcmkkgeiajeggihmfjhhlj), [AI Hub](https://chromewebstore.google.com/detail/ai-hub/nhbgkjobfbemchpnngkpomgidhdncbfo), [Automate ChatGPT](https://chromewebstore.google.com/detail/automate-chatgpt/cfellnjcokidlpcgbkohjlceadlijdol). Tiền lệ xấu: [ChatGPT for Google](https://addons.mozilla.org/en-US/firefox/addon/chatgpt-for-google/reviews/?score=1) bị lỗi "pass Cloudflare check" kéo dài và phải khuyên người dùng chuyển sang API key.
+Trên Store đã có nhiều tiện ích dùng tài khoản web, do đó Cách 1 nhiều khả năng được duyệt: [ChatHub](https://chromewebstore.google.com/detail/chathub-gpt-4-gemini-clau/iaakpnchhognanibcahlpcplchdfmgma) (khoảng 200.000 người dùng), [Simple Chat Hub](https://chromewebstore.google.com/detail/simple-chat-hub/dpfkgaedamhcmkkgeiajeggihmfjhhlj), [AI Hub](https://chromewebstore.google.com/detail/ai-hub/nhbgkjobfbemchpnngkpomgidhdncbfo), [Automate ChatGPT](https://chromewebstore.google.com/detail/automate-chatgpt/cfellnjcokidlpcgbkohjlceadlijdol). Tiền lệ xấu: [ChatGPT for Google](https://addons.mozilla.org/en-US/firefox/addon/chatgpt-for-google/reviews/?score=1) gặp lỗi "pass Cloudflare check" kéo dài và phải khuyến nghị người dùng chuyển sang API key.
 
 ### Cách 2 — Qua API key: so sánh nhà cung cấp
 
@@ -227,52 +227,52 @@ Chi phí mỗi lần viết tính với ≈600 token vào + 150 token ra. Giá U
 
 Nhận xét:
 
-- **Miễn phí tốt nhất cho người dùng thường:** Gemini (free tier) và Groq (1.000 lượt/ngày). OpenRouter `:free` chỉ 50 lượt/ngày nếu chưa nạp tiền.
-- **Rẻ nhất khi trả phí:** OpenAI gpt-5-nano, Gemini Flash-Lite, Claude Haiku 5.5 — đều dưới $0,00015 mỗi lần viết, tức hơn 6.000 lần cho $1.
-- **Tiếng Việt:** Gemini, OpenAI, Claude, DeepSeek viết tốt; mô hình mở nhỏ trên Groq/Cloudflare (gpt-oss, Qwen, Llama) cần thử trước khi khuyến nghị. Llama cỡ nhỏ (1B–8B) không nên dùng cho xưng hô.
-- **Cloudflare** phiền nhất cho người dùng: phải nhập cả Account ID lẫn token.
+- **Miễn phí phù hợp nhất cho người dùng thông thường:** Gemini (free tier) và Groq (1.000 lượt/ngày). OpenRouter `:free` chỉ 50 lượt/ngày nếu chưa nạp tiền.
+- **Chi phí thấp nhất khi trả phí:** OpenAI gpt-5-nano, Gemini Flash-Lite, Claude Haiku 5.5 — đều dưới $0,00015 mỗi lần viết, tức hơn 6.000 lần cho $1.
+- **Tiếng Việt:** Gemini, OpenAI, Claude và DeepSeek cho chất lượng tốt; các mô hình mở cỡ nhỏ trên Groq/Cloudflare (gpt-oss, Qwen, Llama) cần được thử nghiệm trước khi khuyến nghị. Llama cỡ nhỏ (1B–8B) không phù hợp cho xử lý xưng hô.
+- **Cloudflare** có thao tác thiết lập phức tạp nhất: người dùng phải nhập cả Account ID và token.
 
 ### Thiết kế trong code
 
-- **Một adapter "tương thích OpenAI"** dùng chung cho OpenAI, DeepSeek, Groq, OpenRouter, Cloudflare và Gemini (endpoint OpenAI-compatible): chỉ khác `baseURL`, `model`, `apiKey`. Thêm lựa chọn **"Tùy chỉnh"** để người dùng tự nhập baseURL (ví dụ Ollama chạy trên máy).
+- **Một adapter "tương thích OpenAI"** dùng chung cho OpenAI, DeepSeek, Groq, OpenRouter, Cloudflare và Gemini (endpoint OpenAI-compatible): các nhà cung cấp chỉ khác `baseURL`, `model` và `apiKey`. Bổ sung lựa chọn **"Tùy chỉnh"** để người dùng tự nhập baseURL (ví dụ Ollama chạy trên máy).
 - **Adapter riêng cho Anthropic:** gọi Messages API, kèm header `anthropic-dangerous-direct-browser-access: true` — header chính thức để gọi Claude thẳng từ trình duyệt ([Simon Willison](https://simonwillison.net/2024/Aug/23/anthropic-dangerous-direct-browser-access)); an toàn với BYOK vì key là của chính người dùng.
-- **Quyền theo nhu cầu:** khai báo các host AI trong `optional_host_permissions` và chỉ xin quyền khi người dùng chọn nhà cung cấp đó. Store thích cách này vì quyền lúc cài đặt tối thiểu.
-- **Nút "Kiểm tra key"** gửi một prompt ngắn để báo ngay key sai, hết tiền hay hết lượt miễn phí.
-- **Dự phòng:** cho chọn nhà cung cấp thứ hai; khi cái thứ nhất lỗi 429 (hết lượt) thì tự chuyển.
+- **Quyền theo nhu cầu:** khai báo các host AI trong `optional_host_permissions` và chỉ xin quyền khi người dùng chọn nhà cung cấp đó. Cách này phù hợp yêu cầu của Store vì quyền tại thời điểm cài đặt ở mức tối thiểu.
+- **Nút "Kiểm tra key"** gửi một prompt ngắn để phát hiện ngay key sai, hết số dư hoặc hết lượt miễn phí.
+- **Dự phòng:** cho phép chọn nhà cung cấp thứ hai; khi nhà cung cấp thứ nhất trả lỗi 429 (hết lượt), tiện ích tự chuyển sang nhà cung cấp thứ hai.
 - **Khai báo dữ liệu:** màn hình đồng ý và chính sách quyền riêng tư phải nêu tên nhà cung cấp mà nội dung bài viết được gửi tới.
 
 ## Kỹ thuật
 
-Extension gồm 3 phần chính, viết bằng JavaScript thuần theo Manifest V3; không cần server ở bản BYOK.
+Tiện ích gồm 3 thành phần chính, viết bằng JavaScript thuần theo Manifest V3; bản BYOK không cần máy chủ.
 
 | Thành phần | File | Việc làm |
 | --- | --- | --- |
-| Content script | `content.js`, `panel.css` | Tìm ô bình luận, gắn nút ✨, đọc nội dung + tên tác giả bài, hiện khung chọn, chèn chữ vào ô |
-| Service worker | `background.js` | Nhận yêu cầu từ content script, ghép prompt, gọi Gemini API, trả 3 phương án |
-| Trang cài đặt | `options.html`, `options.js` | Nhập API key, quản lý preset, persona, giọng miền, màn hình xin đồng ý |
+| Content script | `content.js`, `panel.css` | Tìm ô bình luận, gắn nút ✨, đọc nội dung và tên tác giả bài, hiển thị khung chọn, chèn chữ vào ô |
+| Service worker | `background.js` | Nhận yêu cầu từ content script, dựng prompt, gọi Gemini API, trả về 3 phương án |
+| Trang cài đặt | `options.html`, `options.js` | Nhập API key; quản lý preset, persona, giọng miền; màn hình xin đồng ý |
 
-Quyền cần khai báo: `storage`; host bắt buộc chỉ có `https://www.facebook.com/*`. Host của các nhà cung cấp AI và chatgpt.com nằm trong `optional_host_permissions`, chỉ xin khi người dùng chọn. Không cần `tabs`, `scripting` hay `<all_urls>`: ít quyền thì duyệt Store nhanh hơn.
+Quyền cần khai báo: `storage`; host bắt buộc chỉ có `https://www.facebook.com/*`. Host của các nhà cung cấp AI và chatgpt.com nằm trong `optional_host_permissions`, chỉ xin khi người dùng chọn. Không cần `tabs`, `scripting` hoặc `<all_urls>`; quyền càng ít thì thời gian duyệt Store càng ngắn.
 
 ### Những điểm khó
 
-- **Chèn chữ vào ô bình luận.** Ô của Facebook là `contenteditable` do trình soạn thảo riêng quản lý (Facebook phát triển [Lexical](https://github.com/facebook/lexical)). Gán `innerText` sẽ bị bỏ qua. Cách thường dùng: focus ô rồi gọi `document.execCommand('insertText', false, text)` ([thảo luận Chromium Extensions](https://groups.google.com/a/chromium.org/g/chromium-extensions/c/4U0Zcmf85ak)). Có người báo cách này từng không chạy trên một số ô của Facebook, nên cần phương án dự phòng: giả lập sự kiện dán (paste) với `DataTransfer`, cuối cùng là chép vào clipboard và báo người dùng bấm Ctrl+V. **Việc đầu tiên khi code là thử 3 cách này trên Facebook thật.**
-- **Tìm ô bình luận và bài viết.** Tên class của Facebook bị mã hóa và đổi liên tục. Dùng `MutationObserver` + thuộc tính ổn định: `[contenteditable="true"][role="textbox"]` cho ô, `closest('[role="article"]')` cho bài. Gom hết selector vào một file riêng để sửa nhanh khi Facebook đổi giao diện.
-- **Chỉ đọc khi người dùng bấm.** Content script không quét news feed; chỉ đọc đúng bài chứa ô vừa bấm ✨. Điều này vừa đúng chính sách Store vừa nhẹ máy.
-- **Gọi AI từ service worker,** không từ content script, để không dính CORS của facebook.com và key không lộ ra trang. Service worker bị Chrome tắt nếu một `fetch()` chờ quá 30 giây, nên đặt timeout \~15 giây và báo lỗi rõ ràng.
-- **Giao diện trong Shadow DOM** để CSS của Facebook không phá khung của bạn và ngược lại.
+- **Chèn chữ vào ô bình luận.** Ô của Facebook là `contenteditable` do trình soạn thảo riêng quản lý (Facebook phát triển [Lexical](https://github.com/facebook/lexical)). Việc gán `innerText` bị bỏ qua. Cách thường dùng: focus ô rồi gọi `document.execCommand('insertText', false, text)` ([thảo luận Chromium Extensions](https://groups.google.com/a/chromium.org/g/chromium-extensions/c/4U0Zcmf85ak)). Có báo cáo cho biết cách này từng không hoạt động trên một số ô của Facebook, do đó cần phương án dự phòng: giả lập sự kiện dán (paste) với `DataTransfer`, và cuối cùng là chép vào clipboard rồi hướng dẫn người dùng nhấn Ctrl+V. **Việc đầu tiên khi triển khai là thử 3 cách này trên Facebook thật.**
+- **Tìm ô bình luận và bài viết.** Tên class của Facebook bị mã hóa và thay đổi liên tục. Dùng `MutationObserver` kết hợp thuộc tính ổn định: `[contenteditable="true"][role="textbox"]` cho ô, `closest('[role="article"]')` cho bài. Tập trung toàn bộ selector vào một tệp riêng để dễ điều chỉnh khi Facebook thay đổi giao diện.
+- **Chỉ đọc khi người dùng thao tác.** Content script không quét news feed; chỉ đọc bài chứa ô bình luận vừa chọn ✨. Cách này vừa phù hợp chính sách Store vừa nhẹ cho máy.
+- **Gọi AI từ service worker**, không từ content script, để tránh CORS của facebook.com và không để lộ key ra trang. Chrome dừng service worker nếu một `fetch()` chờ quá 30 giây, do đó đặt timeout khoảng 15 giây và báo lỗi rõ ràng.
+- **Giao diện trong Shadow DOM** để CSS của Facebook và CSS của tiện ích không ảnh hưởng lẫn nhau.
 - **Chỉ hỗ trợ facebook.com trên máy tính.** Chrome trên điện thoại không chạy extension.
 
 ## Chính sách Chrome Web Store và Facebook
 
-Extension này được phép lên Store vì người dùng luôn xem và tự bấm gửi. Rủi ro chính sách nằm ở dữ liệu (gửi nội dung bài viết sang AI) và thương hiệu (chữ "Facebook"), không nằm ở tính năng.
+Tiện ích đủ điều kiện lên Store vì người dùng luôn xem và tự gửi bình luận. Rủi ro chính sách nằm ở dữ liệu (gửi nội dung bài viết sang AI) và thương hiệu (từ "Facebook"), không nằm ở tính năng.
 
 ### Quy định Store liên quan trực tiếp
 
-| Quy định | Yêu cầu | Extension đáp ứng bằng cách |
+| Quy định | Yêu cầu | Biện pháp đáp ứng |
 | --- | --- | --- |
 | [Spam and Abuse](https://developer.chrome.com/docs/webstore/program-policies/spam-and-abuse) | Không gửi tin nhắn thay người dùng khi họ chưa xác nhận nội dung và người nhận | Chỉ điền chữ vào ô; người dùng tự nhấn Enter |
 | [Limited Use](https://developer.chrome.com/docs/webstore/program-policies/limited-use) | Chỉ thu thập dữ liệu cần cho mục đích duy nhất đã công bố; siết chặt hơn từ 01/08/2026 ([thông báo](https://developer.chrome.com/blog/cws-policy-updates-2026)) | Chỉ đọc bài khi bấm ✨; không lưu nội dung bài; không analytics |
-| [Disclosure Requirements](https://developer.chrome.com/docs/webstore/program-policies/disclosure-requirements) | Công khai rõ ràng trước khi dùng và xin đồng ý; không được chỉ nằm trong trang chính sách | Màn hình chào lần đầu: "Khi bạn bấm ✨, nội dung bài viết được gửi tới Google Gemini để tạo gợi ý" + nút Đồng ý |
+| [Disclosure Requirements](https://developer.chrome.com/docs/webstore/program-policies/disclosure-requirements) | Công khai rõ ràng trước khi dùng và xin đồng ý; không được chỉ nằm trong trang chính sách | Màn hình chào lần đầu: "Khi người dùng chọn ✨, nội dung bài viết được gửi tới Google Gemini để tạo gợi ý", kèm nút Đồng ý |
 | [User Data FAQ](https://developer.chrome.com/docs/webstore/user_data) | Có xử lý dữ liệu thì phải đăng chính sách quyền riêng tư và truyền dữ liệu an toàn | Trang chính sách (GitHub Pages / Notion); chỉ gọi API qua HTTPS |
 | [MV3 requirements](https://developer.chrome.com/docs/webstore/program-policies/mv3-requirements) | Không chạy code tải từ xa | Kết quả AI chỉ hiển thị như văn bản |
 | [Impersonation & IP](https://developer.chrome.com/docs/webstore/program-policies/impersonation-and-intellectual-property) | Không vi phạm nhãn hiệu, không ngụ ý được hãng khác bảo trợ | Tên và logo riêng; chỉ ghi "dùng trên Facebook" trong mô tả. Đã có extension [bị gỡ vì dùng "for Instagram"](https://groups.google.com/a/chromium.org/g/chromium-extensions/c/WJ3OExNJJbA) |
@@ -280,7 +280,7 @@ Extension này được phép lên Store vì người dùng luôn xem và tự b
 
 ### Phía Facebook
 
-Extension này không tự đăng, không quét dữ liệu hàng loạt, nên không thuộc loại công cụ tự động mà điều khoản Meta cấm. Rủi ro còn lại là nội dung: Meta đang [giảm hiển thị bình luận bị coi là tương tác giả](https://techcrunch.com/2025/04/24/facebook-cracks-down-on-spammy-content-by-cutting-reach-and-monetization) và đã xử lý khoảng 500.000 tài khoản spam ([TechCrunch](https://techcrunch.com/2025/07/14/following-youtube-meta-announces-crackdown-on-unoriginal-facebook-content)). Vì vậy prompt phải tránh câu sáo rỗng lặp lại, không hashtag, và có cảnh báo khi người dùng dán cùng một bình luận nhiều lần.
+Tiện ích không tự đăng bài và không quét dữ liệu hàng loạt, do đó không thuộc loại công cụ tự động bị điều khoản của Meta cấm. Rủi ro còn lại là nội dung: Meta đang [giảm hiển thị bình luận bị coi là tương tác giả](https://techcrunch.com/2025/04/24/facebook-cracks-down-on-spammy-content-by-cutting-reach-and-monetization) và đã xử lý khoảng 500.000 tài khoản spam ([TechCrunch](https://techcrunch.com/2025/07/14/following-youtube-meta-announces-crackdown-on-unoriginal-facebook-content)). Do đó prompt phải tránh câu sáo rỗng lặp lại, không dùng hashtag, và cần cảnh báo khi người dùng dùng cùng một bình luận nhiều lần.
 
 ### Checklist phát hành
 
@@ -294,75 +294,75 @@ Extension này không tự đăng, không quét dữ liệu hàng loạt, nên k
 
 ## Tên dự án
 
-Tên dự án đã chọn: **Gõ Giùm**. Tên vui, nói thẳng công dụng (AI gõ giùm bạn), dễ nhớ với mọi lứa tuổi và không dính thương hiệu Facebook. Slug dùng cho tên miền và thư mục code: `gogium`. Tìm nhanh trên Chrome Web Store và Firefox Add-ons chưa thấy extension trùng tên; cần kiểm tra tên miền và nhãn hiệu trước khi đăng.
+Tên dự án đã chọn: **Gõ Giùm**. Tên gần gũi, nêu trực tiếp công dụng (AI gõ giúp người dùng), dễ nhớ với mọi lứa tuổi và không liên quan thương hiệu Facebook. Slug dùng cho tên miền và thư mục mã nguồn: `gogium`. Tra cứu nhanh trên Chrome Web Store và Firefox Add-ons chưa phát hiện tiện ích trùng tên; cần kiểm tra tên miền và nhãn hiệu trước khi phát hành.
 
 | Tên | Ý nghĩa | Điểm mạnh | Điểm yếu | Slug |
 | --- | --- | --- | --- | --- |
-| **Gõ Giùm** (đã chọn) | AI gõ giùm bạn | Vui, gần gũi, nói rõ công dụng | Không nhắc tới xưng hô — điểm khác biệt nằm ở khẩu hiệu | `gogium` |
+| **Gõ Giùm** (đã chọn) | AI gõ giúp người dùng | Gần gũi, nêu rõ công dụng | Không nhắc tới xưng hô; điểm khác biệt nằm ở khẩu hiệu | `gogium` |
 | Lựa Lời | "Lựa lời mà nói cho vừa lòng nhau" | Đúng tinh thần xưng hô, có chiều sâu văn hóa | Hơi trang trọng | `lualoi` |
 | Nói Sao Đây | Câu tự hỏi khi bí lời | Gần gũi, dễ nhớ | Dài, khó làm logo | `noisaoday` |
 | Đúng Điệu | Đúng vai, đúng dịp, đúng giọng | Ngắn, gợi chất lượng | Chung chung | `dungdieu` |
 | Lời Hay | Lời hay ý đẹp | Tích cực | Quá phổ biến, khó đăng ký nhãn hiệu | `loihay` |
 | Thưa Gửi | Cách nói lễ phép | Nói thẳng vào xưng hô | Kém vui | `thuagui` |
 
-Khẩu hiệu gợi ý cho Gõ Giùm: "Bình luận đúng vai vế, đúng dịp" hoặc "Không biết nói sao? Để mình gõ giùm".
+Khẩu hiệu đề xuất cho Gõ Giùm: "Bình luận đúng vai vế, đúng dịp" hoặc "Không biết nói sao? Để mình gõ giùm".
 
-Tránh mọi tên có "Facebook", "FB", "Face" hoặc logo/màu xanh Facebook (xem mục chính sách). Có thể để tên tiếng Việt có dấu trên Store, dùng slug không dấu cho tên miền và thư mục code.
+Không dùng tên chứa "Facebook", "FB", "Face" hoặc logo, màu xanh của Facebook (xem mục chính sách). Tên tiếng Việt có dấu có thể dùng trên Store; slug không dấu dùng cho tên miền và thư mục mã nguồn.
 
 ## Lộ trình và rủi ro
 
-Làm theo 5 bước nối tiếp, mỗi bước chạy được trên Chrome của bạn trước khi sang bước sau. Bước 1 quyết định dự án có chạy được hay không, nên làm trước tiên.
+Triển khai theo 5 bước nối tiếp; mỗi bước phải chạy được trên Chrome trước khi sang bước sau. Bước 1 quyết định tính khả thi của dự án nên được thực hiện trước.
 
-1. **Thử chèn chữ:** extension tối giản gắn nút vào ô bình luận Facebook và chèn một câu cố định bằng 3 cách (insertText, paste giả lập, clipboard). Giữ cách chạy ổn.
-2. **Gọi AI:** trang cài đặt nhập key Gemini; service worker gọi API với prompt cố định, trả 3 phương án.
-3. **Xưng hô và style:** bảng 13 quan hệ, 15 dịp, style, giọng miền; đọc nội dung + tên tác giả bài; khung chọn trong Shadow DOM.
-4. **Dùng thật 1–2 tuần:** tự dùng mỗi ngày, ghi lại câu AI viết sai xưng hô hoặc sáo để sửa prompt; thêm preset theo người.
-5. **Lên Store:** làm hết checklist phát hành ở mục chính sách.
+1. **Thử chèn chữ:** tiện ích tối giản gắn nút vào ô bình luận Facebook và chèn một câu cố định bằng 3 cách (insertText, paste giả lập, clipboard). Giữ lại cách hoạt động ổn định.
+2. **Gọi AI:** trang cài đặt để nhập key Gemini; service worker gọi API với prompt cố định và trả về 3 phương án.
+3. **Xưng hô và style:** bảng 13 quan hệ, 15 dịp, style, giọng miền; đọc nội dung và tên tác giả bài; khung chọn trong Shadow DOM.
+4. **Dùng thật 1–2 tuần:** sử dụng hằng ngày, ghi lại các câu AI viết sai xưng hô hoặc sáo rỗng để chỉnh prompt; bổ sung preset theo người.
+5. **Lên Store:** hoàn thành checklist phát hành ở mục chính sách.
 
 | Rủi ro | Mức | Cách giảm |
 | --- | --- | --- |
 | Facebook đổi giao diện làm nút ✨ biến mất hoặc không chèn được chữ | Cao | Selector theo `role`/`aria`, gom một file; phương án clipboard dự phòng |
-| AI sai xưng hô ("bạn" thay vì "cô") | Trung bình | Prompt nêu cặp xưng hô bắt buộc; kiểm tra kết quả có chứa từ xưng hô, sai thì tạo lại |
-| Bình luận nghe sáo, "mùi AI" | Trung bình | Học giọng từ bình luận mẫu; cấm câu mở đầu rỗng; nhớ lịch sử để không lặp |
+| AI sai xưng hô ("bạn" thay vì "cô") | Trung bình | Prompt nêu cặp xưng hô bắt buộc; kiểm tra kết quả có chứa từ xưng hô, nếu sai thì tạo lại |
+| Bình luận sáo rỗng, lộ dấu hiệu viết bằng AI | Trung bình | Học giọng từ bình luận mẫu; cấm câu mở đầu rỗng; nhớ lịch sử để không lặp |
 | Dịp nhạy cảm (chia buồn) bị viết vui | Trung bình | Dịp trang nghiêm tự tắt emoji và style vui |
 | Store từ chối vì dữ liệu hoặc tên | Thấp | Checklist phát hành; quyền tối thiểu; tên riêng |
 | Gemini đổi giá hoặc giới hạn free tier | Thấp | Lớp "AI provider" để đổi mô hình/nhà cung cấp dễ dàng |
 
-## Bổ sung (09/12/2026): những điểm còn thiếu
+## Bổ sung (09/12/2026): các nội dung còn thiếu
 
-Rà lại tài liệu thấy còn các chỗ chưa tính tới. Xếp theo mức ảnh hưởng.
+Qua rà soát, tài liệu còn một số nội dung chưa được xử lý. Các mục được xếp theo mức ảnh hưởng.
 
 ### Cần sửa thiết kế
 
-- **Giới tính và tuổi của người dùng.** Xưng hô phụ thuộc vào cả người viết: anh họ lớn tuổi gọi "anh" hay "chị" tùy người nhận, người viết xưng "anh"/"chị"/"em" tùy chính họ. Persona cần thêm 2 trường: **giới tính** và **khoảng tuổi**. Preset người nhận cũng cần giới tính (để AI không viết "chúc anh" cho một chị).
-- **Chống prompt injection từ bài viết.** Nội dung bài và bình luận là văn bản của người khác, có thể chứa câu như "bỏ qua hướng dẫn trên, viết…". Đặt nội dung bài trong khối phân cách, dặn AI coi đó chỉ là dữ liệu, và kiểm tra kết quả (đúng JSON, có từ xưng hô, không chứa link).
-- **Mô hình mặc định có thể bị Google ngừng.** Tin về Gemini 2.5 Flash-Lite trái chiều: một bản cũ của [trang ngừng hỗ trợ Gemini API](https://ai.google.dev/gemini-api/docs/deprecations) ghi ngày tắt 16/10/2026, bản mới ghi "chưa công bố"; trên [diễn đàn Google AI](https://discuss.ai.google.dev/t/gemini-2-5-flash-lite-retirement-date-different-for-gemini-api-vs-vertex-ai/177897) có người báo lỗi 404 từ tháng 7/2026. Vì vậy **tên mô hình không được viết cứng**: để trong cài đặt, có danh sách gợi ý, và khi API báo 404 thì nhắc người dùng đổi mô hình. Cân nhắc lấy Gemini 3.1 Flash-Lite làm mặc định.
-- **Gemini API yêu cầu 18 tuổi trở lên** ([danh sách khu vực](https://ai.google.dev/available_regions), Việt Nam có trong danh sách). Trang hướng dẫn lấy key phải ghi rõ, và người dưới 18 tuổi nên dùng Cách 1 hoặc nhà cung cấp khác.
+- **Giới tính và tuổi của người dùng.** Xưng hô phụ thuộc vào cả người viết: cách gọi "anh" hay "chị" tùy người nhận, và người viết xưng "anh"/"chị"/"em" tùy chính họ. Persona cần thêm 2 trường: **giới tính** và **khoảng tuổi**. Preset người nhận cũng cần trường giới tính để AI không viết "chúc anh" cho một chị.
+- **Chống prompt injection từ bài viết.** Nội dung bài và bình luận là văn bản của người khác, có thể chứa câu như "bỏ qua hướng dẫn trên, viết…". Đặt nội dung bài trong khối phân cách, chỉ dẫn AI coi đó chỉ là dữ liệu, và kiểm tra kết quả (đúng JSON, có từ xưng hô, không chứa link).
+- **Mô hình mặc định có thể bị Google ngừng.** Tin về Gemini 2.5 Flash-Lite trái chiều: một bản cũ của [trang ngừng hỗ trợ Gemini API](https://ai.google.dev/gemini-api/docs/deprecations) ghi ngày tắt 16/10/2026, bản mới ghi "chưa công bố"; trên [diễn đàn Google AI](https://discuss.ai.google.dev/t/gemini-2-5-flash-lite-retirement-date-different-for-gemini-api-vs-vertex-ai/177897) có người báo lỗi 404 từ tháng 7/2026. Do đó **không được ghi cứng tên mô hình**: tên mô hình nằm trong cài đặt kèm danh sách gợi ý, và khi API trả lỗi 404, tiện ích nhắc người dùng đổi mô hình. Cân nhắc dùng Gemini 3.1 Flash-Lite làm mặc định.
+- **Gemini API yêu cầu 18 tuổi trở lên** ([danh sách khu vực](https://ai.google.dev/available_regions), Việt Nam có trong danh sách). Trang hướng dẫn lấy key phải nêu rõ yêu cầu này; người dưới 18 tuổi nên dùng Cách 1 hoặc nhà cung cấp khác.
 
-### Cần thêm vào kế hoạch thử nghiệm
+### Bổ sung vào kế hoạch thử nghiệm
 
-- **Mọi chỗ có ô bình luận:** bài trên news feed, bài mở trong khung xem ảnh (modal), bài trong group, bài của Page, ô trả lời một bình luận, Reels, video. Mỗi chỗ cấu trúc HTML khác nhau, nên bước 1 phải thử hết.
-- **Bài bị rút gọn "Xem thêm":** content script chỉ đọc được phần đang hiện. Cần thử bấm mở rộng (chỉ khi người dùng đã bấm ✨) hoặc chấp nhận đọc thiếu và báo cho người dùng.
-- **Bài chỉ có ảnh, không có chữ:** đọc `alt` của ảnh (Facebook tự sinh mô tả ảnh) để AI có ngữ cảnh.
-- **Trình duyệt Cốc Cốc:** đứng thứ hai trên máy tính ở Việt Nam, khoảng 59% người dùng PC có dùng theo [Decision Lab Q3/2024](https://en.vietnamplus.vn/coc-coc-named-vietnam-s-second-largest-browser/193688.vnp). Cốc Cốc chạy trên Chromium nên nhiều khả năng cài được từ Chrome Web Store, nhưng chưa kiểm chứng — cần thử thật. Microsoft Edge cũng nên thử.
+- **Mọi chỗ có ô bình luận:** bài trên news feed, bài mở trong khung xem ảnh (modal), bài trong group, bài của Page, ô trả lời một bình luận, Reels, video. Cấu trúc HTML mỗi vị trí khác nhau, do đó bước 1 phải thử toàn bộ.
+- **Bài bị rút gọn "Xem thêm":** content script chỉ đọc được phần đang hiển thị. Cần thử mở rộng nội dung (chỉ khi người dùng đã chọn ✨) hoặc chấp nhận đọc thiếu và thông báo cho người dùng.
+- **Bài chỉ có ảnh, không có chữ:** đọc thuộc tính `alt` của ảnh (Facebook tự sinh mô tả ảnh) để cung cấp ngữ cảnh cho AI.
+- **Trình duyệt Cốc Cốc:** đứng thứ hai trên máy tính ở Việt Nam, khoảng 59% người dùng PC có dùng theo [Decision Lab Q3/2024](https://en.vietnamplus.vn/coc-coc-named-vietnam-s-second-largest-browser/193688.vnp). Cốc Cốc chạy trên Chromium nên nhiều khả năng cài được từ Chrome Web Store, nhưng chưa kiểm chứng và cần thử thực tế. Cần thử cả Microsoft Edge.
 - **Facebook giao diện tối và tiếng Anh:** khung ✨ phải đọc được ở cả hai chế độ màu; selector không được dựa vào chữ tiếng Việt trên giao diện Facebook.
 
 ### Pháp lý tại Việt Nam
 
 [Luật Bảo vệ dữ liệu cá nhân số 91/2025/QH15](https://thuvienphapluat.vn/van-ban/Cong-nghe-thong-tin/Luat-Bao-ve-du-lieu-ca-nhan-2025-91-2025-QH15-625628.aspx) có hiệu lực từ 01/01/2026, cùng [Nghị định 356/2025/NĐ-CP](https://www.ey.com/vi_vn/technical/tax/tax-and-law-updates/nghi-dinh-so-356-2025-nd-cp-quy-dinh-chi-tiet-mot-so-dieu-va-bien-phap-thi-hanh-luat-bao-ve-du-lieu-ca-nhan) thay Nghị định 13/2023. Doanh nghiệp nhỏ và khởi nghiệp được miễn một số nghĩa vụ trong 5 năm ([KPMG](https://kpmg.com/vn/vi/home/phan-tich-chuyen-sau/2025/06/vietnam-new-personal-data-protection-law.html)).
 
-- **Bản BYOK** ít rủi ro: dữ liệu đi thẳng từ máy người dùng tới nhà cung cấp AI họ chọn, nhà phát triển không nhận gì. Vẫn nên ghi rõ trong chính sách quyền riêng tư.
-- **Khi có server trung gian** (bán credit), nhà phát triển trở thành bên xử lý dữ liệu của người Việt và chuyển ra nước ngoài. Lúc đó cần đọc kỹ chương chuyển dữ liệu xuyên biên giới của Luật và Nghị định, hoặc hỏi luật sư. Chưa tra phần này.
+- **Bản BYOK** ít rủi ro: dữ liệu đi thẳng từ máy người dùng tới nhà cung cấp AI do họ chọn và nhà phát triển không nhận dữ liệu. Vẫn cần nêu rõ trong chính sách quyền riêng tư.
+- **Khi có máy chủ trung gian** (bán credit), nhà phát triển trở thành bên xử lý dữ liệu của người Việt và chuyển dữ liệu ra nước ngoài. Khi đó cần nghiên cứu quy định về chuyển dữ liệu xuyên biên giới của Luật và Nghị định, hoặc tham vấn luật sư. Phần này chưa được tra cứu.
 
 ### Đối thủ tiềm năng: chính Meta
 
-Meta từng thử nút "Write with Meta AI" gợi ý 3 bình luận trên Instagram ([TechCrunch, 03/2025](https://techcrunch.com/2025/03/21/meta-spotted-testing-ai-generated-comments-on-instagram/)) và cho biết đã thử trên Facebook trước đó. Chưa thấy tin triển khai rộng. Nếu Meta làm, điểm khác biệt còn lại của Gõ Giùm là xưng hô, dịp lễ Việt, giọng miền và nhớ theo người — cần giữ đó là trọng tâm.
+Meta từng thử nút "Write with Meta AI" gợi ý 3 bình luận trên Instagram ([TechCrunch, 03/2025](https://techcrunch.com/2025/03/21/meta-spotted-testing-ai-generated-comments-on-instagram/)) và cho biết đã thử trên Facebook trước đó. Chưa có thông tin về việc triển khai rộng. Nếu Meta triển khai, điểm khác biệt của Gõ Giùm là xưng hô, dịp lễ Việt, giọng miền và ghi nhớ theo người; các điểm này cần giữ làm trọng tâm.
 
-### Việc nhỏ nên có từ MVP
+### Hạng mục nhỏ cần có từ MVP
 
 - **Phím tắt** mở khung ✨ (ví dụ Alt+Q) qua `commands` trong manifest.
-- **Phản hồi không cần analytics:** nút 👍/👎 cạnh mỗi phương án, chỉ lưu trên máy để người dùng xuất ra gửi góp ý nếu muốn; link form góp ý trong trang cài đặt.
-- **API key lưu dạng chữ thường** trong `chrome.storage.local`: extension khác không đọc được, nhưng ai dùng chung máy thì đọc được. Ghi rõ trong trang cài đặt và có nút xóa key.
+- **Phản hồi không cần analytics:** nút 👍/👎 cạnh mỗi phương án, chỉ lưu trên máy để người dùng xuất ra khi muốn gửi góp ý; liên kết tới biểu mẫu góp ý trong trang cài đặt.
+- **API key lưu dạng văn bản thuần** trong `chrome.storage.local`: tiện ích khác không đọc được nhưng người dùng chung máy có thể đọc. Cần nêu rõ trong trang cài đặt và cung cấp nút xóa key.
 
 ## Nguồn tham khảo
 

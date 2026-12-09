@@ -176,7 +176,7 @@ function initial(name) {
 
 // ---------- 0. pages ----------
 
-const PAGES = ['start', 'you', 'templates', 'people', 'catalog', 'panel', 'data'];
+const PAGES = ['start', 'you', 'templates', 'people', 'catalog', 'panel', 'stats', 'access', 'data'];
 
 function currentPage() {
   const requested = window.location.hash.slice(1);

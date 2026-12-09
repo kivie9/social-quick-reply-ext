@@ -28,6 +28,8 @@
         <a href="#catalog" data-page="catalog"><span class="nav-label">Danh mục</span></a>
         <p class="nav-group">Khung &amp; dữ liệu</p>
         <a href="#panel" data-page="panel"><span class="nav-label">Khung ✨</span></a>
+        <a href="#stats" data-page="stats"><span class="nav-label">Thống kê</span></a>
+        <a href="#access" data-page="access"><span class="nav-label">Trang web và quyền</span></a>
         <a href="#data" data-page="data"><span class="nav-label">Dữ liệu</span></a>
       </nav>
       <div class="mode" role="group" aria-label="Màu của trang cài đặt">
@@ -330,30 +332,13 @@
         </div>
       </section>
 
-      <!-- ---------- 5. data ---------- -->
-      <section class="page cols" id="page-data" data-page="data" aria-labelledby="data-title" hidden>
+      <!-- ---------- 5b. stats ---------- -->
+      <section class="page cols" id="page-stats" data-page="stats" aria-labelledby="stats-title" hidden>
         <header class="page-head">
           <p class="eyebrow">Khung &amp; dữ liệu</p>
-<h1 id="data-title">Dữ liệu</h1>
-          <p>Gõ Giùm lưu trong bộ nhớ của Chrome. Không có máy chủ riêng; nhà phát triển không xem được dữ liệu nào.</p>
+          <h1 id="stats-title">Thống kê</h1>
+          <p>Số lần viết, số câu được chọn và số lần lỗi, tính trên máy này.</p>
         </header>
-
-        <div class="card" id="access-card">
-          <h2>Trang web và quyền truy cập</h2>
-          <p class="muted">Gõ Giùm chỉ chạy trên các trang bên dưới và chỉ đọc bài viết khi bạn bấm ✨ hoặc nhấn <kbd>Alt</kbd>+<kbd>Q</kbd> ở một ô bình luận. Không có quyền đọc lịch sử duyệt web, cookie hay các tab khác.</p>
-          <div class="access-cols">
-            <div>
-              <h3>Trang web hoạt động</h3>
-              <ul class="access-list" id="access-sites"></ul>
-            </div>
-            <div>
-              <h3>Địa chỉ AI</h3>
-              <ul class="access-list" id="access-ais"></ul>
-              <p class="muted">Quyền gọi một địa chỉ AI chỉ được xin khi bạn lưu AI đó, và dừng lại khi bạn xóa toàn bộ dữ liệu.</p>
-            </div>
-          </div>
-          <p class="muted">Ngoài ra, tiện ích dùng quyền <code>storage</code> để lưu cài đặt trong Chrome.</p>
-        </div>
 
         <div class="card" id="stats-card">
           <div class="step-head">
@@ -372,6 +357,41 @@
             <div><h3>Theo AI</h3><ul class="stat-list" id="stat-ais"></ul></div>
           </div>
         </div>
+      </section>
+
+      <!-- ---------- 5c. access ---------- -->
+      <section class="page cols" id="page-access" data-page="access" aria-labelledby="access-title" hidden>
+        <header class="page-head">
+          <p class="eyebrow">Khung &amp; dữ liệu</p>
+          <h1 id="access-title">Trang web và quyền</h1>
+          <p>Các trang web Gõ Giùm hoạt động và các quyền truy cập đã cấp.</p>
+        </header>
+
+        <div class="card" id="access-card">
+          <h2>Trang web và quyền truy cập</h2>
+          <p class="muted">Gõ Giùm chỉ chạy trên các trang bên dưới và chỉ đọc bài viết khi bạn bấm ✨ hoặc nhấn <kbd>Alt</kbd>+<kbd>Q</kbd> ở một ô bình luận. Không có quyền đọc lịch sử duyệt web, cookie hay các tab khác.</p>
+          <div class="access-cols">
+            <div>
+              <h3>Trang web hoạt động</h3>
+              <ul class="access-list" id="access-sites"></ul>
+            </div>
+            <div>
+              <h3>Địa chỉ AI</h3>
+              <ul class="access-list" id="access-ais"></ul>
+              <p class="muted">Quyền gọi một địa chỉ AI chỉ được xin khi bạn lưu AI đó, và dừng lại khi bạn xóa toàn bộ dữ liệu.</p>
+            </div>
+          </div>
+          <p class="muted">Ngoài ra, tiện ích dùng quyền <code>storage</code> để lưu cài đặt trong Chrome.</p>
+        </div>
+      </section>
+
+      <!-- ---------- 5. data ---------- -->
+      <section class="page cols" id="page-data" data-page="data" aria-labelledby="data-title" hidden>
+        <header class="page-head">
+          <p class="eyebrow">Khung &amp; dữ liệu</p>
+          <h1 id="data-title">Dữ liệu</h1>
+          <p>Gõ Giùm lưu trong bộ nhớ của Chrome. Không có máy chủ riêng; nhà phát triển không xem được dữ liệu nào.</p>
+        </header>
 
         <div class="card">
           <div class="storage-map">
