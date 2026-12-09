@@ -42,6 +42,7 @@ import { LIMITS, createId, normalizeTemplate } from '../shared/settings-model.js
 import { AiError, callAi, listModels } from '../background/ai-client.js';
 import { WORKER_CONFIG } from '../background/config.js';
 import { buildPrompt } from '../background/prompt.js';
+import { DEFAULT_SYSTEM_TEMPLATE, MAX_SYSTEM_TEMPLATE, PROMPT_VARIABLES, unknownVariables } from '../shared/prompt-template.js';
 import { summarize } from '../shared/stats.js';
 import { normalizeGenerateRequest, resolveChoice } from '../background/request.js';
 import {
@@ -1183,6 +1184,31 @@ const SITE_OF_HOST = [
   [/(^|\.)threads\.(com|net)$/, 'Threads'],
 ];
 
+/**
+ * "Cấp quyền" button for one AI address. permissions.request has to run
+ * straight from the click, so nothing is awaited before it. The list redraws
+ * itself through permissions.onAdded.
+ * @param {string} label @param {string} pattern
+ */
+function grantButton(label, pattern) {
+  const button = el('button', { className: 'btn small', text: 'Cấp quyền', attrs: { type: 'button', 'aria-label': `Cấp quyền gọi ${label}` } });
+  button.addEventListener('click', () => {
+    button.disabled = true;
+    chrome.permissions.request({ origins: [pattern] }).then(
+      (ok) => {
+        if (ok) return;
+        button.disabled = false;
+        button.textContent = 'Chưa được cấp, thử lại';
+      },
+      () => {
+        button.disabled = false;
+        button.textContent = 'Không cấp được, thử lại';
+      },
+    );
+  });
+  return button;
+}
+
 /** Lists the sites the content script runs on and the AI addresses, read from the manifest. */
 async function renderAccess() {
   const manifest = chrome.runtime.getManifest();
@@ -1211,7 +1237,7 @@ async function renderAccess() {
       el('li', {}, [
         el('strong', { text: provider.label }),
         el('span', { className: 'muted', text: pattern?.replace(/^https:\/\//, '').replace(/\/\*$/, '') ?? '' }),
-        el('span', { className: granted ? 'tag primary' : 'tag', text: granted ? 'Đã cấp' : 'Chưa cấp' }),
+        granted || !pattern ? el('span', { className: granted ? 'tag primary' : 'tag', text: granted ? 'Đã cấp' : 'Chưa cấp' }) : grantButton(provider.label, pattern),
       ]),
     );
   }
@@ -1311,6 +1337,75 @@ async function renderPromptPreview() {
   $('prompt-user').textContent = prompt.user;
 }
 
+/**
+ * The editable "writing rules" of the prompt. The text is saved as typed;
+ * {placeholders} are filled in by the worker on every request. Empty or
+ * unchanged text means "use the built-in rules".
+ */
+function initPromptEditor() {
+  const box = /** @type {HTMLTextAreaElement} */ ($('prompt-sys-edit'));
+  const count = $('prompt-sys-count');
+  const status = $('prompt-sys-status');
+  box.maxLength = MAX_SYSTEM_TEMPLATE;
+
+  const showCount = () => {
+    count.textContent = `${box.value.length}/${MAX_SYSTEM_TEMPLATE}`;
+    const unknown = unknownVariables(box.value);
+    if (unknown.length > 0) setStatus(status, `Biến không có trong danh sách: ${unknown.join(', ')}. Nó sẽ được gửi nguyên chữ.`, 'error');
+    else if (box.value.trim() === '') setStatus(status, 'Để trống thì dùng quy tắc mặc định.');
+    else setStatus(status, '');
+  };
+
+  /** @type {ReturnType<typeof setTimeout> | undefined} */
+  let timer;
+  const save = async () => {
+    window.clearTimeout(timer);
+    const current = await getPreferences();
+    await setPreferences({ ...current, systemPrompt: box.value });
+    toast(TEXT.saved);
+    void renderPromptPreview();
+  };
+
+  getPreferences().then((p) => {
+    box.value = p.systemPrompt || DEFAULT_SYSTEM_TEMPLATE;
+    showCount();
+  });
+
+  box.addEventListener('input', () => {
+    showCount();
+    window.clearTimeout(timer);
+    timer = window.setTimeout(() => void save(), 700);
+  });
+  box.addEventListener('change', () => void save());
+
+  const chips = $('prompt-vars');
+  chips.replaceChildren(
+    ...PROMPT_VARIABLES.map((variable) =>
+      el('button', {
+        className: 'var-chip',
+        attrs: { type: 'button', title: `${variable.hint}. Ví dụ: ${variable.sample || '(để trống)'}` },
+        on: {
+          click: () => {
+            const token = `{${variable.key}}`;
+            const start = box.selectionStart ?? box.value.length;
+            const end = box.selectionEnd ?? start;
+            if (box.value.length - (end - start) + token.length > MAX_SYSTEM_TEMPLATE) return;
+            box.setRangeText(token, start, end, 'end');
+            box.focus();
+            box.dispatchEvent(new Event('input'));
+          },
+        },
+      }, [el('span', { text: variable.label }), el('code', { text: `{${variable.key}}` })]),
+    ),
+  );
+
+  $('prompt-sys-reset').addEventListener('click', () => {
+    box.value = DEFAULT_SYSTEM_TEMPLATE;
+    showCount();
+    void save();
+  });
+}
+
 function initPromptPreview() {
   $('prompt-template').addEventListener('change', () => void renderPromptPreview());
   void renderPromptPreview();
@@ -1345,3 +1440,4 @@ initPages();
 await Promise.all([initConsent(), initAi(), initPersona(), initTemplates(), initCatalog(), initBindings()]);
 initData();
 initPromptPreview();
+initPromptEditor();

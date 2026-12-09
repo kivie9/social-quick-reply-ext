@@ -86,7 +86,7 @@ export function normalizeGenerateRequest(raw, limits) {
  *   personality: import('../shared/catalog.js').Personality,
  *   occasion: import('../shared/catalog.js').Occasion,
  *   styleLabel: string, styleInstruction?: string, lengthInstruction: string, emojiInstruction: string,
- *   regionInstruction: string, useComments: boolean, customPrompt?: string,
+ *   regionInstruction: string, useComments: boolean, customPrompt?: string, systemPrompt?: string,
  * }} ResolvedChoice
  */
 
@@ -98,6 +98,7 @@ export function normalizeGenerateRequest(raw, limits) {
  */
 export function resolveChoice(request, { persona, templates, preferences }) {
   const customPrompt = preferences?.customPrompt ?? '';
+  const systemPrompt = preferences?.systemPrompt ?? '';
   if (request.mode === 'template') {
     const template = templates.find((t) => t.id === request.templateId);
     if (!template) return null;
@@ -116,6 +117,7 @@ export function resolveChoice(request, { persona, templates, preferences }) {
       regionInstruction: findById(REGIONS, template.regionId ?? persona.region).instruction,
       useComments: request.post.comments.length > 0,
       customPrompt,
+      systemPrompt,
     };
   }
 
@@ -138,5 +140,6 @@ export function resolveChoice(request, { persona, templates, preferences }) {
     regionInstruction: findById(REGIONS, custom.regionId).instruction,
     useComments: request.post.comments.length > 0,
     customPrompt,
+    systemPrompt,
   };
 }

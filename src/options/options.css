@@ -208,6 +208,8 @@ main { padding: 32px clamp(16px, 3vw, 48px) 64px; max-width: 1500px; width: 100%
   .field select:open::picker-icon { rotate: 180deg; }
   .field select::picker(select) {
     margin-top: 4px; padding: 5px; max-height: min(440px, 60vh); scroll-padding-block: 4px; overflow-y: auto;
+    /* Open on whichever side has more room, so a field near the bottom opens upward instead of squeezing the list. */
+    position-try-order: most-block-size; position-try-fallbacks: flip-block;
     border: 1px solid var(--line); border-radius: 12px;
     background: var(--panel); color: var(--ink);
     box-shadow: 0 12px 32px -8px rgba(0, 0, 0, 0.35);
@@ -415,8 +417,8 @@ label.setting-row { cursor: pointer; }
 }
 .combo-toggle:hover { color: var(--ink); }
 .combo-list {
-  position: absolute; z-index: 20; top: calc(100% + 4px); left: 0; right: 0; margin: 0; padding: 5px;
-  list-style: none; max-height: 240px; overflow-y: auto;
+  position: fixed; z-index: 50; margin: 0; padding: 5px; box-sizing: border-box;
+  list-style: none; max-height: 380px; overflow-y: auto; overscroll-behavior: contain;
   background: var(--panel); border: 1px solid var(--line); border-radius: 12px;
   box-shadow: 0 12px 32px -8px rgba(0, 0, 0, 0.35);
 }
@@ -764,3 +766,22 @@ h1, h2, .brand-name { font-family: var(--serif); font-weight: 600; }
 .access-list .muted { font-size: 12px; overflow-wrap: anywhere; }
 .access-list .tag { margin-left: auto; }
 #access-card kbd { font: inherit; font-size: 12px; padding: 1px 6px; border: 1px solid var(--line); border-radius: 5px; background: var(--soft); }
+
+.access-list .btn.small { margin-left: auto; white-space: nowrap; }
+
+/* Editable system prompt */
+.prompt-edit {
+  width: 100%; box-sizing: border-box; padding: 12px 14px; border: 1px solid var(--line); border-radius: 8px;
+  background: var(--field); color: var(--ink); resize: vertical; min-height: 9em;
+  font: 13px/1.6 ui-monospace, "Cascadia Mono", Consolas, monospace;
+}
+.prompt-edit:focus { outline: 1px solid var(--accent); border-color: var(--accent); }
+.var-chips { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 8px; }
+.var-chip {
+  display: inline-flex; align-items: center; gap: 6px; padding: 4px 10px; border: 1px solid var(--line); border-radius: 999px;
+  background: var(--soft); color: var(--ink); font: inherit; font-size: 12.5px; cursor: pointer;
+}
+.var-chip code { color: var(--accent); font-size: 12px; }
+.var-chip:hover { border-color: var(--accent); }
+.prompt-edit-bar { display: flex; align-items: center; flex-wrap: wrap; gap: 10px 14px; margin-top: 10px; }
+.prompt-edit-bar .status { margin-left: auto; }

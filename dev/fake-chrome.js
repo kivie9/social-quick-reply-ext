@@ -31,12 +31,24 @@
   };
   window.chrome = {
     storage: { sync: createArea(), local: createArea(), onChanged: { addListener: (listener) => listeners.push(listener) } },
-    permissions: {
-      request: async () => true,
-      contains: async () => true,
-      getAll: async () => ({ origins: [] }),
-      remove: async () => true,
-    },
+    permissions: (() => {
+      // Stateful stand-in: nothing is granted until request() is called, so the
+      // "Cấp quyền" buttons can be tried in the preview.
+      const granted = new Set();
+      const listeners = new Set();
+      return {
+        request: async ({ origins = [] } = {}) => {
+          for (const origin of origins) granted.add(origin);
+          for (const listener of listeners) listener({ origins });
+          return true;
+        },
+        contains: async ({ origins = [] } = {}) => origins.every((origin) => granted.has(origin)),
+        getAll: async () => ({ origins: [...granted] }),
+        remove: async () => true,
+        onAdded: { addListener: (fn) => listeners.add(fn) },
+        onRemoved: { addListener: () => {} },
+      };
+    })(),
     runtime: { getManifest: () => ({ host_permissions: [] }) },
   };
 })();

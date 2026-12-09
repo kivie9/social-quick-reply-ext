@@ -19,6 +19,7 @@ import {
 } from './catalog.js';
 import { DEFAULT_PROVIDER_ID, PROVIDERS, hasOwnUrl } from './providers.js';
 import { DEFAULT_THEME_ID, THEMES } from './themes.js';
+import { normalizeSystemTemplate } from './prompt-template.js';
 
 export const LIMITS = Object.freeze({
   maxTemplates: 30,
@@ -308,14 +309,15 @@ export function normalizeAiSettings(raw) {
  * `autoGenerate` asks the AI as soon as the panel opens (on by default); when
  * off, the panel waits for the user to press the write button.
  * `lengthId`/`lengthChars` set how long templates write; `customPrompt` is the
- * user's own extra instruction added to every request.
- * @typedef {{ autoSend: boolean, autoRemember: boolean, readComments: boolean, autoGenerate: boolean, lengthId: string, lengthChars: number, customPrompt: string, theme: string }} Preferences
+ * user's own extra instruction added to every request; `systemPrompt` is the
+ * user's rewrite of the writing rules ('' = the built-in ones).
+ * @typedef {{ autoSend: boolean, autoRemember: boolean, readComments: boolean, autoGenerate: boolean, lengthId: string, lengthChars: number, customPrompt: string, systemPrompt: string, theme: string }} Preferences
  * @param {unknown} raw
  * @returns {Preferences}
  */
 export function normalizePreferences(raw) {
   const value = asObject(raw);
-  return { autoSend: value.autoSend === true, autoRemember: value.autoRemember === true, readComments: value.readComments === true, autoGenerate: value.autoGenerate !== false, lengthId: pickId(value.lengthId, LENGTHS, 'medium'), lengthChars: normalizeLengthChars(value.lengthChars), customPrompt: cleanString(value.customPrompt, LIMITS.maxCustomPrompt), theme: pickId(value.theme, THEMES, DEFAULT_THEME_ID) };
+  return { autoSend: value.autoSend === true, autoRemember: value.autoRemember === true, readComments: value.readComments === true, autoGenerate: value.autoGenerate !== false, lengthId: pickId(value.lengthId, LENGTHS, 'medium'), lengthChars: normalizeLengthChars(value.lengthChars), customPrompt: cleanString(value.customPrompt, LIMITS.maxCustomPrompt), systemPrompt: normalizeSystemTemplate(value.systemPrompt), theme: pickId(value.theme, THEMES, DEFAULT_THEME_ID) };
 }
 
 /**

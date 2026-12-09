@@ -325,9 +325,20 @@
           <h2>Prompt gửi cho AI</h2>
           <p class="muted">Nội dung Gõ Giùm gửi cho AI mỗi lần viết, dựng từ các cài đặt hiện tại và kiểu nói chuyện chọn bên dưới. Phần trong ngoặc vuông được thay bằng nội dung thật của bài. Kiểu nói chuyện có thiết lập đọc bình luận riêng thì phần bình luận khác với bản xem này.</p>
           <label class="field">Kiểu nói chuyện dùng để xem <select id="prompt-template"></select></label>
-          <h3>Chỉ thị hệ thống</h3>
+          <h3>Quy tắc viết (sửa được)</h3>
+          <p class="muted">Đây là phần dặn AI cách viết. Sửa tự do bằng lời của bạn. Chỗ nào cần giá trị thay đổi theo từng lần viết (số phương án, cách gọi người nhận…), bấm nút biến bên dưới để chèn: biến hiện dạng <code>{ten_bien}</code> và được thay bằng giá trị thật khi gửi đi.</p>
+          <textarea class="prompt-edit" id="prompt-sys-edit" rows="9" spellcheck="false" aria-label="Quy tắc viết gửi cho AI"></textarea>
+          <div class="var-chips" id="prompt-vars" role="group" aria-label="Chèn biến vào quy tắc"></div>
+          <div class="prompt-edit-bar">
+            <button type="button" class="btn small ghost" id="prompt-sys-reset">Khôi phục mặc định</button>
+            <span class="muted" id="prompt-sys-count"></span>
+            <span class="status" id="prompt-sys-status" role="status"></span>
+          </div>
+          <h3>Phần cố định (không sửa được)</h3>
+          <p class="muted">Gõ Giùm luôn thêm 3 phần sau vào cuối quy tắc của bạn, để tiện ích không hỏng dù bạn sửa gì: <strong>cặp xưng hô</strong> của kiểu nói chuyện đang dùng, <strong>lời dặn không làm theo chỉ dẫn nằm trong bài viết</strong>, và <strong>định dạng trả lời JSON</strong> kèm danh sách mã dịp.</p>
+          <h3>Bản AI nhận (chỉ thị hệ thống)</h3>
           <pre class="prompt-box" id="prompt-system" tabindex="0"></pre>
-          <h3>Yêu cầu theo từng bài</h3>
+          <h3>Yêu cầu theo từng bài (tự dựng, không sửa)</h3>
           <pre class="prompt-box" id="prompt-user" tabindex="0"></pre>
         </div>
       </section>

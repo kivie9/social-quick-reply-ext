@@ -4,6 +4,45 @@
 let counter = 0;
 
 /**
+ * Keeps a dropdown list on screen. The list is position:fixed, so the scrolling
+ * form it sits in cannot clip it; it opens below the field, or above when
+ * there is more room there, and is only as tall as the room it has.
+ * @param {HTMLElement} list
+ * @param {HTMLElement} anchor
+ * @returns {() => void} call after the list is shown
+ */
+function followAnchor(list, anchor) {
+  const GAP = 4;
+  const MAX = 380;
+  const MIN_WIDTH = 240;
+  const MARGIN = 8;
+  function place() {
+    if (list.hidden) return;
+    const box = anchor.getBoundingClientRect();
+    const view = anchor.ownerDocument.defaultView;
+    const below = view.innerHeight - box.bottom - GAP - MARGIN;
+    const above = box.top - GAP - MARGIN;
+    const up = below < Math.min(MAX, list.scrollHeight) && above > below;
+    const room = Math.max(120, Math.min(MAX, up ? above : below));
+    const width = Math.min(Math.max(box.width, MIN_WIDTH), view.innerWidth - 2 * MARGIN);
+    list.style.left = `${Math.max(MARGIN, Math.min(box.left, view.innerWidth - width - MARGIN))}px`;
+    list.style.width = `${width}px`;
+    list.style.maxHeight = `${room}px`;
+    if (up) {
+      list.style.top = 'auto';
+      list.style.bottom = `${view.innerHeight - box.top + GAP}px`;
+    } else {
+      list.style.bottom = 'auto';
+      list.style.top = `${box.bottom + GAP}px`;
+    }
+  }
+  const view = anchor.ownerDocument.defaultView;
+  view?.addEventListener('scroll', place, true);
+  view?.addEventListener('resize', place);
+  return place;
+}
+
+/**
  * Lower-case without accents, so "chu" finds "Chú" and "dong nghiep" finds
  * "Đồng nghiệp".
  * @param {string} text
@@ -38,6 +77,7 @@ export function attachCombo(input, getItems) {
   list.setAttribute('role', 'listbox');
   list.hidden = true;
   wrap.append(toggle, list);
+  const place = followAnchor(list, wrap);
 
   input.setAttribute('role', 'combobox');
   input.setAttribute('aria-autocomplete', 'list');
@@ -97,6 +137,7 @@ export function attachCombo(input, getItems) {
       }),
     );
     list.hidden = false;
+    place();
     input.setAttribute('aria-expanded', 'true');
     const current = shown.indexOf(input.value.trim());
     highlight(all ? current : -1);
@@ -179,6 +220,7 @@ export function attachSelectSearch(select) {
   list.setAttribute('role', 'listbox');
   list.hidden = true;
   wrap.append(input, toggle, list);
+  const place = followAnchor(list, wrap);
 
   /** @type {HTMLOptionElement[]} */
   let shown = [];
@@ -238,6 +280,7 @@ export function attachSelectSearch(select) {
           })),
     );
     list.hidden = false;
+    place();
     input.setAttribute('aria-expanded', 'true');
     highlight(shown.findIndex((o) => o.value === select.value));
   }
