@@ -2,6 +2,10 @@
 // panel can be exercised on the local test page without Chrome APIs or an AI key.
 import { DEFAULT_TEMPLATES, OCCASIONS, findById, resolveAddress } from '../src/shared/catalog.js';
 import { normalizeCustomChoice, normalizePersona, normalizePreferences } from '../src/shared/settings-model.js';
+import { applyCatalogData, validateCatalog } from '../src/shared/remote-catalog.js';
+
+// The catalog is loaded from the published file, the same data the extension downloads.
+applyCatalogData(validateCatalog(await (await fetch('../site/catalog.json')).json()));
 
 const DELAY_MS = 600;
 const wait = (ms) => new Promise((resolve) => setTimeout(resolve, ms));

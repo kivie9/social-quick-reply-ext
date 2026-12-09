@@ -26,7 +26,8 @@ function block(tag, body) {
   return `<${tag}>\n${sanitizeUntrusted(body)}\n</${tag}>`;
 }
 
-const DETECTABLE_OCCASIONS = OCCASIONS.filter((o) => o.id !== 'auto');
+// A function, not a constant: the occasions are loaded from the published catalog after import.
+const detectableOccasions = () => OCCASIONS.filter((o) => o.id !== 'auto');
 
 /** How each site names a comment, and its limits. Unknown sites count as Facebook. */
 const PLATFORM_RULES = Object.freeze({
@@ -49,8 +50,8 @@ const PLATFORM_RULES = Object.freeze({
  */
 export function buildPrompt({ choice, post, refinementId, previousOptions, optionsCount, recentComments = [], strictAddress = false }) {
   const autoOccasion = choice.occasion.id === 'auto';
-  const occasionList = DETECTABLE_OCCASIONS.map((o) => `${o.id} (${o.label})`).join(', ');
-  const solemnList = DETECTABLE_OCCASIONS.filter((o) => o.solemn).map((o) => o.id).join(', ');
+  const occasionList = detectableOccasions().map((o) => `${o.id} (${o.label})`).join(', ');
+  const solemnList = detectableOccasions().filter((o) => o.solemn).map((o) => o.id).join(', ');
 
   const platform = PLATFORM_RULES[post.platform] ?? PLATFORM_RULES.facebook;
   // The writing rules are the user's to edit; the three blocks after them are

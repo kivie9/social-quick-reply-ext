@@ -3,6 +3,8 @@ import assert from 'node:assert/strict';
 import { buildPrompt, sanitizeUntrusted } from '../src/background/prompt.js';
 import { normalizeGenerateRequest, resolveChoice } from '../src/background/request.js';
 import { DEFAULT_TEMPLATES } from '../src/shared/catalog.js';
+import { loadTestCatalog } from './helpers/load-catalog.js';
+loadTestCatalog();
 
 const LIMITS = {
   maxPostChars: 100,

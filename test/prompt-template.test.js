@@ -12,6 +12,8 @@ import { buildPrompt } from '../src/background/prompt.js';
 import { normalizePreferences } from '../src/shared/settings-model.js';
 import { normalizeGenerateRequest, resolveChoice } from '../src/background/request.js';
 import { LIMITS } from '../src/shared/settings-model.js';
+import { loadTestCatalog } from './helpers/load-catalog.js';
+loadTestCatalog();
 
 const persona = { gender: 'female', ageRange: '25-34', region: 'south' };
 const templates = [{ id: 't1', name: 'Cô Ba', relationId: 'uncle-aunt-paternal', gender: 'female', personalityId: 'polite', styleId: 'warm' }];

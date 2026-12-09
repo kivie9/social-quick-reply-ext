@@ -1,6 +1,6 @@
 {
   "name": "gogium",
-  "version": "0.3.0",
+  "version": "0.4.0",
   "private": true,
   "description": "Chrome extension gợi ý bình luận tiếng Việt theo xưng hô và dịp.",
   "type": "module",

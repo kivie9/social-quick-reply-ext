@@ -2,6 +2,10 @@ import { generateComments, getReadiness } from './generate.js';
 import { AiError } from './ai-client.js';
 import { ERROR_CODE, MESSAGE } from '../shared/messages.js';
 import { hasConsent } from '../shared/storage.js';
+import { refreshRemoteCatalog } from '../shared/catalog-sync.js';
+
+// Keep the published catalog current; does nothing unless the stored copy is older than 6 hours.
+void refreshRemoteCatalog();
 
 /** Sites the content script runs on; keep in sync with manifest.json content_scripts. */
 export const CONTENT_ORIGINS = Object.freeze([

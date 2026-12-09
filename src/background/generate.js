@@ -7,6 +7,8 @@ import { ERROR_CODE } from '../shared/messages.js';
 import { demoComments } from './demo.js';
 import { connectionLabel, originPattern, resolveConnection } from '../shared/providers.js';
 import { getAiSettings, getApiKey, getCustomCatalog, getPersona, getPreferences, getRecentComments, getTemplates, hasConsent, addStatEvent } from '../shared/storage.js';
+import { refreshRemoteCatalog } from '../shared/catalog-sync.js';
+import { isCatalogLoaded } from '../shared/remote-catalog.js';
 
 /**
  * Errors after which the next connection is worth trying: the provider is
@@ -121,7 +123,9 @@ export async function generateComments(rawRequest) {
 async function produceComments(rawRequest, meta) {
   const { limits } = WORKER_CONFIG;
   // The request may name a recipient type the user added; load those first.
+  await refreshRemoteCatalog();
   await getCustomCatalog();
+  if (!isCatalogLoaded()) throw new AiError(ERROR_CODE.CATALOG_UNAVAILABLE);
   const request = normalizeGenerateRequest(rawRequest, limits);
   if (!request) throw new AiError(ERROR_CODE.BAD_REQUEST, 'invalid request');
 

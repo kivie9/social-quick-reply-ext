@@ -20,15 +20,16 @@ export const PROMPT_VARIABLES = Object.freeze([
   { key: 'dip_trang_nghiem', label: 'Các dịp trang nghiêm', hint: 'Chia buồn, ốm đau, giỗ: dịp không được đùa', sample: 'condolence, illness, memorial' },
 ]);
 
-/** The prompt used until the user changes it. */
-export const DEFAULT_SYSTEM_TEMPLATE = [
-  'Bạn giúp người dùng viết {nen_tang} bằng tiếng Việt, tự nhiên như người thật viết.',
-  '{gioi_han}',
-  'Viết {so_phuong_an} phương án khác nhau rõ rệt về ý và cách mở đầu.',
-  'Không nhắc mình là AI. Không dùng hashtag. Không chèn đường link. Không bịa thông tin cụ thể mà bài không nói.',
-  'Tránh câu sáo rỗng lặp lại như "Chúc mừng hạnh phúc" đứng một mình.',
-  'Nếu dịp là một trong: {dip_trang_nghiem} thì viết ngắn, chân thành, không đùa, không emoji, bất kể style.',
-].join('\n');
+/**
+ * The prompt used until the user changes it. It comes from the published
+ * catalog (see remote-catalog.js), so it is empty until that has loaded.
+ */
+export let DEFAULT_SYSTEM_TEMPLATE = '';
+
+/** @param {string} text */
+export function setDefaultSystemTemplate(text) {
+  DEFAULT_SYSTEM_TEMPLATE = text;
+}
 
 /**
  * Longest template accepted, in characters. It is saved with the other

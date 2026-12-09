@@ -6,6 +6,8 @@ import { pickWellAddressed } from '../src/background/generate.js';
 import { PROVIDERS, getProvider, isProviderAvailable } from '../src/shared/providers.js';
 import { normalizeFeedback, normalizeRecentComments } from '../src/shared/settings-model.js';
 import { OCCASIONS, PERSONALITIES } from '../src/shared/catalog.js';
+import { loadTestCatalog } from './helpers/load-catalog.js';
+loadTestCatalog();
 
 const address = { call: 'cô', self: 'cháu' };
 

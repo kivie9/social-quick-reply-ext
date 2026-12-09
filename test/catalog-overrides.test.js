@@ -12,6 +12,8 @@ import {
   findRelationChoice,
   RELATIONS,
 } from '../src/shared/catalog.js';
+import { loadTestCatalog } from './helpers/load-catalog.js';
+loadTestCatalog();
 
 describe('built-in catalog entries can be edited', () => {
   it('keeps overrides only for built-in ids', () => {

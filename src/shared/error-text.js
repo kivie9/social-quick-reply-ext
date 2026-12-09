@@ -13,5 +13,6 @@ export const ERROR_TEXT = deepFreeze({
   'bad-response': 'AI trả kết quả không đọc được.',
   'bad-request': 'Yêu cầu không hợp lệ (mô hình hoặc cài đặt chưa đúng).',
   'provider-error': 'Nhà cung cấp AI báo lỗi.',
+  'catalog-unavailable': 'Chưa tải được danh mục từ máy chủ. Kiểm tra kết nối mạng rồi thử lại.',
   'context-invalidated': 'Gõ Giùm vừa được cập nhật; trang này đang dùng bản cũ.',
 });

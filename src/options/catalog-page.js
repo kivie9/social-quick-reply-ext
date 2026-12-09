@@ -118,7 +118,7 @@ const SECTIONS = [
  *   setStatus: (target: HTMLElement, message: string, kind?: 'info' | 'success' | 'error') => void,
  *   toast: (message: string) => void,
  *   initial: (name: string) => string,
- *   confirm: (message: string) => boolean,
+ *   confirm: (options: { message: string, confirmLabel?: string, danger?: boolean }) => Promise<boolean>,
  *   onChange: () => void,
  * }} ui
  */
@@ -217,7 +217,7 @@ export function createCatalogPage(ui) {
                     attrs: { type: 'button', 'aria-label': `Khôi phục ${item.label} về mặc định` },
                     on: {
                       click: async () => {
-                        if (!ui.confirm(`Khôi phục "${item.label}" về bản mặc định? Các chỉnh sửa của bạn sẽ mất.`)) return;
+                        if (!(await ui.confirm({ message: `Khôi phục "${item.label}" về bản mặc định? Các chỉnh sửa của bạn sẽ mất.`, confirmLabel: 'Khôi phục', danger: true }))) return;
                         const { overrides } = await getCustomCatalog();
                         await updateCustomCatalog({ overrides: { ...overrides, [section.key]: overrides[section.key].filter((o) => o.id !== item.id) } });
                         ui.onChange();
@@ -243,7 +243,7 @@ export function createCatalogPage(ui) {
               attrs: { type: 'button', 'aria-label': `Xóa ${item.label}` },
               on: {
                 click: async () => {
-                  if (!ui.confirm(`Xóa "${item.label}"? Kiểu nói chuyện đang dùng sẽ quay về lựa chọn đầu tiên. Ẩn bằng công tắc thì mục vẫn được giữ.`)) return;
+                  if (!(await ui.confirm({ message: `Xóa "${item.label}"? Kiểu nói chuyện đang dùng sẽ quay về lựa chọn đầu tiên. Ẩn bằng công tắc thì mục vẫn được giữ.`, confirmLabel: 'Xóa', danger: true }))) return;
                   await updateCustomCatalog({ [section.key]: custom.filter((c) => c.id !== item.id) });
                   ui.onChange();
                 },
@@ -289,8 +289,8 @@ export function createCatalogPage(ui) {
         el('div', { className: 'grow' }, [el('h2', { text: section.title, attrs: { id: `${p}-title` } }), el('p', { className: 'muted', text: section.intro })]),
         addButton,
       ]),
-      form,
-      list,
+      // List and editor sit side by side on wide screens, stacked otherwise.
+      el('div', { className: 'section-body' }, [form, list]),
     ]);
     return { card, render };
   }

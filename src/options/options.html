@@ -467,6 +467,17 @@
     </main>
   </div>
 
+  <dialog class="confirm-dialog" id="confirm-dialog" aria-labelledby="confirm-dialog-title" aria-describedby="confirm-dialog-message">
+    <form method="dialog">
+      <h2 id="confirm-dialog-title" data-confirm-title></h2>
+      <p id="confirm-dialog-message" data-confirm-message></p>
+      <div class="confirm-actions">
+        <button type="submit" class="btn" value="cancel" data-confirm-cancel></button>
+        <button type="submit" class="btn primary" value="ok" data-confirm-ok></button>
+      </div>
+    </form>
+  </dialog>
+
   <div class="toast" id="toast" role="status" aria-live="polite" hidden></div>
   <script type="module" src="options.js"></script>
 </body>

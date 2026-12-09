@@ -1,6 +1,8 @@
 import { describe, it } from 'node:test';
 import assert from 'node:assert/strict';
 import { clamp, computeButtonPosition, computePanelPosition, computeToolbarSpot } from '../src/content/ui/position.js';
+import { loadTestCatalog } from './helpers/load-catalog.js';
+loadTestCatalog();
 
 const viewport = { width: 1000, height: 800, margin: 8 };
 

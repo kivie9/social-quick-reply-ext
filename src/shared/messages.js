@@ -23,4 +23,5 @@ export const ERROR_CODE = Object.freeze({
   NETWORK: 'network',
   BAD_RESPONSE: 'bad-response',
   PROVIDER_ERROR: 'provider-error',
+  CATALOG_UNAVAILABLE: 'catalog-unavailable',
 });

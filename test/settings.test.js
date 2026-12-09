@@ -12,6 +12,8 @@ import {
 import { DEFAULT_TEMPLATES, RELATIONS, resolveAddress } from '../src/shared/catalog.js';
 import { originPattern, parseBaseUrl } from '../src/shared/providers.js';
 import { authorKeyFromHref } from '../src/content/author-key.js';
+import { loadTestCatalog } from './helpers/load-catalog.js';
+loadTestCatalog();
 
 describe('settings normalisers', () => {
   it('falls back to safe defaults for garbage input', () => {

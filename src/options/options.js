@@ -35,6 +35,7 @@ import { createElement } from '../shared/dom.js';
 import { initColorMode } from './color-mode.js';
 import { attachCombo, attachSelectSearch } from './combobox.js';
 import { createCatalogPage } from './catalog-page.js';
+import { confirmDialog, initConfirmDialog } from './confirm-dialog.js';
 import { authorKeyFromInput } from '../content/author-key.js';
 import { THEMES } from '../shared/themes.js';
 import { ERROR_TEXT } from '../shared/error-text.js';
@@ -43,6 +44,7 @@ import { AiError, callAi, listModels } from '../background/ai-client.js';
 import { WORKER_CONFIG } from '../background/config.js';
 import { buildPrompt } from '../background/prompt.js';
 import { DEFAULT_SYSTEM_TEMPLATE, MAX_SYSTEM_TEMPLATE, PROMPT_VARIABLES, unknownVariables } from '../shared/prompt-template.js';
+import { refreshRemoteCatalog } from '../shared/catalog-sync.js';
 import { summarize } from '../shared/stats.js';
 import { normalizeGenerateRequest, resolveChoice } from '../background/request.js';
 import {
@@ -451,7 +453,7 @@ async function renderAiList() {
             attrs: { type: 'button', 'aria-label': `${TEXT.remove} ${provider.label}` },
             on: {
               click: async () => {
-                if (!window.confirm(TEXT.confirmDeleteAi(connectionLabel(connection)))) return;
+                if (!(await confirmDialog({ message: TEXT.confirmDeleteAi(connectionLabel(connection)), confirmLabel: 'Xóa', danger: true }))) return;
                 await setApiKey(connection.id, '');
                 if (editingAiId === connection.id) closeAiForm();
                 await saveConnections(connections.filter((c) => c.id !== connection.id));
@@ -884,7 +886,7 @@ async function renderTemplates() {
           attrs: { type: 'button' },
           on: {
             click: async () => {
-              if (!window.confirm(TEXT.confirmDeleteTemplate(template.name))) return;
+              if (!(await confirmDialog({ message: TEXT.confirmDeleteTemplate(template.name), confirmLabel: 'Xóa', danger: true }))) return;
               await setTemplates((await getTemplates()).filter((t) => t.id !== template.id));
               if (editingTemplateId === template.id) closeTemplateForm();
             },
@@ -936,7 +938,7 @@ const catalogPage = createCatalogPage({
   setStatus,
   toast,
   initial,
-  confirm: (message) => window.confirm(message),
+  confirm: confirmDialog,
   onChange: () => refreshAfterCatalogChange(),
 });
 
@@ -983,7 +985,7 @@ async function initTemplates() {
     if (event.key === 'Escape') closeTemplateForm();
   });
   $('tpl-reset').addEventListener('click', async () => {
-    if (!window.confirm(TEXT.confirmResetTemplates)) return;
+    if (!(await confirmDialog({ message: TEXT.confirmResetTemplates, confirmLabel: 'Thay toàn bộ', danger: true }))) return;
     await setTemplates(DEFAULT_TEMPLATES.map((t) => ({ ...t })));
     closeTemplateForm();
   });
@@ -1111,7 +1113,7 @@ async function initBindings() {
     person.profile.placeholder = PROFILE_PLACEHOLDERS[/** @type {'facebook'} */ (person.platform.value)];
   });
   $('clear-bindings').addEventListener('click', async () => {
-    if (window.confirm(TEXT.confirmClearBindings)) await clearBindings();
+    if (await confirmDialog({ message: TEXT.confirmClearBindings, confirmLabel: 'Xóa', danger: true })) await clearBindings();
   });
 }
 
@@ -1151,14 +1153,14 @@ function initData() {
   feedbackLink.href = FEEDBACK_URL;
   $('export-feedback').addEventListener('click', () => void exportFeedback());
   $('clear-history').addEventListener('click', async () => {
-    if (!window.confirm(TEXT.confirmClearHistory)) return;
+    if (!(await confirmDialog({ message: TEXT.confirmClearHistory, confirmLabel: 'Xóa', danger: true }))) return;
     await clearHistory();
     setStatus($('data-status'), TEXT.historyCleared, 'success');
   });
   void renderHistorySummary();
 
   $('clear-stats').addEventListener('click', async () => {
-    if (!window.confirm(TEXT.confirmClearStats)) return;
+    if (!(await confirmDialog({ message: TEXT.confirmClearStats, confirmLabel: 'Xóa', danger: true }))) return;
     await clearStats();
     await renderStats();
   });
@@ -1167,7 +1169,7 @@ function initData() {
   chrome.permissions.onRemoved?.addListener(() => void renderAccess());
 
   $('clear-all').addEventListener('click', async () => {
-    if (!window.confirm(TEXT.confirmClearAll)) return;
+    if (!(await confirmDialog({ message: TEXT.confirmClearAll, confirmLabel: 'Xóa tất cả', danger: true }))) return;
     await clearAll();
     await removeOptionalHostPermissions();
     setStatus($('data-status'), TEXT.cleared, 'success');
@@ -1436,7 +1438,10 @@ chrome.storage.onChanged.addListener((changes) => {
 });
 
 initColorMode();
+initConfirmDialog();
 initPages();
+// The page needs the published catalog before it can draw any list.
+await refreshRemoteCatalog();
 await Promise.all([initConsent(), initAi(), initPersona(), initTemplates(), initCatalog(), initBindings()]);
 initData();
 initPromptPreview();

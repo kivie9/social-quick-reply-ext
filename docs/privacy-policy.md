@@ -2,7 +2,7 @@
 
 Có hiệu lực từ ngày 09/12/2026. [English version below](#privacy-policy-of-gõ-giùm).
 
-Gõ Giùm là tiện ích Chrome gợi ý bình luận tiếng Việt trên Facebook, Threads và X, đúng xưng hô và đúng dịp. Gõ Giùm **không có máy chủ riêng**. Nhà phát triển không nhận, không lưu và không truy cập dữ liệu của người dùng.
+Gõ Giùm là tiện ích Chrome gợi ý bình luận tiếng Việt trên Facebook, Threads và X, đúng xưng hô và đúng dịp. Gõ Giùm **không có máy chủ xử lý dữ liệu người dùng**. Nhà phát triển không nhận, không lưu và không truy cập dữ liệu của người dùng. Tiện ích chỉ tải một tệp danh mục công khai (xem mục 2).
 
 Gõ Giùm không liên kết với, không được tài trợ hay chứng nhận bởi Meta Platforms, Inc. (Facebook, Threads) hoặc X Corp.
 
@@ -28,9 +28,11 @@ Khi người dùng chọn nhà cung cấp AI và nhập API key **của chính m
 - tối đa 15 câu đã chọn gần đây, để AI tránh lặp lại;
 - API key của người dùng, dùng để xác thực với nhà cung cấp.
 
+**Tải danh mục công khai.** Tiện ích tải tệp `https://gogium.onigix.com/catalog.json` (danh sách quan hệ, xưng hô, tính cách, phong cách, dịp và câu lệnh gửi cho AI). Tệp được tải khi mở trang cài đặt hoặc khi cần, và tối đa mỗi 6 giờ một lần. Yêu cầu này không gửi API key, nội dung bài đăng hay lựa chọn nào của người dùng. Như mọi yêu cầu trên web, máy chủ lưu trữ tệp có thể ghi địa chỉ IP trong nhật ký truy cập của họ.
+
 Các nhà cung cấp được hỗ trợ: Google (Gemini API), OpenAI, Anthropic, Groq, OpenRouter, DeepSeek, Cloudflare Workers AI. Dữ liệu chỉ được gửi tới nhà cung cấp đang được chọn. Mỗi nhà cung cấp xử lý dữ liệu theo chính sách riêng; ví dụ, ở gói miễn phí, Google có thể dùng nội dung để cải thiện sản phẩm. Người dùng cần đọc chính sách của nhà cung cấp trước khi sử dụng.
 
-Ở **Chế độ thử (không gọi AI)**, là chế độ mặc định sau khi cài đặt, không có dữ liệu nào rời khỏi máy.
+Ở **Chế độ thử (không gọi AI)**, là chế độ mặc định sau khi cài đặt, không có nội dung bài đăng hay lựa chọn nào rời khỏi máy; chỉ có yêu cầu tải danh mục nêu trên.
 
 ## 3. Dữ liệu lưu trên máy
 
@@ -78,7 +80,7 @@ Khi chính sách thay đổi, ngày hiệu lực ở đầu trang được cập
 
 Effective December 9, 2026.
 
-Gõ Giùm is a Chrome extension that suggests Vietnamese comments on Facebook, Threads and X with the right forms of address and occasion. Gõ Giùm **has no server**. The developer does not receive, store or see any of your data.
+Gõ Giùm is a Chrome extension that suggests Vietnamese comments on Facebook, Threads and X with the right forms of address and occasion. Gõ Giùm **has no server that processes user data**. The developer does not receive, store or see any of your data. The extension only downloads one public catalog file (see section 2).
 
 Gõ Giùm is not affiliated with, sponsored or endorsed by Meta Platforms, Inc. (Facebook, Threads) or X Corp.
 
@@ -104,9 +106,11 @@ When you choose an AI provider and enter **your own** API key, the data in secti
 - up to 15 comments you picked recently, so the AI avoids repeating them;
 - your API key, used to authenticate with the provider.
 
+**Public catalog download.** The extension downloads `https://gogium.onigix.com/catalog.json` (the lists of relationships, forms of address, personalities, styles, occasions and the instructions sent to the AI). It is downloaded when the options page opens or when needed, and at most every 6 hours. The request sends no API key, post content or choices. As with any web request, the server hosting the file may record your IP address in its access logs.
+
 Available providers: Google (Gemini API), OpenAI, Anthropic, Groq, OpenRouter, DeepSeek, Cloudflare Workers AI. Data goes only to the provider you selected, which handles it under its own policy (for example, Google may use content from its free tier to improve its products).
 
-In **Demo mode (no AI call)**, the default after installation, no data leaves your device.
+In **Demo mode (no AI call)**, the default after installation, no post content or choice leaves your device; only the catalog request above is made.
 
 ## 3. Data stored on your device
 

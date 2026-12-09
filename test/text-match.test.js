@@ -1,6 +1,8 @@
 import { describe, it } from 'node:test';
 import assert from 'node:assert/strict';
 import { normalizeText, countOccurrences } from '../src/content/insertion/text-match.js';
+import { loadTestCatalog } from './helpers/load-catalog.js';
+loadTestCatalog();
 
 describe('normalizeText', () => {
   it('removes zero-width characters and collapses whitespace', () => {

@@ -1,6 +1,8 @@
 import { describe, it } from 'node:test';
 import assert from 'node:assert/strict';
 import { parseColor } from '../src/content/theme.js';
+import { loadTestCatalog } from './helpers/load-catalog.js';
+loadTestCatalog();
 
 describe('parseColor', () => {
   it('reads dark and light backgrounds', () => {

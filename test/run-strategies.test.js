@@ -1,6 +1,8 @@
 import { describe, it } from 'node:test';
 import assert from 'node:assert/strict';
 import { runStrategy, runUntilSuccess, waitFor } from '../src/content/insertion/run-strategies.js';
+import { loadTestCatalog } from './helpers/load-catalog.js';
+loadTestCatalog();
 
 const TEXT = 'Chúc mừng nha';
 

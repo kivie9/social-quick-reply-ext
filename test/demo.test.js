@@ -1,6 +1,8 @@
 import { describe, it } from 'node:test';
 import assert from 'node:assert/strict';
 import { demoComments, detectOccasion, fillAddress } from '../src/background/demo.js';
+import { loadTestCatalog } from './helpers/load-catalog.js';
+loadTestCatalog();
 
 const choice = /** @type {any} */ ({ call: 'cô', self: 'cháu', occasion: { id: 'auto' } });
 const post = { text: 'Hôm nay con gái út nhà mình lên xe hoa rồi! Cảm ơn cả nhà.', author: 'Thu Ba', comments: [] };

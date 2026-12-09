@@ -8,6 +8,7 @@
 // API keys live in storage.local only. They are read by the service worker and
 // the options page; the content script never asks for them.
 import { setCustomCatalog as setCatalog } from './catalog.js';
+import { applyCatalogData } from './remote-catalog.js';
 import {
   normalizeAiSettings,
   normalizeCustomCatalog,
@@ -35,6 +36,7 @@ export const STORAGE_KEYS = Object.freeze({
   recentComments: 'recentComments',
   feedback: 'feedback',
   stats: 'stats',
+  remoteCatalog: 'remoteCatalog',
 });
 
 // Resolved lazily so this module can be imported where chrome.* is absent
@@ -73,9 +75,26 @@ export async function setPersona(persona) {
  * @returns {Promise<import('./catalog.js').CustomCatalog>}
  */
 export async function getCustomCatalog() {
+  // The published catalog is applied first, so the user's entries can refer to it.
+  const cached = await getRemoteCatalog();
+  if (cached) applyCatalogData(cached.data);
   const catalog = normalizeCustomCatalog(await read(sync, STORAGE_KEYS.customCatalog));
   setCatalog(catalog);
   return catalog;
+}
+
+/**
+ * The published catalog as last downloaded: { version, fetchedAt, data }, or null.
+ * @returns {Promise<{ version: string, fetchedAt: number, data: any } | null>}
+ */
+export async function getRemoteCatalog() {
+  const entry = await read(local, STORAGE_KEYS.remoteCatalog);
+  return entry && typeof entry === 'object' && entry.data ? entry : null;
+}
+
+/** @param {{ version: string, fetchedAt: number, data: unknown }} entry  already validated */
+export async function setRemoteCatalog(entry) {
+  await local.set({ [STORAGE_KEYS.remoteCatalog]: entry });
 }
 
 /** @param {Partial<import('./catalog.js').CustomCatalog>} patch  the parts to replace */

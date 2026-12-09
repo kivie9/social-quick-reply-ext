@@ -4,6 +4,8 @@ import { authorKeyFromHref } from '../src/content/author-key.js';
 import { SELECTORS, THREADS_SELECTORS, X_SELECTORS, selectorsForHost } from '../src/content/selectors.js';
 import { buildPrompt } from '../src/background/prompt.js';
 import { normalizeGenerateRequest, resolveChoice } from '../src/background/request.js';
+import { loadTestCatalog } from './helpers/load-catalog.js';
+loadTestCatalog();
 
 describe('selectorsForHost', () => {
   it('picks the hooks for each supported site', () => {

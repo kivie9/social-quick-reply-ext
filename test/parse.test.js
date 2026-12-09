@@ -1,6 +1,8 @@
 import { describe, it } from 'node:test';
 import assert from 'node:assert/strict';
 import { ParseError, cleanOption, extractJson, parseModelOutput } from '../src/background/parse.js';
+import { loadTestCatalog } from './helpers/load-catalog.js';
+loadTestCatalog();
 
 const LIMITS = { maxOptions: 3, maxOptionChars: 200 };
 

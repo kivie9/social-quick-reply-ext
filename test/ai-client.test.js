@@ -10,6 +10,8 @@ import {
   parseModelList,
 } from '../src/background/ai-client.js';
 import { getProvider } from '../src/shared/providers.js';
+import { loadTestCatalog } from './helpers/load-catalog.js';
+loadTestCatalog();
 
 const prompt = { system: 'SYS', user: 'USER' };
 const generation = { maxOutputTokens: 100 };

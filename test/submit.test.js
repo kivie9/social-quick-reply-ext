@@ -2,6 +2,8 @@ import { describe, it } from 'node:test';
 import assert from 'node:assert/strict';
 import { submitComment } from '../src/content/insertion/submit.js';
 import { normalizePreferences } from '../src/shared/settings-model.js';
+import { loadTestCatalog } from './helpers/load-catalog.js';
+loadTestCatalog();
 
 // Minimal KeyboardEvent stand-in for Node.
 globalThis.KeyboardEvent ??= class KeyboardEvent {

@@ -2,7 +2,7 @@
   "manifest_version": 3,
   "name": "Gõ Giùm",
   "short_name": "Gõ Giùm",
-  "version": "0.3.0",
+  "version": "0.4.0",
   "homepage_url": "https://gogium.onigix.com",
   "description": "Gợi ý bình luận tiếng Việt trên Facebook, Threads và X: đúng xưng hô, đúng dịp, đúng giọng miền. Dùng AI bạn chọn.",
   "minimum_chrome_version": "120",
