@@ -726,7 +726,10 @@ h1, h2, .brand-name { font-family: var(--serif); font-weight: 600; }
 #prompt-card .prompt-box { max-height: 26em; }
 #prompt-card .field { max-width: 360px; }
 
-#page-panel > .card:has(.theme-field) { grid-column: 1 / -1; }
+/* Card giao diện đứng cạnh card "Cách hoạt động" (không chiếm cả hàng, không để trống nửa hàng). */
+#page-panel { align-items: start; }
+#page-panel > .card:has(.theme-field) { grid-column: auto; }
+#page-panel .theme-grid { grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); }
 
 /* Hướng dẫn lấy API key */
 .guide { border: 1px solid var(--line); border-radius: 10px; background: var(--soft); padding: 0 14px; }
