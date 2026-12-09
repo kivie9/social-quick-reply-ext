@@ -62,7 +62,7 @@ Trong bảng điều khiển, chọn **Add new item** (hoặc **New item**) và 
 | --- | --- |
 | Tên | Lấy từ manifest: `Gõ Giùm` |
 | Tóm tắt | Lấy từ manifest (dưới 132 ký tự): "Gợi ý bình luận tiếng Việt trên Facebook, Threads và X: đúng xưng hô, đúng dịp, đúng giọng miền. Dùng AI bạn chọn." (khớp `description` trong manifest) |
-| Danh mục | Productivity → Communication (hoặc mục gần nhất trong danh sách lúc nộp) |
+| Danh mục | Năng suất → Truyền thông (Productivity → Communication; giao diện tiếng Việt không có mục "Giao tiếp". Nếu danh sách đổi, chọn mục gần nhất, dự phòng: Công cụ) |
 | Ngôn ngữ | Tiếng Việt |
 | Mô tả chi tiết | Sử dụng đoạn bên dưới |
 | Trang chủ | `https://gogium.onigix.com` |
