@@ -25,7 +25,7 @@ Các lý do từ chối thường gặp gồm: xin quyền thừa, mã tải t�
 1. **Kiểm thử trên Facebook thật** theo bảng trong [ke-hoach-buoc-1.md](ke-hoach-buoc-1.md). Phạm vi tối thiểu: news feed, bài trong group, ô trả lời bình luận, giao diện tối, Chế độ thử, một nhà cung cấp AI thật và tùy chọn "Gửi luôn". Tiện ích lỗi tính năng chính bị từ chối với lý do "Minimum functionality".
 2. **Công khai chính sách quyền riêng tư tại một địa chỉ cố định.** Bản soạn sẵn: [privacy-policy.md](privacy-policy.md). Có hai cách:
    - Đặt repo GitHub ở chế độ công khai và dùng liên kết `https://github.com/kivie9/social-quick-reply-ext/blob/main/docs/privacy-policy.md`.
-   - Bật GitHub Pages: vào **Settings → Pages**, mục Source chọn **Deploy from a branch**, nhánh `main`, thư mục `/docs`, chọn Save. Sau vài phút, trang giới thiệu (`docs/index.html`) khả dụng tại `https://kivie9.github.io/social-quick-reply-ext/`, và chính sách tại `https://kivie9.github.io/social-quick-reply-ext/privacy-policy`.
+   - Hoặc triển khai trang chứa chính sách lên một dịch vụ lưu trữ tĩnh (ví dụ Cloudflare) và dùng địa chỉ công khai của trang đó.
    - Liên kết phải truy cập được khi chưa đăng nhập; kiểm tra bằng cửa sổ ẩn danh.
 3. **Cập nhật thông tin liên hệ** trong chính sách nếu cần (hiện trỏ tới trang góp ý GitHub, yêu cầu repo công khai).
 4. **Chụp ảnh màn hình** (xem bước 4). Che tên và ảnh đại diện của người thật, hoặc dùng bài viết của chính tài khoản nhà phát triển.
@@ -66,7 +66,7 @@ Trong bảng điều khiển, chọn **Add new item** (hoặc **New item**) và 
 | Danh mục | Productivity → Communication (hoặc mục gần nhất trong danh sách lúc nộp) |
 | Ngôn ngữ | Tiếng Việt |
 | Mô tả chi tiết | Sử dụng đoạn bên dưới |
-| Trang chủ | Trang giới thiệu trên GitHub Pages (bước 0) hoặc liên kết repo |
+| Trang chủ | Địa chỉ trang giới thiệu (thư mục `site/`) hoặc liên kết repo |
 | Trang hỗ trợ | Trang Issues của repo (cần repo công khai) |
 | Nội dung người lớn | Không |
 

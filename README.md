@@ -24,11 +24,11 @@ Gõ Giùm là tiện ích Chrome (Manifest V3) gợi ý bình luận tiếng Vi�
 | [Chính sách quyền riêng tư](docs/privacy-policy.md) | Dữ liệu được đọc, gửi và lưu |
 | [Hướng dẫn đưa lên Chrome Web Store](docs/huong-dan-len-store.md) | Quy trình đóng gói và gửi duyệt |
 
-Trang giới thiệu nằm tại [docs/index.html](docs/index.html) và có bản demo tương tác. Triển khai lên Cloudflare bằng một lần nhấp:
+Trang giới thiệu nằm tại [site/index.html](site/index.html) và có bản demo tương tác. Triển khai lên Cloudflare bằng một lần nhấp:
 
 [![Deploy to Cloudflare](https://deploy.workers.cloudflare.com/button)](https://deploy.workers.cloudflare.com/?url=https://github.com/kivie9/social-quick-reply-ext)
 
-Cấu hình triển khai nằm trong [wrangler.jsonc](wrangler.jsonc): chỉ thư mục `docs/` được phát hành, và [docs/.assetsignore](docs/.assetsignore) loại các tệp `.md` nội bộ khỏi bản triển khai. Để xuất bản bằng GitHub Pages: **Settings → Pages → Deploy from a branch → `main`, thư mục `/docs`**. Để xem trên máy cục bộ, chạy `npm run serve` và mở `http://localhost:5173/docs/index.html`.
+Cấu hình triển khai nằm trong [wrangler.jsonc](wrangler.jsonc): chỉ thư mục `site/` được phát hành. Để xem trên máy cục bộ, chạy `npm run serve` và mở `http://localhost:5173/site/index.html`.
 
 ## Cài đặt (dành cho dev)
 
