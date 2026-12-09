@@ -38,7 +38,8 @@
         <button type="button" data-mode="light" aria-pressed="false">Sáng</button>
         <button type="button" data-mode="dark" aria-pressed="false">Tối</button>
       </div>
-      <a class="sidebar-link" href="https://gogium.onigix.com" target="_blank" rel="noopener noreferrer" aria-label="Trang chủ Gõ Giùm (mở tab mới)"><svg viewBox="0 0 16 16" width="18" height="18" aria-hidden="true" fill="currentColor"><path d="M8 1.2 1 7.1l.9 1.1L3 7.3V14h4v-3.5h2V14h4V7.3l1.1.9.9-1.1L8 1.2z"/></svg><span>Trang chủ</span></a>
+      <a class="sidebar-link" href="https://gogium.onigix.com" target="_blank" rel="noopener noreferrer" aria-label="Website Gõ Giùm (mở tab mới)"><svg viewBox="0 0 16 16" width="18" height="18" aria-hidden="true" fill="currentColor"><path d="M8 1.2 1 7.1l.9 1.1L3 7.3V14h4v-3.5h2V14h4V7.3l1.1.9.9-1.1L8 1.2z"/></svg><span>Website</span></a>
+      <a class="sidebar-link" href="https://github.com/kivie9/social-quick-reply-ext" target="_blank" rel="noopener noreferrer" aria-label="Mã nguồn trên GitHub (mở tab mới)"><svg viewBox="0 0 16 16" width="18" height="18" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 4 1.5 8 5 12M11 4l3.5 4L11 12M9.2 2.5 6.8 13.5"/></svg><span>GitHub</span></a>
       <p class="sidebar-foot">Mở khung ✨ nhanh: <kbd>Alt</kbd>+<kbd>Q</kbd><br><span>Đổi phím tại chrome://extensions/shortcuts</span></p>
     </aside>
 
@@ -173,7 +174,7 @@
           <div>
             <p class="eyebrow">Cách viết</p>
             <h1 id="templates-title">Kiểu nói chuyện</h1>
-            <p>Mỗi kiểu nói chuyện ghép người nhận, tính cách và style thành một lựa chọn, hiện ở tab Kiểu nói chuyện trong khung ✨. Các thành phần được quản lý ở <a href="#catalog">Danh mục</a>; việc gắn với từng người nằm ở <a href="#people">Người quen</a>.</p>
+            <p>Mỗi kiểu nói chuyện ghép người nhận, tính cách và phong cách thành một lựa chọn, hiện ở tab Kiểu nói chuyện trong khung ✨. Các thành phần được quản lý ở <a href="#catalog">Danh mục</a>; việc gắn với từng người nằm ở <a href="#people">Người quen</a>.</p>
           </div>
           <button type="button" class="btn primary" id="tpl-new">＋ Thêm kiểu nói chuyện</button>
         </header>
@@ -189,7 +190,7 @@
           <label class="field">Tự xưng là <input type="text" id="tpl-self" maxlength="20"></label>
           <p class="hint wide" id="tpl-address-hint"></p>
           <label class="field">Tính cách <select id="tpl-personality"></select></label>
-          <label class="field">Style <select id="tpl-style"></select></label>
+          <label class="field">Phong cách <select id="tpl-style"></select></label>
           <p class="hint" id="tpl-personality-hint"></p>
           <p class="hint" id="tpl-style-hint"></p>
           <div class="actions wide">
@@ -255,7 +256,7 @@
         <header class="page-head">
           <p class="eyebrow">Cách viết</p>
 <h1 id="catalog-title">Danh mục</h1>
-          <p>Kho lựa chọn dùng khi tạo <a href="#templates">kiểu nói chuyện</a> hoặc viết tùy chỉnh: kiểu người nhận, từ xưng hô, tính cách và style. Mục "Có sẵn" chỉ xem được; mục "Của bạn" thêm, sửa, xóa được. Công tắc ở mỗi mục ẩn mục đó khỏi các danh sách chọn mà không xóa.</p>
+          <p>Kho lựa chọn dùng khi tạo <a href="#templates">kiểu nói chuyện</a> hoặc viết tùy chỉnh: kiểu người nhận, từ xưng hô, tính cách và phong cách. Mục "Có sẵn" sửa được và có thể khôi phục về mặc định; mục "Của bạn" thêm, sửa, xóa được. Công tắc ở mỗi mục ẩn mục đó khỏi các danh sách chọn mà không xóa.</p>
         </header>
         <div id="catalog-root" class="catalog-root"></div>
       </section>

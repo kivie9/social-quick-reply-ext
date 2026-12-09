@@ -125,50 +125,82 @@ const textOf = (value) => (typeof value === 'string' ? value : '');
  * @param {unknown} raw
  * @returns {import('./catalog.js').CustomCatalog}
  */
+/** One recipient type. Male and female words default to the same word. @param {unknown} item */
+function relationFrom(item) {
+  const v = asObject(item);
+  const id = cleanString(v.id, 60);
+  const label = cleanString(v.label, LIMITS.maxTemplateName);
+  const callMale = cleanString(textOf(v.call) || asObject(v.call).male, LIMITS.maxAddressTerm);
+  if (!id || !label || !callMale) return null;
+  const callFemale = cleanString(asObject(v.call).female, LIMITS.maxAddressTerm) || callMale;
+  const selfMale = cleanString(textOf(v.self) || asObject(v.self).male, LIMITS.maxAddressTerm) || 'mình';
+  const selfFemale = cleanString(asObject(v.self).female, LIMITS.maxAddressTerm) || selfMale;
+  return {
+    id,
+    label,
+    call: { male: callMale, female: callFemale },
+    self: { male: selfMale, female: selfFemale },
+    tone: cleanString(v.tone, 60) || 'thân thiện',
+  };
+}
+
+/** @param {unknown} item */
+function personalityFrom(item) {
+  const v = asObject(item);
+  const id = cleanString(v.id, 60);
+  const label = cleanString(v.label, LIMITS.maxTemplateName);
+  if (!id || !label) return null;
+  const rules = asList(v.rules).map((rule) => cleanString(rule, 140)).filter(Boolean).slice(0, 8);
+  return { id, label, summary: cleanString(v.summary, 80), rules };
+}
+
+/** @param {unknown} item */
+function styleFrom(item) {
+  const v = asObject(item);
+  const id = cleanString(v.id, 60);
+  const label = cleanString(v.label, LIMITS.maxTemplateName);
+  if (!id || !label) return null;
+  const summary = cleanString(v.summary, 100);
+  return { id, label, summary, instruction: cleanString(v.instruction, 200) || summary || label };
+}
+
+/**
+ * Everything the user added to the catalog: recipient types, personalities,
+ * styles and address words. Ids stay apart from the built-in ones; anything
+ * malformed is dropped. Edited built-in entries live in `overrides`, and only
+ * entries whose id is a built-in id are kept there.
+ * @param {unknown} raw
+ * @returns {import('./catalog.js').CustomCatalog}
+ */
 export function normalizeCustomCatalog(raw) {
   const value = asObject(raw);
   const catalog = emptyCustomCatalog();
   const max = LIMITS.maxCustomItems;
 
-  const taken = new Set(RELATIONS.map((r) => r.id));
-  for (const item of asList(value.relations).slice(0, max)) {
-    const v = asObject(item);
-    const id = cleanString(v.id, 60);
-    const label = cleanString(v.label, LIMITS.maxTemplateName);
-    // Stored as one word per side; the same words serve both genders.
-    const call = cleanString(textOf(v.call) || asObject(v.call).male, LIMITS.maxAddressTerm);
-    if (!id || !label || !call || taken.has(id)) continue;
-    taken.add(id);
-    const self = cleanString(textOf(v.self) || asObject(v.self).male, LIMITS.maxAddressTerm) || 'mình';
-    catalog.relations.push({
-      id,
-      label,
-      call: { male: call, female: call },
-      self: { male: self, female: self },
-      tone: cleanString(v.tone, 60) || 'thân thiện',
-    });
-  }
+  const builtIn = {
+    relations: new Set(RELATIONS.map((r) => r.id)),
+    personalities: new Set(PERSONALITIES.map((p) => p.id)),
+    styles: new Set(STYLES.map((s) => s.id)),
+  };
+  const readers = { relations: relationFrom, personalities: personalityFrom, styles: styleFrom };
 
-  const takenPersonality = new Set(PERSONALITIES.map((p) => p.id));
-  for (const item of asList(value.personalities).slice(0, max)) {
-    const v = asObject(item);
-    const id = cleanString(v.id, 60);
-    const label = cleanString(v.label, LIMITS.maxTemplateName);
-    if (!id || !label || takenPersonality.has(id)) continue;
-    takenPersonality.add(id);
-    const rules = asList(v.rules).map((rule) => cleanString(rule, 140)).filter(Boolean).slice(0, 8);
-    catalog.personalities.push({ id, label, summary: cleanString(v.summary, 80), rules });
-  }
-
-  const takenStyle = new Set(STYLES.map((s) => s.id));
-  for (const item of asList(value.styles).slice(0, max)) {
-    const v = asObject(item);
-    const id = cleanString(v.id, 60);
-    const label = cleanString(v.label, LIMITS.maxTemplateName);
-    if (!id || !label || takenStyle.has(id)) continue;
-    takenStyle.add(id);
-    const summary = cleanString(v.summary, 100);
-    catalog.styles.push({ id, label, summary, instruction: cleanString(v.instruction, 200) || summary || label });
+  // Own entries: their ids must not clash with a built-in id.
+  for (const kind of /** @type {const} */ (['relations', 'personalities', 'styles'])) {
+    const taken = new Set(builtIn[kind]);
+    for (const item of asList(value[kind]).slice(0, max)) {
+      const entry = readers[kind](item);
+      if (!entry || taken.has(entry.id)) continue;
+      taken.add(entry.id);
+      /** @type {any[]} */ (catalog[kind]).push(entry);
+    }
+    // Edited built-ins: one copy per built-in id.
+    const seen = new Set();
+    for (const item of asList(asObject(value.overrides)[kind]).slice(0, max)) {
+      const entry = readers[kind](item);
+      if (!entry || !builtIn[kind].has(entry.id) || seen.has(entry.id)) continue;
+      seen.add(entry.id);
+      /** @type {any[]} */ (catalog.overrides[kind]).push(entry);
+    }
   }
 
   for (const key of /** @type {const} */ (['callWords', 'selfWords'])) {

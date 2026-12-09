@@ -4,7 +4,7 @@ Gõ Giùm là tiện ích Chrome (Manifest V3) gợi ý bình luận tiếng Vi�
 
 ## Tính năng chính
 
-- Kiểu nói chuyện: ghép người nhận, tính cách và style; xưng hô theo quan hệ và giọng vùng miền.
+- Kiểu nói chuyện: ghép người nhận, tính cách và phong cách; xưng hô theo quan hệ và giọng vùng miền.
 - Độ dài tùy chọn, prompt riêng và bản xem prompt gửi cho AI.
 - Nhiều nguồn AI (Gemini, OpenAI, Claude, Groq, OpenRouter, DeepSeek, Cloudflare Workers AI, máy chủ tương thích OpenAI) có dự phòng.
 - Trang cài đặt giao diện sáng/tối, thống kê sử dụng lưu trên máy.

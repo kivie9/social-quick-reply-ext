@@ -1,17 +1,19 @@
 // The "Danh mục" page: everything the suggestion lists are made of, in one
-// place. Built-in entries are listed read-only; the user adds, edits and
-// deletes their own, and any entry, built-in or not, can be switched off to hide it from the pickers. What is saved here shows up in the template form and in
-// the ✨ panel (see getCustomCatalog in shared/storage.js).
+// place. Built-in entries can be edited too: an edit is saved as an override
+// and can be restored to the built-in version. The user adds and deletes their
+// own entries. Any entry, built-in or not, can be switched off to hide it from
+// the pickers. What is saved here shows up in the template form, in the ✨
+// panel and in the prompt (see getCustomCatalog in shared/storage.js).
 import {
   BASE_CALL_WORDS,
   BASE_SELF_WORDS,
-  PERSONALITIES,
-  RELATIONS,
-  STYLES,
+  builtInPersonalities,
+  builtInRelations,
+  builtInStyles,
   callWords,
   selfWords,
 } from '../shared/catalog.js';
-import { isHidden, isWordHidden } from '../shared/catalog.js';
+import { isHidden, isOverridden, isWordHidden } from '../shared/catalog.js';
 import { getCustomCatalog, updateCustomCatalog } from '../shared/storage.js';
 import { createId } from '../shared/settings-model.js';
 import { attachCombo } from './combobox.js';
@@ -19,11 +21,11 @@ import { attachCombo } from './combobox.js';
 /**
  * @typedef {{
  *   name: string, label: string, placeholder?: string, required?: boolean, maxlength: number,
- *   multiline?: boolean, words?: () => readonly string[], help?: string,
+ *   multiline?: boolean, wide?: boolean, words?: () => readonly string[], help?: string,
  * }} Field
  * @typedef {{
  *   key: 'relations' | 'personalities' | 'styles',
- *   title: string, intro: string, addLabel: string, empty: string, idPrefix: string,
+ *   title: string, intro: string, addLabel: string, empty: string, idPrefix: string, formHint: string,
  *   fields: Field[],
  *   builtIn: () => readonly any[],
  *   describe: (item: any) => string,
@@ -44,16 +46,32 @@ const SECTIONS = [
     addLabel: '＋ Thêm kiểu người nhận',
     empty: 'Chưa có kiểu nào do bạn thêm.',
     idPrefix: 'rel',
+    formHint: 'Ô nữ để trống thì dùng chung một từ với ô nam. Ví dụ "Chú/cô": nam gọi "chú", nữ gọi "cô".',
     fields: [
-      { name: 'label', label: 'Tên hiển thị', placeholder: 'Mợ', required: true, maxlength: 40 },
-      { name: 'call', label: 'Gọi người nhận là', placeholder: 'mợ', required: true, maxlength: 20, words: callWords },
-      { name: 'self', label: 'Tự xưng là', placeholder: 'cháu', maxlength: 20, words: selfWords },
-      { name: 'tone', label: 'Giọng điệu (không bắt buộc)', placeholder: 'lễ phép, thân', maxlength: 60 },
+      { name: 'label', label: 'Tên hiển thị', placeholder: 'Mợ', required: true, maxlength: 40, wide: true },
+      { name: 'call', label: 'Gọi người nhận là (nam, hoặc chung)', placeholder: 'mợ', required: true, maxlength: 20, words: callWords },
+      { name: 'callFemale', label: 'Gọi người nhận là (nữ, để trống nếu giống)', placeholder: 'dì', maxlength: 20, words: callWords },
+      { name: 'self', label: 'Tự xưng là (nam, hoặc chung)', placeholder: 'cháu', maxlength: 20, words: selfWords },
+      { name: 'selfFemale', label: 'Tự xưng là (nữ, để trống nếu giống)', placeholder: 'cháu', maxlength: 20, words: selfWords },
+      { name: 'tone', label: 'Giọng điệu (không bắt buộc)', placeholder: 'lễ phép, thân', maxlength: 60, wide: true },
     ],
-    builtIn: () => RELATIONS,
+    builtIn: builtInRelations,
     describe: (r) => `Gọi ${sayCall(r)}, xưng ${r.self.male === r.self.female ? r.self.male : `${r.self.male}/${r.self.female}`} · ${r.tone}`,
-    toValues: (r) => ({ label: r.label, call: r.call.male, self: r.self.male, tone: r.tone }),
-    fromValues: (v, id) => ({ id, label: v.label, call: v.call, self: v.self, tone: v.tone }),
+    toValues: (r) => ({
+      label: r.label,
+      call: r.call.male,
+      callFemale: r.call.female === r.call.male ? '' : r.call.female,
+      self: r.self.male,
+      selfFemale: r.self.female === r.self.male ? '' : r.self.female,
+      tone: r.tone,
+    }),
+    fromValues: (v, id) => ({
+      id,
+      label: v.label,
+      call: { male: v.call, female: v.callFemale || v.call },
+      self: { male: v.self, female: v.selfFemale || v.self },
+      tone: v.tone,
+    }),
   },
   {
     key: 'personalities',
@@ -62,29 +80,31 @@ const SECTIONS = [
     addLabel: '＋ Thêm tính cách',
     empty: 'Bạn chưa thêm tính cách nào.',
     idPrefix: 'per',
+    formHint: 'Mỗi dòng trong ô quy tắc là một quy tắc gửi cho AI.',
     fields: [
       { name: 'label', label: 'Tên', placeholder: 'Điềm đạm, sâu sắc', required: true, maxlength: 40 },
       { name: 'summary', label: 'Mô tả ngắn', placeholder: 'Ít lời, nói trúng ý', maxlength: 80 },
-      { name: 'rules', label: 'Quy tắc cho AI (mỗi dòng một quy tắc)', placeholder: 'Câu ngắn gọn\nKhông dùng tiếng lóng\nTối đa 1 emoji', maxlength: 1000, multiline: true },
+      { name: 'rules', label: 'Quy tắc cho AI (mỗi dòng một quy tắc)', placeholder: 'Câu ngắn gọn\nKhông dùng tiếng lóng\nTối đa 1 emoji', maxlength: 1000, multiline: true, wide: true },
     ],
-    builtIn: () => PERSONALITIES,
+    builtIn: builtInPersonalities,
     describe: (p) => `${p.summary}. ${p.rules.join('; ')}.`,
     toValues: (p) => ({ label: p.label, summary: p.summary, rules: p.rules.join('\n') }),
     fromValues: (v, id) => ({ id, label: v.label, summary: v.summary, rules: v.rules.split('\n') }),
   },
   {
     key: 'styles',
-    title: 'Style',
+    title: 'Phong cách',
     intro: 'Màu sắc của câu: vui, ấm áp, trang trọng... Phần chỉ dẫn được gửi nguyên văn cho AI.',
-    addLabel: '＋ Thêm style',
-    empty: 'Bạn chưa thêm style nào.',
+    addLabel: '＋ Thêm phong cách',
+    empty: 'Bạn chưa thêm phong cách nào.',
     idPrefix: 'sty',
+    formHint: 'Phần chỉ dẫn là đoạn được gửi nguyên văn cho AI.',
     fields: [
       { name: 'label', label: 'Tên', placeholder: 'Dí dỏm', required: true, maxlength: 40 },
       { name: 'summary', label: 'Mô tả ngắn', placeholder: 'Đùa duyên, không lố', maxlength: 100 },
-      { name: 'instruction', label: 'Chỉ dẫn cho AI', placeholder: 'đùa duyên dáng, một chút chơi chữ, không lố, không mỉa mai', maxlength: 200, multiline: true },
+      { name: 'instruction', label: 'Chỉ dẫn cho AI', placeholder: 'đùa duyên dáng, một chút chơi chữ, không lố, không mỉa mai', maxlength: 200, multiline: true, wide: true },
     ],
-    builtIn: () => STYLES,
+    builtIn: builtInStyles,
     describe: (s) => s.summary,
     toValues: (s) => ({ label: s.label, summary: s.summary, instruction: s.instruction }),
     fromValues: (v, id) => ({ id, label: v.label, summary: v.summary, instruction: v.instruction }),
@@ -116,7 +136,13 @@ export function createCatalogPage(ui) {
 
     /** @type {Record<string, HTMLInputElement | HTMLTextAreaElement>} */
     const inputs = {};
+    // Same layout as the template form: a title, fields in pairs (full-width
+    // where marked), a hint line, then the buttons.
+    const addTitle = section.addLabel.replace('＋ ', '');
+    const editTitle = addTitle.replace('Thêm', 'Sửa');
+    const formTitle = el('h2', { className: 'wide', text: addTitle });
     const form = el('form', { className: 'grid editor', attrs: { novalidate: '', hidden: '' } }, [
+      formTitle,
       ...section.fields.map((field) => {
         const input = /** @type {HTMLInputElement | HTMLTextAreaElement} */ (
           el(field.multiline ? 'textarea' : 'input', {
@@ -124,9 +150,10 @@ export function createCatalogPage(ui) {
           })
         );
         inputs[field.name] = input;
-        const wide = field.multiline || field.name === 'label' || field.name === 'tone' || section.fields.length < 4;
+        const wide = Boolean(field.wide || field.multiline);
         return el('label', { className: wide ? 'field wide' : 'field' }, [document.createTextNode(field.label), input]);
       }),
+      el('p', { className: 'hint wide', text: section.formHint }),
       el('div', { className: 'actions wide' }, [
         el('button', { className: 'btn primary', text: 'Lưu', attrs: { type: 'submit' } }),
         el('button', { className: 'btn', text: 'Hủy', attrs: { type: 'button' }, on: { click: close } }),
@@ -144,6 +171,7 @@ export function createCatalogPage(ui) {
     /** @param {any} item */
     function open(item) {
       editingId = item?.id ?? null;
+      formTitle.textContent = item ? editTitle : addTitle;
       form.reset();
       if (item) for (const [name, value] of Object.entries(section.toValues(item))) inputs[name].value = value;
       ui.setStatus(status, '');
@@ -172,14 +200,35 @@ export function createCatalogPage(ui) {
 
     async function render() {
       const custom = (await getCustomCatalog())[section.key];
-      const builtIn = section.builtIn().map((item) =>
-        el('li', { className: isHidden(section.key, item.id) ? 'built-in is-off' : 'built-in' }, [
+      const builtIn = section.builtIn().map((item) => {
+        const edited = isOverridden(section.key, item.id);
+        return el('li', { className: isHidden(section.key, item.id) ? 'built-in is-off' : 'built-in' }, [
           el('span', { className: 'avatar', text: ui.initial(item.label), attrs: { 'aria-hidden': 'true' } }),
           el('div', { className: 'grow' }, [el('div', { className: 'name', text: item.label }), el('div', { className: 'sub', text: section.describe(item) })]),
-          el('span', { className: 'tag', text: 'Có sẵn' }),
+          el('span', { className: edited ? 'tag primary' : 'tag', text: edited ? 'Đã sửa' : 'Có sẵn' }),
           activeSwitch(item),
-        ]),
-      );
+          el('div', { className: 'row-actions' }, [
+            el('button', { className: 'btn small ghost', text: 'Sửa', attrs: { type: 'button', 'aria-label': `Sửa ${item.label}` }, on: { click: () => open(item) } }),
+            ...(edited
+              ? [
+                  el('button', {
+                    className: 'btn small ghost',
+                    text: 'Khôi phục',
+                    attrs: { type: 'button', 'aria-label': `Khôi phục ${item.label} về mặc định` },
+                    on: {
+                      click: async () => {
+                        if (!ui.confirm(`Khôi phục "${item.label}" về bản mặc định? Các chỉnh sửa của bạn sẽ mất.`)) return;
+                        const { overrides } = await getCustomCatalog();
+                        await updateCustomCatalog({ overrides: { ...overrides, [section.key]: overrides[section.key].filter((o) => o.id !== item.id) } });
+                        ui.onChange();
+                      },
+                    },
+                  }),
+                ]
+              : []),
+          ]),
+        ]);
+      });
       const own = custom.map((item) =>
         el('li', { className: isHidden(section.key, item.id) ? 'is-off' : '' }, [
           el('span', { className: 'avatar', text: ui.initial(item.label), attrs: { 'aria-hidden': 'true' } }),
@@ -217,9 +266,15 @@ export function createCatalogPage(ui) {
         inputs[missing.name].focus();
         return;
       }
-      const custom = (await getCustomCatalog())[section.key];
       const saved = section.fromValues(values, editingId ?? createId(section.idPrefix));
-      await updateCustomCatalog({ [section.key]: editingId ? custom.map((c) => (c.id === editingId ? saved : c)) : [...custom, saved] });
+      if (editingId && section.builtIn().some((item) => item.id === editingId)) {
+        // An edited built-in entry is kept as an override under its built-in id.
+        const { overrides } = await getCustomCatalog();
+        await updateCustomCatalog({ overrides: { ...overrides, [section.key]: [...overrides[section.key].filter((o) => o.id !== editingId), saved] } });
+      } else {
+        const custom = (await getCustomCatalog())[section.key];
+        await updateCustomCatalog({ [section.key]: editingId ? custom.map((c) => (c.id === editingId ? saved : c)) : [...custom, saved] });
+      }
       close();
       ui.toast('Đã lưu.');
       ui.onChange();

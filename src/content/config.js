@@ -64,7 +64,7 @@ export const CONFIG = deepFreeze({
       gender: 'Giới tính người nhận',
       personality: 'Tính cách của bạn',
       occasion: 'Dịp',
-      style: 'Style',
+      style: 'Phong cách',
       length: 'Độ dài',
       emoji: 'Emoji',
       region: 'Giọng',

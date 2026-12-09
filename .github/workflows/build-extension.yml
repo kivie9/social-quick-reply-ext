@@ -1,0 +1,43 @@
+# Builds the unpacked-test zip of the extension and uploads it as an artifact.
+# Not the Chrome Web Store build: this one keeps every host permission so it can
+# be loaded straight from a folder on any machine (chrome://extensions → Load unpacked).
+#
+# Run it from the Actions tab (Run workflow), or push to a branch named build/**.
+name: Build extension
+
+on:
+  workflow_dispatch:
+  push:
+    branches:
+      - 'build/**'
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+
+      - name: Run tests
+        run: npm test
+
+      - name: Package zip
+        run: npm run package
+
+      - name: Read version
+        id: version
+        run: echo "version=$(node -p \"require('./manifest.json').version\")" >> "$GITHUB_OUTPUT"
+
+      - name: Upload artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: gogium-${{ steps.version.outputs.version }}-${{ github.sha }}
+          path: dist/gogium-${{ steps.version.outputs.version }}.zip
+          if-no-files-found: error
+          retention-days: 30

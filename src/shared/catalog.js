@@ -91,6 +91,30 @@ export const PERSONALITIES = deepFreeze([
     summary: 'Câu có vần',
     rules: ['Viết 2–4 câu lục bát hoặc vần đơn giản', 'Không ép vần làm sai nghĩa'],
   },
+  {
+    id: 'calm',
+    label: 'Trầm tĩnh, sâu sắc',
+    summary: 'Ít lời, nói một ý sâu',
+    rules: ['Chọn một ý sâu sắc và nói ngắn gọn', 'Không dùng dấu chấm than liên tiếp', 'Không emoji hoặc chỉ 🙏'],
+  },
+  {
+    id: 'energetic',
+    label: 'Nhiệt huyết, năng động',
+    summary: 'Sôi nổi, cổ vũ',
+    rules: ['Câu ngắn, nhịp nhanh', 'Dùng "quá đỉnh", "chơi lớn" đúng lúc', 'Tối đa 2 emoji như 🔥 💪'],
+  },
+  {
+    id: 'cute',
+    label: 'Dễ thương, tinh nghịch',
+    summary: 'Nhí nhảnh, dùng từ đáng yêu',
+    rules: ['Dùng "nha", "nè", "hihi" vừa phải', 'Tối đa 2 emoji như 🥰 🐰', 'Không nũng nịu quá mức'],
+  },
+  {
+    id: 'folksy',
+    label: 'Bình dân, gần gũi',
+    summary: 'Như hàng xóm trò chuyện',
+    rules: ['Lời nói mộc, đời thường', 'Có thể nhắc đến bữa cơm, cảnh quê, chuyện nhà', 'Không dùng tiếng lóng mới'],
+  },
 ]);
 
 /**
@@ -124,6 +148,9 @@ export const STYLES = deepFreeze([
   { id: 'formal', label: 'Trang trọng', summary: 'Lịch sự, chỉnh tề, không tiếng lóng hay đùa', instruction: 'lịch sự, chỉnh tề, dùng từ chuẩn mực, không tiếng lóng, không đùa' },
   { id: 'cheeky', label: 'Bựa', summary: 'Đùa vui, trêu nhẹ, hơi lầy (không đụng chuyện nhạy cảm)', instruction: 'đùa vui, trêu nhẹ, hơi lầy, bất ngờ; không đụng chuyện nhạy cảm hay ngoại hình' },
   { id: 'rhyme', label: 'Thơ vần', summary: 'Viết thành câu có vần điệu, đọc lên có nhịp', instruction: 'viết thành 1–2 câu có vần điệu, có nhịp, tự nhiên, không gượng ép' },
+  { id: 'encouraging', label: 'Động viên', summary: 'Khích lệ, tiếp thêm sức mạnh', instruction: 'khích lệ, tiếp thêm động lực, hướng về phía trước, không sáo rỗng' },
+  { id: 'tender', label: 'Sâu lắng', summary: 'Nhẹ nhàng, gợi cảm xúc, ít đùa', instruction: 'nhẹ nhàng, sâu lắng, gợi cảm xúc, ít đùa cợt' },
+  { id: 'sweet', label: 'Ngọt ngào', summary: 'Dịu dàng, lãng mạn nhẹ', instruction: 'ngọt ngào, dịu dàng, lãng mạn nhẹ, từ ngữ đáng yêu nhưng không sến quá' },
 ]);
 
 /** @type {readonly { id: string, label: string, instruction: string }[]} */
@@ -210,6 +237,12 @@ export const DEFAULT_TEMPLATES = deepFreeze([
   { id: 'tpl-relative', name: 'Cô chú họ hàng', relationId: 'uncle-aunt-paternal', gender: 'female', personalityId: 'polite', styleId: 'warm' },
   { id: 'tpl-elder', name: 'Bác, người lớn tuổi', relationId: 'elder-relative', gender: 'male', personalityId: 'polite', styleId: 'formal' },
   { id: 'tpl-boss', name: 'Sếp', relationId: 'boss', gender: 'male', personalityId: 'professional', styleId: 'formal' },
+  { id: 'tpl-friend', name: 'Bạn bè', relationId: 'friend', gender: 'male', personalityId: 'energetic', styleId: 'cheerful' },
+  { id: 'tpl-elder-cousin', name: 'Anh chị họ', relationId: 'elder-cousin', gender: 'male', personalityId: 'calm', styleId: 'encouraging' },
+  { id: 'tpl-younger', name: 'Em nhỏ', relationId: 'younger', gender: 'female', personalityId: 'cute', styleId: 'tender' },
+  { id: 'tpl-teacher', name: 'Thầy cô cũ', relationId: 'teacher', gender: 'female', personalityId: 'polite', styleId: 'formal' },
+  { id: 'tpl-colleague', name: 'Đồng nghiệp', relationId: 'colleague', gender: 'female', personalityId: 'energetic', styleId: 'encouraging' },
+  { id: 'tpl-grandparent', name: 'Ông bà', relationId: 'grandparent', gender: 'female', personalityId: 'folksy', styleId: 'tender' },
 ]);
 
 /**
@@ -231,14 +264,21 @@ const capitalize = (word) => word.charAt(0).toLocaleUpperCase('vi') + word.slice
  * @typedef {{ id: string, label: string, summary: string, instruction: string }} StyleItem
  * @typedef {{
  *   relations: Relation[], personalities: PersonalityItem[], styles: StyleItem[],
+ *   overrides: { relations: Relation[], personalities: PersonalityItem[], styles: StyleItem[] },
  *   callWords: string[], selfWords: string[],
  *   hidden: { relations: string[], personalities: string[], styles: string[], callWords: string[], selfWords: string[] },
  * }} CustomCatalog
+ * `overrides` holds edited copies of built-in entries, keyed by the built-in id.
  */
 
 /** @returns {CustomCatalog} */
 export function emptyCustomCatalog() {
-  return { relations: [], personalities: [], styles: [], callWords: [], selfWords: [], hidden: { relations: [], personalities: [], styles: [], callWords: [], selfWords: [] } };
+  return {
+    relations: [], personalities: [], styles: [],
+    overrides: { relations: [], personalities: [], styles: [] },
+    callWords: [], selfWords: [],
+    hidden: { relations: [], personalities: [], styles: [], callWords: [], selfWords: [] },
+  };
 }
 
 /**
@@ -252,12 +292,27 @@ let custom = emptyCustomCatalog();
 /** @param {CustomCatalog} catalog */
 export function setCustomCatalog(catalog) {
   const empty = emptyCustomCatalog();
-  custom = { ...empty, ...catalog, hidden: { ...empty.hidden, ...catalog.hidden } };
+  custom = { ...empty, ...catalog, hidden: { ...empty.hidden, ...catalog.hidden }, overrides: { ...empty.overrides, ...catalog.overrides } };
 }
 
-export const allRelations = () => [...RELATIONS, ...custom.relations];
-export const allPersonalities = () => [...PERSONALITIES, ...custom.personalities];
-export const allStyles = () => [...STYLES, ...custom.styles];
+/** A built-in list with the user's edited copies swapped in, same order and ids. */
+const withOverrides = (builtIns, overrides) => builtIns.map((item) => overrides.find((o) => o.id === item.id) ?? item);
+
+/** Built-in entries as the user has left them (edited copies included). */
+export const builtInRelations = () => withOverrides(RELATIONS, custom.overrides.relations);
+export const builtInPersonalities = () => withOverrides(PERSONALITIES, custom.overrides.personalities);
+export const builtInStyles = () => withOverrides(STYLES, custom.overrides.styles);
+
+export const allRelations = () => [...builtInRelations(), ...custom.relations];
+export const allPersonalities = () => [...builtInPersonalities(), ...custom.personalities];
+export const allStyles = () => [...builtInStyles(), ...custom.styles];
+
+/**
+ * True when the user has edited a built-in entry (it can be restored).
+ * @param {'relations' | 'personalities' | 'styles'} kind
+ * @param {string} id
+ */
+export const isOverridden = (kind, id) => custom.overrides[kind].some((o) => o.id === id);
 
 /**
  * Entries the user switched off. They stay saved and keep working in templates

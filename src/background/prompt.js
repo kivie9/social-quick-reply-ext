@@ -79,7 +79,7 @@ export function buildPrompt({ choice, post, refinementId, previousOptions, optio
     autoOccasion
       ? 'Dịp: tự xác định từ nội dung bài viết.'
       : `Dịp: ${choice.occasion.label} (mã ${choice.occasion.id}).`,
-    `Style lần này: ${choice.styleLabel}${choice.styleInstruction ? ` (${choice.styleInstruction})` : ''}.`,
+    `Phong cách lần này:${choice.styleLabel}${choice.styleInstruction ? ` (${choice.styleInstruction})` : ''}.`,
     `Độ dài mỗi phương án: ${choice.lengthInstruction}.`,
     `Emoji: ${choice.emojiInstruction}.`,
     `Giọng: ${choice.regionInstruction}.`,
