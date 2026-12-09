@@ -96,16 +96,28 @@ a:hover { text-decoration-thickness: 2px; }
 h1, h2, h3 { font-family: var(--serif); line-height: 1.2; margin: 0; letter-spacing: -0.005em; font-weight: 600; }
 
 /* Header */
+/* Header stays at the top of the window. Its background and line span the full
+   width; the content lines up with the page container. */
 .top {
-  width: min(100% - 2 * var(--gutter), var(--container));
-  margin: 0 auto;
-  padding: 20px 0;
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  z-index: 50;
+  box-sizing: border-box;
+  padding: 18px max(var(--gutter), calc((100% - var(--container)) / 2));
   display: flex;
   align-items: center;
   justify-content: space-between;
   gap: 16px;
   flex-wrap: wrap;
+  background: color-mix(in srgb, var(--page) 88%, transparent);
+  -webkit-backdrop-filter: blur(10px);
+  backdrop-filter: blur(10px);
+  border-bottom: 1px solid var(--line);
 }
+body { padding-top: var(--header-h, 76px); }
+html { scroll-padding-top: calc(var(--header-h, 76px) + 16px); }
 .brand {
   display: inline-flex;
   align-items: center;
