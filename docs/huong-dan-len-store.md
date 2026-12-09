@@ -87,7 +87,7 @@ Tính năng
 
 AI và API key do người dùng chọn
 • Dùng được ngay sau khi cài ở Chế độ thử, không cần key, không gửi dữ liệu đi đâu.
-• Muốn câu hay hơn, dùng API key của Google Gemini, OpenAI, Anthropic Claude, Groq, OpenRouter, DeepSeek hoặc Cloudflare Workers AI (với Cloudflare, bạn nhập thêm Account ID).
+• Muốn câu hay hơn, nhập API key của một dịch vụ AI bạn tin dùng; danh sách dịch vụ được hỗ trợ có trong trang cài đặt.
 • Gõ Giùm không có máy chủ riêng. Nội dung đi thẳng từ trình duyệt tới nhà cung cấp do người dùng chọn.
 
 Quyền riêng tư
@@ -99,7 +99,7 @@ Gõ Giùm không liên kết với Meta (Facebook, Threads) hay X Corp.
 
 ---
 
-Gõ Giùm suggests Vietnamese comments on Facebook, Threads and X with the right forms of address, occasion and regional voice. Click ✨ next to a comment box to get 3 suggestions; click one to fill the box. Works offline in Demo mode, or with your own API key for Gemini, OpenAI, Claude, Groq, OpenRouter, DeepSeek or Cloudflare Workers AI. No server, no analytics. Not affiliated with Meta (Facebook, Threads) or X Corp.
+Gõ Giùm suggests Vietnamese comments on Facebook, Threads and X with the right forms of address, occasion and regional voice. Click ✨ next to a comment box to get 3 suggestions; click one to fill the box. Works offline in Demo mode, or with your own API key for an AI service you choose. No server, no analytics. Not affiliated with Meta (Facebook, Threads) or X Corp.
 ```
 
 ### Hình ảnh
@@ -219,6 +219,7 @@ Email từ chối nêu mã vi phạm. Một số mã thường gặp:
 
 | Mã | Ý nghĩa | Cách khắc phục |
 | --- | --- | --- |
+| Yellow Argon | Mô tả nhồi từ khóa (ví dụ liệt kê nhiều tên dịch vụ, thương hiệu) | Xóa danh sách tên thừa; mô tả bằng câu văn, mỗi tên thương hiệu chỉ nêu khi cần thiết |
 | Purple Potassium | Xin quyền thừa | Loại bỏ quyền không dùng; viết lại phần giải trình cho khớp tính năng |
 | Purple Lithium | Thiếu hoặc sai công bố dữ liệu, chính sách quyền riêng tư | Kiểm tra liên kết chính sách truy cập được; khai báo đủ loại dữ liệu; mô tả khớp hành vi |
 | Yellow Magnesium | Tính năng không chạy như mô tả | Kiểm thử lại trên Facebook, X, Threads, sửa lỗi, ghi rõ cách kiểm thử |
