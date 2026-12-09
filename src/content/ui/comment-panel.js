@@ -2,16 +2,23 @@ import {
   EMOJI_LEVELS,
   GENDERS,
   LENGTHS,
+  LENGTH_CHARS,
   OCCASIONS,
-  PERSONALITIES,
+  activePersonalities,
+  activeStyles,
+  allPersonalities,
   REFINEMENTS,
   REGIONS,
   RELATIONS,
-  STYLES,
+  allStyles,
   findById,
+  findRelationChoice,
+  relationChoiceId,
+  relationChoices,
   resolveAddress,
 } from '../../shared/catalog.js';
 import { createElement } from '../../shared/dom.js';
+import { THEMES } from '../../shared/themes.js';
 
 /**
  * @typedef {import('../../shared/catalog.js').Template} Template
@@ -28,15 +35,23 @@ import { createElement } from '../../shared/dom.js';
  *   canBind: boolean,
  *   custom: CustomChoice | null,
  *   writerGender: 'male' | 'female',
+ *   writerRegion: string,
  *   autoSend: boolean,
+ *   autoRemember: boolean,
+ *   readComments: boolean,
+ *   autoGenerate: boolean,
+ *   lengthId: string,
+ *   lengthChars: number,
+ *   theme: string,
  * }} PanelData
  *
  * @typedef {{
- *   status: 'idle' | 'loading' | 'ready' | 'error',
+ *   status: 'idle' | 'start' | 'loading' | 'ready' | 'error',
  *   occasionText?: string,
  *   options?: string[],
  *   errorText?: string,
  *   showSettings?: boolean,
+ *   votes?: Map<string, 'up' | 'down'>,
  * }} ResultsView
  *
  * @typedef {{
@@ -50,8 +65,16 @@ import { createElement } from '../../shared/dom.js';
  *   onRetry(): void,
  *   onPickOption(text: string): void,
  *   onAutoSendToggle(checked: boolean): void,
+ *   onAutoRememberToggle(checked: boolean): void,
+ *   onAutoGenerateToggle(checked: boolean): void,
+ *   onGenerate(): void,
+ *   onLengthChange(lengthId: string, lengthChars: number): void,
+ *   onReadCommentsToggle(checked: boolean): void,
+ *   onThemeChange(id: string): void,
+ *   onVote(text: string, vote: 'up' | 'down' | null): void,
  *   onOpenSettings(): void,
  *   onClose(): void,
+ *   onLayoutChange?(): void,
  * }} PanelHandlers
  */
 
@@ -84,7 +107,14 @@ export function createCommentPanel({ doc, root, text, handlers }) {
     canBind: false,
     custom: null,
     writerGender: 'female',
+    writerRegion: 'north',
     autoSend: false,
+    autoRemember: false,
+    readComments: false,
+    autoGenerate: true,
+    lengthId: 'medium',
+    lengthChars: LENGTH_CHARS.fallback,
+    theme: THEMES[0].id,
   };
   /** @type {string | null} */
   let setupMessage = null;
@@ -96,9 +126,47 @@ export function createCommentPanel({ doc, root, text, handlers }) {
   });
   const tabs = el('div', { className: 'tabs', attrs: { role: 'tablist' } }, [tabButtons.templates, tabButtons.custom]);
 
+  // 🎨 opens a row of looks; picking one restyles the panel at once.
+  const themeBar = el('div', { className: 'theme-bar', attrs: { role: 'group', 'aria-label': text.theme } });
+  themeBar.hidden = true;
+  const themeButton = el('button', {
+    className: 'icon-btn',
+    text: '🎨',
+    attrs: { type: 'button', 'aria-label': text.theme, title: text.theme, 'aria-expanded': 'false' },
+    on: {
+      click: () => {
+        themeBar.hidden = !themeBar.hidden;
+        themeButton.setAttribute('aria-expanded', String(!themeBar.hidden));
+        renderThemeBar();
+        handlers.onLayoutChange?.();
+      },
+    },
+  });
+
+  function renderThemeBar() {
+    if (themeBar.hidden) return;
+    themeBar.replaceChildren(
+      ...THEMES.map((theme) => {
+        const dot = el('span', { className: 'theme-dot', attrs: { 'aria-hidden': 'true' } });
+        dot.style.setProperty('--sw-bg', theme.swatch.bg);
+        dot.style.setProperty('--sw-accent', theme.swatch.accent);
+        return el(
+          'button',
+          {
+            className: 'theme-chip',
+            attrs: { type: 'button', title: theme.hint, 'aria-pressed': String(theme.id === data.theme) },
+            on: { click: () => handlers.onThemeChange(theme.id) },
+          },
+          [dot, el('span', { text: theme.label })],
+        );
+      }),
+    );
+  }
+
   const header = el('div', { className: 'header' }, [
     el('span', { className: 'brand', text: text.brand, attrs: { 'aria-hidden': 'true' } }),
     tabs,
+    themeButton,
     el('button', { className: 'icon-btn', text: '⚙', attrs: { type: 'button', 'aria-label': text.settings, title: text.settings }, on: { click: () => handlers.onOpenSettings() } }),
     el('button', { className: 'icon-btn', text: '✕', attrs: { type: 'button', 'aria-label': text.close, title: text.close }, on: { click: () => handlers.onClose() } }),
   ]);
@@ -106,11 +174,17 @@ export function createCommentPanel({ doc, root, text, handlers }) {
   const results = el('div', { className: 'results', attrs: { 'aria-live': 'polite' } });
   const notice = el('p', { className: 'notice', attrs: { role: 'status' } });
 
+  const optionsBody = el('div', { className: 'opts-body' });
+  const options = el('details', { className: 'opts' }, [el('summary', { text: text.options }), optionsBody]);
+  options.hidden = true;
+
   // Choices on the left, suggestions on the right (stacks when narrow).
   const content = el('div', { className: 'content' }, [body, results]);
   const panel = el('section', { className: 'panel', attrs: { role: 'dialog', 'aria-label': text.panelTitle }, on: { mousedown: keepFocusOutsideFields } }, [
     header,
+    themeBar,
     content,
+    options,
     notice,
   ]);
   panel.hidden = true;
@@ -129,51 +203,63 @@ export function createCommentPanel({ doc, root, text, handlers }) {
   /** @param {Template} template */
   /** @param {Template} template */
   function templateAddress(template) {
-    const { call, self } = resolveAddress(template, data.writerGender);
+    const { call, self } = resolveAddress(template, data.writerGender, data.writerRegion);
     return text.addressLine(call, self);
   }
 
   /** @param {Template} template */
   function templateTone(template) {
-    const style = findById(STYLES, template.styleId).label.toLocaleLowerCase('vi');
-    return `${findById(PERSONALITIES, template.personalityId).label}, ${style}`;
+    const style = findById(allStyles(), template.styleId).label.toLocaleLowerCase('vi');
+    return `${findById(allPersonalities(), template.personalityId).label}, ${style}`;
   }
 
   function renderTemplates() {
     if (data.templates.length === 0) return el('p', { className: 'notice', text: text.noTemplates });
 
-    const list = el(
+    // One compact row of chips instead of a tall list; the chosen one is described below it.
+    const chips = el(
       'div',
-      { className: 'tpl-list' },
+      { className: 'chips', attrs: { role: 'group', 'aria-label': text.tabTemplates } },
       data.templates.map((template) =>
         el(
           'button',
           {
-            className: 'tpl',
-            attrs: { type: 'button', 'aria-pressed': String(template.id === data.selectedTemplateId) },
+            className: 'chip',
+            attrs: {
+              type: 'button',
+              'aria-pressed': String(template.id === data.selectedTemplateId),
+              title: `${templateAddress(template)} · ${templateTone(template)}`,
+            },
             on: { click: () => handlers.onSelectTemplate(template.id) },
           },
           [
-            el('span', { className: 'tpl-name' }, [
-              el('span', { text: template.name }),
-              ...(template.id === data.boundTemplateId ? [el('span', { className: 'badge', text: text.remembered })] : []),
-            ]),
-            el('span', { className: 'tpl-address', text: templateAddress(template) }),
-            el('span', { className: 'tpl-tone', text: templateTone(template) }),
+            el('span', { text: template.name }),
+            ...(template.id === data.boundTemplateId ? [el('span', { className: 'badge', text: text.remembered })] : []),
           ],
         ),
       ),
     );
 
-    const children = [list];
-    if (data.canBind && data.selectedTemplateId) {
-      const checkbox = el('input', {
-        attrs: { type: 'checkbox' },
-        on: { change: (event) => handlers.onBindToggle(/** @type {HTMLInputElement} */ (event.target).checked) },
-      });
-      /** @type {HTMLInputElement} */ (checkbox).checked = data.boundTemplateId === data.selectedTemplateId;
-      children.push(el('label', { className: 'check' }, [checkbox, doc.createTextNode(text.rememberFor(data.authorName))]));
+    const selected = data.templates.find((template) => template.id === data.selectedTemplateId);
+    const children = [chips];
+    if (selected) {
+      const line = [
+        el('p', { className: 'tpl-detail' }, [
+          el('strong', { text: templateAddress(selected) }),
+          el('span', { text: ` · ${templateTone(selected)}` }),
+        ]),
+      ];
+      if (data.canBind) {
+        const checkbox = el('input', {
+          attrs: { type: 'checkbox' },
+          on: { change: (event) => handlers.onBindToggle(/** @type {HTMLInputElement} */ (event.target).checked) },
+        });
+        /** @type {HTMLInputElement} */ (checkbox).checked = data.boundTemplateId === data.selectedTemplateId;
+        line.push(el('label', { className: 'check', attrs: { title: text.rememberFor(data.authorName) } }, [checkbox, doc.createTextNode(text.rememberShort(data.authorName))]));
+      }
+      children.push(el('div', { className: 'tpl-line' }, line));
     }
+    if (!data.canBind) children.push(el('p', { className: 'hint', text: text.cannotRemember }));
     return el('div', { className: 'tpl-list' }, children);
   }
 
@@ -182,8 +268,10 @@ export function createCommentPanel({ doc, root, text, handlers }) {
    * @param {keyof CustomChoice} key
    * @param {readonly { id: string, label: string }[]} items
    * @param {boolean} [wide]
+   * @param {(id: string) => string} [describe]  one-line explanation of the chosen item
    */
-  function selectField(label, key, items, wide = false) {
+  function selectField(label, key, items, wide = false, describe) {
+    const note = describe ? el('span', { className: 'field-note' }) : null;
     const select = /** @type {HTMLSelectElement} */ (
       el('select', {
         on: {
@@ -191,12 +279,36 @@ export function createCommentPanel({ doc, root, text, handlers }) {
             if (!data.custom) return;
             data.custom = { ...data.custom, [key]: /** @type {HTMLSelectElement} */ (event.target).value };
             handlers.onCustomChange(data.custom);
+            if (note && describe) note.textContent = describe(/** @type {HTMLSelectElement} */ (event.target).value);
+            // The region changes the words ("o" or "cô"), so the relation list is rebuilt.
+            if (key === 'regionId' || key === 'lengthId') renderBody();
           },
         },
       }, items.map((item) => el('option', { text: item.label, attrs: { value: item.id } })))
     );
     select.value = String(data.custom?.[key] ?? '');
-    return el('label', { className: wide ? 'field wide' : 'field' }, [el('span', { text: label }), select]);
+    if (note && describe) note.textContent = describe(select.value);
+    return el('label', { className: wide ? 'field wide' : 'field' }, [el('span', { text: label }), select, ...(note ? [note] : [])]);
+  }
+
+  /** One choice for relation and recipient gender, so they cannot disagree. */
+  function relationField(label) {
+    const region = data.custom?.regionId;
+    const choices = relationChoices(region, data.custom?.relationId);
+    const select = /** @type {HTMLSelectElement} */ (
+      el('select', {
+        on: {
+          change: (event) => {
+            if (!data.custom) return;
+            const chosen = findRelationChoice(/** @type {HTMLSelectElement} */ (event.target).value, data.custom.regionId);
+            data.custom = { ...data.custom, relationId: chosen.relationId, gender: chosen.gender ?? data.custom.gender };
+            handlers.onCustomChange(data.custom);
+          },
+        },
+      }, choices.map((choice) => el('option', { text: choice.label, attrs: { value: choice.id } })))
+    );
+    if (data.custom) select.value = relationChoiceId(data.custom.relationId, data.custom.gender, region);
+    return el('label', { className: 'field span2' }, [el('span', { text: label }), select]);
   }
 
   function renderNaming() {
@@ -228,32 +340,23 @@ export function createCommentPanel({ doc, root, text, handlers }) {
 
   function renderCustom() {
     const f = text.fields;
-    const readComments = /** @type {HTMLInputElement} */ (
-      el('input', {
-        attrs: { type: 'checkbox' },
-        on: {
-          change: (event) => {
-            if (!data.custom) return;
-            data.custom = { ...data.custom, readComments: /** @type {HTMLInputElement} */ (event.target).checked };
-            handlers.onCustomChange(data.custom);
-          },
-        },
-      })
-    );
-    readComments.checked = Boolean(data.custom?.readComments);
-
     return el('div', { className: 'tpl-list' }, [
       el('div', { className: 'form' }, [
-        selectField(f.relation, 'relationId', RELATIONS, true),
-        selectField(f.gender, 'gender', GENDERS),
-        selectField(f.personality, 'personalityId', PERSONALITIES),
-        selectField(f.occasion, 'occasionId', OCCASIONS),
-        selectField(f.style, 'styleId', STYLES),
-        selectField(f.length, 'lengthId', LENGTHS),
-        selectField(f.emoji, 'emojiId', EMOJI_LEVELS),
         selectField(f.region, 'regionId', REGIONS),
+        relationField(f.relation),
+        selectField(f.personality, 'personalityId', activePersonalities(data.custom?.personalityId), false, (id) => findById(allPersonalities(), id).summary),
+        selectField(f.occasion, 'occasionId', OCCASIONS),
+        selectField(f.style, 'styleId', activeStyles(data.custom?.styleId), false, (id) => findById(allStyles(), id).summary),
+        selectField(f.length, 'lengthId', LENGTHS),
+        ...(data.custom?.lengthId === 'chars'
+          ? [charsField(data.custom.lengthChars, (n) => {
+              if (!data.custom) return;
+              data.custom = { ...data.custom, lengthChars: n };
+              handlers.onCustomChange(data.custom);
+            })]
+          : []),
+        selectField(f.emoji, 'emojiId', EMOJI_LEVELS),
       ]),
-      el('label', { className: 'check' }, [readComments, doc.createTextNode(f.readComments)]),
       naming
         ? renderNaming()
         : el('div', { className: 'row' }, [
@@ -265,6 +368,8 @@ export function createCommentPanel({ doc, root, text, handlers }) {
 
   function renderBody() {
     tabs.hidden = Boolean(setupMessage);
+    options.hidden = Boolean(setupMessage);
+    renderOptions();
     for (const [tab, button] of Object.entries(tabButtons)) {
       button.setAttribute('aria-selected', String(tab === data.tab));
     }
@@ -274,24 +379,121 @@ export function createCommentPanel({ doc, root, text, handlers }) {
 
   // ---------- results ----------
 
-  function renderSendControls() {
-    const toggle = /** @type {HTMLInputElement} */ (
+  /**
+   * One suggestion: the text (click to use it) and 👍/👎 votes kept on this device.
+   * @param {string} option
+   * @param {Map<string, 'up' | 'down'> | undefined} votes
+   */
+  function renderOption(option, votes) {
+    let current = votes?.get(option) ?? null;
+    /** @type {Record<'up' | 'down', HTMLElement>} */
+    const buttons = {
+      up: el('button', { className: 'vote', text: '👍', attrs: { type: 'button', 'aria-label': text.voteUp, title: text.voteUp } }),
+      down: el('button', { className: 'vote', text: '👎', attrs: { type: 'button', 'aria-label': text.voteDown, title: text.voteDown } }),
+    };
+    const row = el('div', { className: 'option-row' }, [
+      el('button', { className: 'option', text: option, attrs: { type: 'button' }, on: { click: () => handlers.onPickOption(option) } }),
+      el('div', { className: 'votes' }, [buttons.up, buttons.down]),
+    ]);
+    const sync = () => {
+      for (const [vote, button] of Object.entries(buttons)) button.setAttribute('aria-pressed', String(current === vote));
+      row.classList.toggle('voted', current !== null);
+    };
+    for (const [vote, button] of /** @type {['up' | 'down', HTMLElement][]} */ (Object.entries(buttons))) {
+      button.addEventListener('click', () => {
+        current = current === vote ? null : vote;
+        votes?.[current ? 'set' : 'delete'](option, /** @type {'up' | 'down'} */ (current));
+        sync();
+        handlers.onVote(option, current);
+      });
+    }
+    sync();
+    return row;
+  }
+
+  /** The few switches that are rarely changed live in a collapsed section, so the panel stays quick. */
+  /**
+   * @param {string} label
+   * @param {string} hint
+   * @param {boolean} checked
+   * @param {(checked: boolean) => void} onChange
+   */
+  function switchRow(label, hint, checked, onChange) {
+    const input = /** @type {HTMLInputElement} */ (
+      el('input', { attrs: { type: 'checkbox', role: 'switch' }, on: { change: (event) => onChange(/** @type {HTMLInputElement} */ (event.target).checked) } })
+    );
+    input.checked = checked;
+    return el('label', { className: 'switch', attrs: { title: hint } }, [
+      input,
+      el('span', { className: 'switch-track', attrs: { 'aria-hidden': 'true' } }),
+      el('span', { text: label }),
+    ]);
+  }
+
+  /**
+   * Number box for "theo số ký tự"; saves when the user leaves it.
+   * @param {number} value
+   * @param {(n: number) => void} onChange
+   */
+  function charsField(value, onChange) {
+    const input = /** @type {HTMLInputElement} */ (
       el('input', {
-        attrs: { type: 'checkbox', role: 'switch' },
-        on: { change: (event) => handlers.onAutoSendToggle(/** @type {HTMLInputElement} */ (event.target).checked) },
+        attrs: { type: 'number', min: String(LENGTH_CHARS.min), max: String(LENGTH_CHARS.max), step: '10', inputmode: 'numeric', 'aria-label': text.charsUnit },
+        on: {
+          change: (event) => {
+            const target = /** @type {HTMLInputElement} */ (event.target);
+            const n = Math.min(LENGTH_CHARS.max, Math.max(LENGTH_CHARS.min, Math.round(Number(target.value)) || LENGTH_CHARS.fallback));
+            target.value = String(n);
+            onChange(n);
+          },
+        },
       })
     );
-    toggle.checked = data.autoSend;
-    return el('div', { className: 'send-controls' }, [
-      el('label', { className: 'switch' }, [toggle, el('span', { className: 'switch-track', attrs: { 'aria-hidden': 'true' } }), el('span', { text: text.autoSend })]),
-      el('p', { className: 'hint', text: data.autoSend ? text.pickHintAutoSend : text.pickHint }),
+    input.value = String(value);
+    return el('label', { className: 'field' }, [el('span', { text: text.charsUnit }), input]);
+  }
+
+  /** Length for templates, in the quick options. */
+  function lengthRow() {
+    const select = /** @type {HTMLSelectElement} */ (
+      el('select', {
+        on: {
+          change: (event) => {
+            handlers.onLengthChange(/** @type {HTMLSelectElement} */ (event.target).value, data.lengthChars);
+          },
+        },
+      }, LENGTHS.map((item) => el('option', { text: item.label, attrs: { value: item.id } })))
+    );
+    select.value = data.lengthId;
+    return el('div', { className: 'form' }, [
+      el('label', { className: 'field' }, [el('span', { text: text.lengthLabel }), select]),
+      ...(data.lengthId === 'chars' ? [charsField(data.lengthChars, (n) => handlers.onLengthChange(data.lengthId, n))] : []),
     ]);
+  }
+
+  function renderOptions() {
+    optionsBody.replaceChildren(
+      lengthRow(),
+      switchRow(text.autoGenerate, text.autoGenerateHint, data.autoGenerate, (v) => handlers.onAutoGenerateToggle(v)),
+      switchRow(text.readComments, text.readCommentsHint, data.readComments, (v) => handlers.onReadCommentsToggle(v)),
+      switchRow(text.autoRemember, text.autoRememberHint, data.autoRemember, (v) => handlers.onAutoRememberToggle(v)),
+      switchRow(text.autoSend, data.autoSend ? text.pickHintAutoSend : text.pickHint, data.autoSend, (v) => handlers.onAutoSendToggle(v)),
+    );
   }
 
   /** @param {ResultsView} view */
   function renderResults(view) {
     results.hidden = view.status === 'idle' || Boolean(setupMessage);
     content.classList.toggle('split', !results.hidden);
+    if (view.status === 'start') {
+      results.replaceChildren(
+        el('p', { className: 'hint', text: text.writePrompt }),
+        el('div', { className: 'row' }, [
+          el('button', { className: 'btn primary', text: text.writeNow, attrs: { type: 'button' }, on: { click: () => handlers.onGenerate() } }),
+        ]),
+      );
+      return;
+    }
     if (view.status === 'loading') {
       results.replaceChildren(
         el('span', { className: 'occasion', text: text.loading }),
@@ -313,16 +515,15 @@ export function createCommentPanel({ doc, root, text, handlers }) {
         el(
           'div',
           { className: 'sheet' },
-          (view.options ?? []).map((option) =>
-            el('button', { className: 'option', text: option, attrs: { type: 'button' }, on: { click: () => handlers.onPickOption(option) } }),
+          (view.options ?? []).map((option) => renderOption(option, view.votes)),
+        ),
+        el('div', { className: 'results-foot' }, [
+          el(
+            'div',
+            { className: 'row refine' },
+            REFINEMENTS.map((r) => el('button', { className: 'btn', text: r.label, attrs: { type: 'button' }, on: { click: () => handlers.onRefine(r.id) } })),
           ),
-        ),
-        el(
-          'div',
-          { className: 'row refine' },
-          REFINEMENTS.map((r) => el('button', { className: 'btn', text: r.label, attrs: { type: 'button' }, on: { click: () => handlers.onRefine(r.id) } })),
-        ),
-        renderSendControls(),
+        ]),
       );
       return;
     }
@@ -362,7 +563,7 @@ export function createCommentPanel({ doc, root, text, handlers }) {
     setData(patch) {
       data = { ...data, ...patch };
       renderBody();
-      if ('autoSend' in patch) results.querySelector('.send-controls')?.replaceWith(renderSendControls());
+      if ('theme' in patch) renderThemeBar();
     },
     /** @param {ResultsView} view */
     setResults(view) {

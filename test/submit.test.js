@@ -51,5 +51,8 @@ describe('normalizePreferences', () => {
     assert.equal(normalizePreferences(null).autoSend, false);
     assert.equal(normalizePreferences({ autoSend: 'yes' }).autoSend, false);
     assert.equal(normalizePreferences({ autoSend: true }).autoSend, true);
+    assert.equal(normalizePreferences(null).theme, 'gogium');
+    assert.equal(normalizePreferences({ theme: 'glass' }).theme, 'glass');
+    assert.equal(normalizePreferences({ theme: 'nope' }).theme, 'gogium');
   });
 });

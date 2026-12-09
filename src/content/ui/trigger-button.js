@@ -27,8 +27,14 @@ export function createTriggerButton({ doc, root, label, onActivate }) {
     isVisible() {
       return !button.hidden;
     },
-    /** @param {{ top: number, left: number }} point */
-    place({ top, left }) {
+    /**
+     * @param {{ top: number, left: number, size: number, inline: boolean }} spot
+     *   inline: sits in the site's icon row, so it is drawn smaller and flat
+     */
+    place({ top, left, size, inline }) {
+      button.classList.toggle('inline', inline);
+      button.style.width = `${size}px`;
+      button.style.height = `${size}px`;
       button.style.top = `${Math.round(top)}px`;
       button.style.left = `${Math.round(left)}px`;
     },

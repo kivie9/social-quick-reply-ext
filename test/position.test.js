@@ -1,6 +1,6 @@
 import { describe, it } from 'node:test';
 import assert from 'node:assert/strict';
-import { clamp, computeButtonPosition, computePanelPosition } from '../src/content/ui/position.js';
+import { clamp, computeButtonPosition, computePanelPosition, computeToolbarSpot } from '../src/content/ui/position.js';
 
 const viewport = { width: 1000, height: 800, margin: 8 };
 
@@ -65,7 +65,41 @@ describe('computePanelPosition', () => {
     assert.equal(computePanelPosition({ top: 0, left: 572 }, { ...options, maxHeight: 300 }).maxHeight, 300);
   });
 
-  it('stays inside the viewport on the left', () => {
-    assert.equal(computePanelPosition({ top: 100, left: 20 }, options).left, 8);
+  it('grows to the right when the button is near the left edge', () => {
+    // Little room on the left, plenty on the right: start at the button's left edge.
+    assert.equal(computePanelPosition({ top: 100, left: 20 }, options).left, 20);
+  });
+
+  it('stays inside the viewport on the right', () => {
+    const result = computePanelPosition({ top: 100, left: 780 }, options);
+    assert.ok(result.left + 300 <= 1000 - 8);
+  });
+
+  it('opens on the side with more room, even if it would also fit on the other', () => {
+    // 800 high viewport: a button at y=500 has about 260 below and 494 above.
+    const above = computePanelPosition({ top: 500, left: 572 }, options);
+    assert.ok(above.top + 200 <= 500, 'above the button');
+    const below = computePanelPosition({ top: 100, left: 572 }, options);
+    assert.equal(below.top, 134);
+  });
+});
+
+describe('computeToolbarSpot', () => {
+  const icon = (left) => ({ top: 100, bottom: 116, left, right: left + 16 });
+
+  it('goes after the last icon of the left group, at the same spacing', () => {
+    const icons = [icon(16), icon(48), icon(80), icon(112), icon(144), icon(416)]; // last one is "send"
+    const spot = computeToolbarSpot(icons, 24);
+    assert.deepEqual(spot, { top: 104 - 8, left: 152 + 32 - 12 });
+  });
+
+  it('gives up when the row is not recognisable', () => {
+    assert.equal(computeToolbarSpot([], 24), null);
+    assert.equal(computeToolbarSpot([icon(16)], 24), null);
+    assert.equal(computeToolbarSpot([icon(16), icon(400)], 24), null); // no left group
+  });
+
+  it('gives up when there is no room before the next icon', () => {
+    assert.equal(computeToolbarSpot([icon(16), icon(80), icon(150)], 24), null);
   });
 });

@@ -26,11 +26,11 @@ export function parseColor(color) {
  * comment box, then to the system setting.
  * @param {Document} doc
  * @param {Element | null} near
- * @param {string} darkClass
+ * @param {string | null} darkClass  Facebook's dark-mode class; X and Threads have none
  * @returns {boolean}
  */
 export function detectDarkTheme(doc, near, darkClass) {
-  if (doc.documentElement.classList.contains(darkClass)) return true;
+  if (darkClass && doc.documentElement.classList.contains(darkClass)) return true;
   const win = doc.defaultView;
   if (!win) return false;
   for (let node = near; node; node = node.parentElement) {

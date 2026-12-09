@@ -1,12 +1,16 @@
 import { MESSAGE } from '../shared/messages.js';
 import {
+  addRecentComment,
+  addStatEvent,
   getBindings,
   getCustomChoice,
+  getFeedback,
   getPersona,
   getPreferences,
   getTemplates,
   setBinding,
   setCustomChoice,
+  setFeedback,
   setPreferences,
   setTemplates,
 } from '../shared/storage.js';
@@ -18,20 +22,24 @@ import {
  *
  * @typedef {{
  *   getStatus(): Promise<{ ready: boolean, reason: string | null }>,
- *   generate(request: object): Promise<{ occasionId: string | null, options: string[] }>,
+ *   generate(request: object): Promise<{ occasionId: string | null, options: string[], addressWarning?: boolean, via?: string }>,
  *   loadState(): Promise<{
  *     templates: import('../shared/catalog.js').Template[],
  *     bindings: Record<string, import('../shared/settings-model.js').AuthorBinding>,
  *     custom: import('../shared/settings-model.js').CustomChoice,
  *     persona: import('../shared/settings-model.js').Persona,
  *     preferences: import('../shared/settings-model.js').Preferences,
+ *     feedback: import('../shared/settings-model.js').FeedbackEntry[],
  *   }>,
+ *   recordPick(text: string, meta: { platform: string, templateKey: string, sent: boolean }): Promise<void>,
+ *   saveFeedback(entry: { text: string, vote: 'up' | 'down' | null, occasionId: string }): Promise<void>,
  *   saveCustomChoice(choice: object): Promise<void>,
  *   savePreferences(preferences: import('../shared/settings-model.js').Preferences): Promise<void>,
  *   addTemplate(template: import('../shared/catalog.js').Template): Promise<void>,
  *   bindAuthor(authorKey: string, binding: { templateId: string, name: string } | null): Promise<void>,
  *   openOptions(): Promise<void>,
  *   onOpenPanelRequest(listener: () => void): void,
+ *   isAlive(): boolean,
  * }} Bridge
  */
 
@@ -61,15 +69,21 @@ export function createChromeBridge() {
     getStatus: () => send(MESSAGE.STATUS),
     generate: (request) => send(MESSAGE.GENERATE, request),
     async loadState() {
-      const [templates, bindings, custom, persona, preferences] = await Promise.all([
+      const [templates, bindings, custom, persona, preferences, feedback] = await Promise.all([
         getTemplates(),
         getBindings(),
         getCustomChoice(),
         getPersona(),
         getPreferences(),
+        getFeedback(),
       ]);
-      return { templates, bindings, custom, persona, preferences };
+      return { templates, bindings, custom, persona, preferences, feedback };
     },
+    async recordPick(text, meta) {
+      await addRecentComment(text);
+      await addStatEvent({ type: 'pick', ...meta });
+    },
+    saveFeedback: (entry) => setFeedback(entry),
     saveCustomChoice: (choice) => setCustomChoice(choice),
     savePreferences: (preferences) => setPreferences(preferences),
     async addTemplate(template) {
@@ -78,6 +92,8 @@ export function createChromeBridge() {
     },
     bindAuthor: (authorKey, binding) => setBinding(authorKey, binding),
     openOptions: () => send(MESSAGE.OPEN_OPTIONS),
+    /** False after the extension is reloaded or updated under this page. */
+    isAlive: () => Boolean(globalThis.chrome?.runtime?.id),
     onOpenPanelRequest(listener) {
       chrome.runtime.onMessage.addListener((message, sender) => {
         if (sender.id === chrome.runtime.id && message?.type === MESSAGE.OPEN_PANEL) listener();

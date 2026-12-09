@@ -14,6 +14,9 @@ export function createFakeBridge() {
   let custom = normalizeCustomChoice({}, persona);
   let preferences = normalizePreferences({});
   let calls = 0;
+  /** @type {Map<string, { text: string, vote: 'up' | 'down', occasionId: string, at: number }>} */
+  const feedback = new Map();
+  const picks = [];
 
   return {
     async getStatus() {
@@ -22,6 +25,7 @@ export function createFakeBridge() {
     async generate(request) {
       await wait(DELAY_MS);
       calls += 1;
+      console.info('[fake bridge] post read', JSON.stringify(request.post));
       const template = request.mode === 'template' ? templates.find((t) => t.id === request.templateId) : null;
       const { call, self } = template
         ? resolveAddress(template, persona.gender)
@@ -37,10 +41,19 @@ export function createFakeBridge() {
       };
     },
     async loadState() {
-      return { templates, bindings: { ...bindings }, custom, persona, preferences };
+      return { templates, bindings: { ...bindings }, custom, persona, preferences, feedback: [...feedback.values()] };
     },
     async saveCustomChoice(choice) {
       custom = normalizeCustomChoice(choice, persona);
+    },
+    async recordPick(text) {
+      picks.unshift(text);
+      console.info('[fake bridge] picked', text);
+    },
+    async saveFeedback({ text, vote, occasionId }) {
+      if (vote) feedback.set(text, { text, vote, occasionId, at: Date.now() });
+      else feedback.delete(text);
+      console.info('[fake bridge] feedback', vote, text);
     },
     async savePreferences(next) {
       preferences = normalizePreferences(next);
@@ -56,6 +69,7 @@ export function createFakeBridge() {
       console.info('[fake bridge] open options');
     },
     onOpenPanelRequest() {},
+    isAlive: () => true,
   };
 }
 

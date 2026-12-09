@@ -11,7 +11,9 @@
 <body>
   <script type="module">
     // Loads the real options page markup and script with a fake chrome.* API.
-    const html = await (await fetch('options.html')).text();
+    const manifest = await (await fetch('/manifest.json')).json();
+    chrome.runtime.getManifest = () => manifest;
+    const html = await (await fetch('options.html', { cache: 'no-store' })).text();
     const source = new DOMParser().parseFromString(html, 'text/html');
     for (const script of source.body.querySelectorAll('script')) script.remove();
     document.body.replaceChildren(...source.body.childNodes);

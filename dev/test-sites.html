@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Gõ Giùm · thử X và Threads</title>
+  <style>
+    body { font-family: system-ui, "Segoe UI", sans-serif; max-width: 640px; margin: 24px auto; padding: 0 16px 400px; background: #000; color: #e7e9ea; }
+    body.threads { background: #fff; color: #000; }
+    .note { color: #71767b; font-size: 14px; }
+    nav a { color: inherit; margin-right: 12px; }
+    article, [data-pressable-container] { border-bottom: 1px solid #2f3336; padding: 12px 0; display: block; }
+    a { color: inherit; }
+    .composer { display: flex; gap: 8px; align-items: flex-end; padding: 12px 0; border-bottom: 1px solid #2f3336; }
+    [role="textbox"] { flex: 1; min-height: 24px; outline: none; font-size: 17px; padding: 6px; border: 1px solid #333; border-radius: 8px; }
+    button { border-radius: 999px; padding: 6px 16px; border: none; font-weight: 700; }
+    button:disabled { opacity: 0.5; }
+    .quote { border: 1px solid #2f3336; border-radius: 12px; padding: 8px; margin-top: 8px; }
+  </style>
+</head>
+<body>
+  <nav><a href="?site=x">X</a><a href="?site=threads">Threads</a></nav>
+  <p class="note">Trang giả lập DOM của X/Threads (theo cấu trúc thật quan sát được). AI là dữ liệu mẫu. Bấm vào ô trả lời rồi bấm ✨.</p>
+  <div id="root"></div>
+  <ol id="posted" aria-label="Đã đăng"></ol>
+
+  <script type="module">
+    import { start } from '../src/content/main.js';
+    import { X_SELECTORS, THREADS_SELECTORS } from '../src/content/selectors.js';
+    import { createFakeBridge } from './fake-bridge.js';
+
+    const site = new URLSearchParams(location.search).get('site') === 'threads' ? 'threads' : 'x';
+    const root = document.getElementById('root');
+
+    const X_POSTS = `
+      <article><div data-post-avatar="true"><a tabindex="-1" href="/thuba"><img alt="@thuba"></a>
+        <a href="/thuba"><div dir="auto"><span>Thu Ba</span></div></a><a tabindex="-1" href="/thuba"><span dir="ltr">@thuba</span></a>
+        <a href="/thuba/status/1">2h</a></div>
+        <div dir="auto" lang="vi"><span>Hôm nay con gái út nhà mình chính thức lên xe hoa rồi mọi người ơi!</span></div>
+        <div data-slot="embedded-tweet-frame" role="link" tabindex="0"><a href="/khac"><div dir="auto"><span>Người khác</span></div></a>
+          <div dir="auto" lang="vi"><span>Bài được trích dẫn, không phải của Thu Ba</span></div></div>
+        <div role="group" aria-label="1 replies"><button aria-label="1 Replies. Reply">1</button></div>
+      </article>
+      <div class="composer"><div contenteditable="true" role="textbox" aria-label="Post text"></div><button id="send" disabled>Reply</button></div>
+      <article><a href="/nguoia"><div dir="auto"><span>Người A</span></div></a>
+        <div dir="auto" lang="vi"><span>Chúc mừng hai bạn trẻ nha!</span></div></article>`;
+
+    const THREADS_POSTS = `
+      <div data-pressable-container="true"><a href="/@thuba"><img alt="ảnh đại diện"></a>
+        <a href="/@thuba"><span dir="auto">thuba</span></a><a href="/@thuba/post/1"><span dir="auto"><time>1d</time></span></a>
+        <div><span dir="auto">Hôm nay con gái út nhà mình chính thức lên xe hoa rồi mọi người ơi!</span></div>
+        <div role="button"><span dir="auto">12</span></div></div>
+      <div class="composer"><div contenteditable="true" role="textbox" aria-label="Trả lời thuba..."></div><div role="button" id="send" aria-disabled="true">Post</div></div>
+      <div data-pressable-container="true"><a href="/@nguoia"><span dir="auto">nguoia</span></a>
+        <span dir="auto">·</span><span dir="auto">Author</span>
+        <div><span dir="auto">Chúc mừng hai bạn trẻ nha!</span></div></div>`;
+
+    document.body.classList.toggle('threads', site === 'threads');
+    root.innerHTML = site === 'threads' ? THREADS_POSTS : X_POSTS;
+
+    // Like the real sites: the send button turns on when there is text, posts on click.
+    const box = root.querySelector('[role="textbox"]');
+    const send = document.getElementById('send');
+    const sync = () => {
+      const empty = box.textContent.trim() === '';
+      if (send.tagName === 'BUTTON') send.disabled = empty;
+      else send.setAttribute('aria-disabled', String(empty));
+    };
+    box.addEventListener('input', sync);
+    send.addEventListener('click', () => {
+      if (send.disabled || send.getAttribute('aria-disabled') === 'true') return;
+      const li = document.createElement('li');
+      li.textContent = box.textContent;
+      document.getElementById('posted').append(li);
+      box.textContent = '';
+      sync();
+    });
+
+    start({ bridge: createFakeBridge(), selectors: site === 'threads' ? THREADS_SELECTORS : X_SELECTORS });
+  </script>
+</body>
+</html>

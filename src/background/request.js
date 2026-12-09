@@ -2,12 +2,12 @@
 // of the user's choices into concrete prompt parameters.
 import {
   EMOJI_LEVELS,
-  LENGTHS,
+  lengthInstruction,
   OCCASIONS,
-  PERSONALITIES,
+  allPersonalities,
   REFINEMENTS,
   REGIONS,
-  STYLES,
+  allStyles,
   findById,
   resolveAddress,
 } from '../shared/catalog.js';
@@ -18,7 +18,7 @@ import { normalizeCustomChoice } from '../shared/settings-model.js';
  * @typedef {import('../shared/settings-model.js').CustomChoice} CustomChoice
  * @typedef {import('../shared/catalog.js').Template} Template
  *
- * @typedef {{ text: string, author: string, comments: string[] }} PostContext
+ * @typedef {{ text: string, author: string, comments: string[], platform: 'facebook' | 'x' | 'threads' }} PostContext
  *
  * @typedef {{
  *   mode: 'template' | 'custom',
@@ -29,6 +29,9 @@ import { normalizeCustomChoice } from '../shared/settings-model.js';
  *   previousOptions: string[],
  * }} GenerateRequest
  */
+
+/** Sites the comment can be written for. */
+const PLATFORMS = Object.freeze(['facebook', 'x', 'threads']);
 
 /**
  * @param {unknown} value
@@ -66,6 +69,7 @@ export function normalizeGenerateRequest(raw, limits) {
         .slice(0, limits.maxComments)
         .map((c) => text(c, limits.maxCommentChars))
         .filter(Boolean),
+      platform: PLATFORMS.includes(post.platform) ? post.platform : 'facebook',
     },
     refinementId,
     previousOptions: previous
@@ -81,40 +85,43 @@ export function normalizeGenerateRequest(raw, limits) {
  *   call: string, self: string, relationLabel: string, relationTone: string,
  *   personality: import('../shared/catalog.js').Personality,
  *   occasion: import('../shared/catalog.js').Occasion,
- *   styleLabel: string, lengthInstruction: string, emojiInstruction: string,
- *   regionInstruction: string, useComments: boolean,
+ *   styleLabel: string, styleInstruction?: string, lengthInstruction: string, emojiInstruction: string,
+ *   regionInstruction: string, useComments: boolean, customPrompt?: string,
  * }} ResolvedChoice
  */
 
 /**
  * Turns a template or custom choice into prompt parameters.
  * @param {GenerateRequest} request
- * @param {{ persona: Persona, templates: Template[] }} context
+ * @param {{ persona: Persona, templates: Template[], preferences?: import('../shared/settings-model.js').Preferences }} context
  * @returns {ResolvedChoice | null}  null when the template no longer exists
  */
-export function resolveChoice(request, { persona, templates }) {
+export function resolveChoice(request, { persona, templates, preferences }) {
+  const customPrompt = preferences?.customPrompt ?? '';
   if (request.mode === 'template') {
     const template = templates.find((t) => t.id === request.templateId);
     if (!template) return null;
-    const { call, self, relation } = resolveAddress(template, persona.gender);
+    const { call, self, relation } = resolveAddress(template, persona.gender, persona.region);
     return {
       call,
       self,
       relationLabel: relation.label,
       relationTone: relation.tone,
-      personality: findById(PERSONALITIES, template.personalityId),
+      personality: findById(allPersonalities(), template.personalityId),
       occasion: findById(OCCASIONS, 'auto'),
-      styleLabel: findById(STYLES, template.styleId).label,
-      lengthInstruction: findById(LENGTHS, 'medium').instruction,
+      styleLabel: findById(allStyles(), template.styleId).label,
+      styleInstruction: findById(allStyles(), template.styleId).instruction,
+      lengthInstruction: lengthInstruction(preferences?.lengthId ?? 'medium', preferences?.lengthChars ?? 200),
       emojiInstruction: findById(EMOJI_LEVELS, 'few').instruction,
-      regionInstruction: findById(REGIONS, persona.region).instruction,
-      useComments: false,
+      regionInstruction: findById(REGIONS, template.regionId ?? persona.region).instruction,
+      useComments: request.post.comments.length > 0,
+      customPrompt,
     };
   }
 
   const custom = normalizeCustomChoice(request.custom, persona);
   const { call, self, relation } = resolveAddress(
-    { id: 'custom', name: 'custom', relationId: custom.relationId, gender: custom.gender, personalityId: custom.personalityId, styleId: custom.styleId },
+    { id: 'custom', name: 'custom', relationId: custom.relationId, gender: custom.gender, personalityId: custom.personalityId, styleId: custom.styleId, regionId: custom.regionId },
     persona.gender,
   );
   return {
@@ -122,12 +129,14 @@ export function resolveChoice(request, { persona, templates }) {
     self,
     relationLabel: relation.label,
     relationTone: relation.tone,
-    personality: findById(PERSONALITIES, custom.personalityId),
+    personality: findById(allPersonalities(), custom.personalityId),
     occasion: findById(OCCASIONS, custom.occasionId),
-    styleLabel: findById(STYLES, custom.styleId).label,
-    lengthInstruction: findById(LENGTHS, custom.lengthId).instruction,
+    styleLabel: findById(allStyles(), custom.styleId).label,
+    styleInstruction: findById(allStyles(), custom.styleId).instruction,
+    lengthInstruction: lengthInstruction(custom.lengthId, custom.lengthChars),
     emojiInstruction: findById(EMOJI_LEVELS, custom.emojiId).instruction,
     regionInstruction: findById(REGIONS, custom.regionId).instruction,
-    useComments: custom.readComments,
+    useComments: request.post.comments.length > 0,
+    customPrompt,
   };
 }

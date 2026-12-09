@@ -23,7 +23,7 @@
 
   <div role="article">
     <h3><a href="https://www.facebook.com/thu.ba.demo">Thu Ba</a></h3>
-    <div data-ad-rendering-role="story_message"><div dir="auto">Hôm nay con gái út nhà mình chính thức lên xe hoa rồi mọi người ơi! Cảm ơn cả nhà đã đến chung vui.</div></div>
+    <div data-ad-rendering-role="story_message"><div dir="auto" id="post-body">Hôm nay con gái út nhà mình chính thức lên xe hoa rồi mọi người ơi!… <div role="button" tabindex="0" id="see-more" style="display:inline;font-weight:600;cursor:pointer">Xem thêm</div></div></div>
     <div role="article" class="comment"><a href="/someone">Người A</a><div dir="auto">Chúc mừng hai bạn trẻ nha!</div></div>
     <div id="lexical-box" contenteditable="true" role="textbox" aria-label="Viết bình luận"></div>
     <pre id="lexical-state" aria-live="polite"></pre>
@@ -60,6 +60,12 @@
       editor.update(() => $getRoot().clear());
       return true;
     }, COMMAND_PRIORITY_HIGH);
+
+    // Like Facebook: a long post is cut off until "Xem thêm" is clicked.
+    document.getElementById('see-more').addEventListener('click', () => {
+      document.getElementById('post-body').textContent =
+        'Hôm nay con gái út nhà mình chính thức lên xe hoa rồi mọi người ơi! Cảm ơn cả nhà đã đến chung vui, chúc hai con trăm năm hạnh phúc.';
+    });
 
     start({ bridge: createFakeBridge() });
   </script>

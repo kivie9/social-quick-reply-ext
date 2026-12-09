@@ -3,17 +3,25 @@ import { AiError } from './ai-client.js';
 import { ERROR_CODE, MESSAGE } from '../shared/messages.js';
 import { hasConsent } from '../shared/storage.js';
 
-const FACEBOOK_ORIGIN = 'https://www.facebook.com';
+/** Sites the content script runs on; keep in sync with manifest.json content_scripts. */
+export const CONTENT_ORIGINS = Object.freeze([
+  'https://www.facebook.com',
+  'https://web.facebook.com',
+  'https://x.com',
+  'https://twitter.com',
+  'https://www.threads.com',
+  'https://www.threads.net',
+]);
 
 /**
  * Accepts messages only from this extension's own content script running on
- * Facebook. Rejects anything from other extensions or other sites.
+ * one of the supported sites. Rejects anything from other extensions or sites.
  * @param {chrome.runtime.MessageSender} sender
  */
 function isTrustedContentSender(sender) {
   if (sender.id !== chrome.runtime.id) return false;
   const url = sender.url ?? sender.tab?.url ?? '';
-  return url === FACEBOOK_ORIGIN || url.startsWith(`${FACEBOOK_ORIGIN}/`);
+  return CONTENT_ORIGINS.some((origin) => url === origin || url.startsWith(`${origin}/`));
 }
 
 /** @param {unknown} error */
@@ -64,6 +72,6 @@ chrome.commands.onCommand.addListener(async (command, tab) => {
   try {
     await chrome.tabs.sendMessage(tabId, { type: MESSAGE.OPEN_PANEL });
   } catch {
-    // The active tab is not Facebook or has no content script; nothing to do.
+    // The active tab is not a supported site or has no content script; nothing to do.
   }
 });

@@ -1,37 +1,46 @@
 # Gõ Giùm
 
-Chrome extension gợi ý bình luận Facebook tiếng Việt **đúng xưng hô, đúng dịp**. Mặc định bạn tự xem và tự nhấn Enter để gửi; bật **Gửi luôn khi bấm chọn câu** nếu muốn bấm là gửi.
+Gõ Giùm là tiện ích Chrome (Manifest V3) gợi ý bình luận tiếng Việt trên **Facebook, Threads và X**, đúng xưng hô và đúng dịp. Khung gợi ý (nút ✨) có 6 giao diện, chọn bằng nút bảng màu trong khung. Theo mặc định, người dùng tự xem lại và tự gửi bình luận. Tùy chọn **Gửi luôn khi bấm chọn câu** cho phép gửi ngay khi chọn một câu gợi ý.
 
-Nghiên cứu: [docs/nghien-cuu.md](docs/nghien-cuu.md) · Kế hoạch bước 1: [docs/ke-hoach-buoc-1.md](docs/ke-hoach-buoc-1.md)
+## Tài liệu
 
-## Cài để dùng thử
+| Tài liệu | Nội dung |
+| --- | --- |
+| [Nghiên cứu](docs/nghien-cuu.md) | Khảo sát đối thủ, xưng hô tiếng Việt, lựa chọn AI, chính sách |
+| [Kế hoạch bước 1](docs/ke-hoach-buoc-1.md) | Thử nghiệm chèn chữ vào ô bình luận |
+| [Chính sách quyền riêng tư](docs/privacy-policy.md) | Dữ liệu được đọc, gửi và lưu |
+| [Hướng dẫn đưa lên Chrome Web Store](docs/huong-dan-len-store.md) | Quy trình đóng gói và gửi duyệt |
 
-1. Mở `chrome://extensions` (Cốc Cốc: `coccoc://extensions`, Edge: `edge://extensions`).
+Trang giới thiệu nằm tại [docs/index.html](docs/index.html) và có bản demo tương tác. Để xuất bản bằng GitHub Pages: **Settings → Pages → Deploy from a branch → `main`, thư mục `/docs`**. Để xem trên máy cục bộ, chạy `npm run serve` và mở `http://localhost:5173/docs/index.html`.
+
+## Cài đặt để dùng thử
+
+1. Mở `chrome://extensions` (Cốc Cốc: `coccoc://extensions`; Edge: `edge://extensions`).
 2. Bật **Developer mode**.
-3. Bấm **Load unpacked** → chọn thư mục dự án này.
-4. Mặc định là **Chế độ thử (không gọi AI)**: câu mẫu tạo ngay trên máy theo đúng xưng hô và dịp, không cần key. Đủ để thử giao diện và việc điền chữ; bỏ qua bước 5 nếu chỉ thử.
-5. Khi muốn dùng AI thật, trong trang cài đặt (tự mở lần đầu):
-   - Tick **Tôi đã hiểu và đồng ý**.
-   - Chọn nhà cung cấp AI, dán API key, bấm **Lưu** (Chrome sẽ hỏi quyền gọi địa chỉ API, bấm Cho phép), rồi **Kiểm tra**.
-   - Chọn giới tính, tuổi, giọng của bạn.
-6. Vào facebook.com, bấm vào ô bình luận, bấm ✨ (hoặc **Alt+G**).
+3. Chọn **Load unpacked** và trỏ tới thư mục dự án.
+4. Ở lần đầu, tiện ích chạy **Chế độ thử (không gọi AI)**: câu mẫu được tạo cục bộ theo xưng hô và dịp, không cần API key. Chế độ này đủ để kiểm tra giao diện và thao tác điền chữ. Nếu chỉ cần thử nghiệm, bỏ qua bước 5.
+5. Để dùng AI thật, cấu hình trong trang cài đặt (tự mở ở lần cài đầu tiên):
+   - Chọn **Tôi đã hiểu và đồng ý**.
+   - Chọn nhà cung cấp AI, nhập API key và chọn **Lưu**. Chrome yêu cầu cấp quyền gọi địa chỉ API của nhà cung cấp; chọn Cho phép. Sau đó chọn **Kiểm tra**.
+   - Khai báo giới tính, độ tuổi và giọng của người viết.
+6. Truy cập facebook.com, nhấp vào ô bình luận rồi chọn ✨ hoặc nhấn **Alt+Q**.
 
-Mở lại trang cài đặt: bấm icon Gõ Giùm trên thanh công cụ.
+Trang cài đặt mở lại bằng cách chọn biểu tượng Gõ Giùm trên thanh công cụ.
 
-Gợi ý: Google Gemini có gói miễn phí, lấy key tại Google AI Studio. Nếu báo "Không tìm thấy mô hình", bấm **Tải danh sách** và chọn mô hình khác.
+Ghi chú: Google Gemini cung cấp gói miễn phí; API key lấy tại Google AI Studio. Khi gặp lỗi "Không tìm thấy mô hình", chọn **Tải danh sách** và đổi sang mô hình khác.
 
-## Cách dùng
+## Sử dụng
 
-- **Tab Mẫu** (mặc định): chọn một mẫu (người nhận + tính cách + style) → 3 câu hiện ra. Tick "Luôn dùng mẫu này cho …" để lần sau tự chọn với người đó.
-- **Tab Tùy chỉnh**: chọn từng thứ (quan hệ, dịp, độ dài, emoji, giọng, đọc bình luận) → **Viết**. **Lưu thành mẫu** để dùng lại.
-- Bấm một câu để điền vào ô. Bật công tắc **Gửi luôn khi bấm chọn câu** (trong khung hoặc trang cài đặt) để bấm là gửi ngay. Nút **Viết khác / Ngắn hơn / Vui hơn / Trang trọng hơn** để viết lại.
+- **Tab Kiểu nói chuyện** (mặc định): chọn một kiểu nói chuyện (người nhận, tính cách và style) để nhận 3 câu gợi ý. Tùy chọn "Luôn dùng kiểu nói chuyện này cho …" ghi nhớ lựa chọn cho từng người.
+- **Tab Tùy chỉnh**: chọn riêng từng thuộc tính (quan hệ, dịp, độ dài, emoji, giọng, đọc bình luận) rồi chọn **Viết**. **Lưu thành kiểu nói chuyện** cho phép tái sử dụng cấu hình.
+- Chọn một câu gợi ý để điền vào ô bình luận. Khi công tắc **Gửi luôn khi bấm chọn câu** bật (trong khung hoặc trang cài đặt), câu được gửi ngay sau khi chọn. Các nút **Viết khác / Ngắn hơn / Vui hơn / Trang trọng hơn** tạo lại câu gợi ý.
 
 ## Cấu trúc
 
 ```text
 manifest.json
 src/background/   service worker: dựng prompt, gọi AI, đọc kết quả
-src/content/      chạy trên Facebook: nút ✨, khung 2 tab, đọc bài, điền chữ
+src/content/      chạy trên Facebook/Threads/X (selectors.js chứa mọi hook DOM theo trang): nút ✨, khung 2 tab, đọc bài, điền chữ
 src/options/      trang cài đặt
 src/shared/       danh mục xưng hô/dịp/tính cách, nhà cung cấp, lưu trữ
 dev/              trang thử chạy ngoài Chrome (AI giả lập)
@@ -41,7 +50,7 @@ scripts/          server thử, tạo icon, kiểm tra tĩnh
 
 ## Phát triển
 
-Không cần build hay `npm install`. Cần Node.js 22+ để chạy test.
+Dự án không yêu cầu bước build hoặc `npm install`. Yêu cầu Node.js 22 trở lên để chạy kiểm thử.
 
 ```powershell
 npm test
@@ -55,18 +64,20 @@ npm run check
 npm run serve
 ```
 
-- `npm run check`: kiểm tra mọi file manifest trỏ tới đều tồn tại, mọi import đúng đường dẫn, và quét chuỗi giống khóa bí mật.
-- Trang thử: `http://127.0.0.1:5173/dev/test-page.html` (bài Facebook giả + Lexical + AI giả) và `http://127.0.0.1:5173/dev/options-preview.html` (trang cài đặt). Đổi cổng bằng biến môi trường `PORT`.
-- `npm run icons`: vẽ lại icon.
+- `npm run check`: kiểm tra các tệp mà manifest tham chiếu có tồn tại, các đường dẫn import hợp lệ, và quét các chuỗi giống khóa bí mật.
+- Trang thử: `http://127.0.0.1:5173/dev/test-page.html` (bài Facebook mô phỏng, trình soạn thảo Lexical, AI giả lập), `http://127.0.0.1:5173/dev/test-sites.html?site=x` và `?site=threads` (DOM mô phỏng của X và Threads) và `http://127.0.0.1:5173/dev/options-preview.html` (trang cài đặt). Cổng được đổi bằng biến môi trường `PORT`.
+- `npm run icons`: tạo lại biểu tượng.
+- `npm run package`: đóng gói `dist/gogium-<phiên bản>.zip` với nội dung tương đương mã nguồn trong repo.
+- `npm run package:store`: chạy kiểm tra và kiểm thử, sau đó đóng gói bản nộp Store (loại bỏ quyền truy cập rộng, ẩn nhà cung cấp "Tùy chỉnh"). Xem [hướng dẫn](docs/huong-dan-len-store.md).
 
 ## Bảo mật và quyền riêng tư
 
-- **Không có khóa hay mật khẩu nào trong code.** API key do người dùng nhập, lưu ở `chrome.storage.local` trên máy. Chỉ service worker và trang cài đặt đọc key; script chạy trên Facebook không bao giờ đọc key.
-- Key gửi qua header (không đặt trong URL). Nếu nhà cung cấp trả lỗi có chứa key, key bị che trước khi hiển thị.
-- Quyền: chỉ `storage` và facebook.com. Quyền gọi địa chỉ API chỉ xin khi bạn bấm Lưu, đúng địa chỉ của nhà cung cấp đã chọn.
-- Service worker chỉ nhận tin nhắn từ chính extension, gửi từ facebook.com. Dữ liệu từ trang được kiểm tra và cắt độ dài trước khi dùng.
-- Nội dung bài viết được đánh dấu là dữ liệu trong prompt để chống prompt injection. Kết quả AI chỉ hiển thị dạng chữ; câu chứa link bị loại.
-- Giao diện trên Facebook nằm trong Shadow DOM đóng; không dùng `innerHTML` hay `eval`. Trang cài đặt có CSP chặt.
-- Chỉ gửi bình luận khi bạn đã bật "Gửi luôn khi bấm chọn câu" (mặc định tắt) và bấm chọn một câu. Không quét news feed; chỉ đọc đúng bài bạn bấm ✨.
-- `.gitignore` chặn `.env*`, `*.pem`, `*.key`.
-- Giới hạn đã biết: key lưu dạng chữ thường trong hồ sơ trình duyệt; ai dùng chung máy và hồ sơ Chrome có thể đọc được. Trang cài đặt có nút xóa key.
+- **Mã nguồn không chứa khóa hoặc mật khẩu.** API key do người dùng nhập và được lưu trong `chrome.storage.local` trên máy. Chỉ service worker và trang cài đặt đọc được key; script chạy trên trang web không truy cập key.
+- Key được gửi qua header, không đặt trong URL. Nếu thông báo lỗi của nhà cung cấp chứa key, key được che trước khi hiển thị.
+- Quyền: chỉ `storage` và các trang được hỗ trợ. Quyền gọi địa chỉ API chỉ được yêu cầu khi người dùng chọn Lưu, và chỉ áp dụng cho địa chỉ của nhà cung cấp đã chọn.
+- Service worker chỉ nhận thông điệp từ chính tiện ích, gửi từ các trang được hỗ trợ. Dữ liệu từ trang được kiểm tra và giới hạn độ dài trước khi sử dụng.
+- Nội dung bài viết được đánh dấu là dữ liệu trong prompt nhằm chống prompt injection. Kết quả AI chỉ hiển thị dưới dạng văn bản; các câu chứa liên kết bị loại.
+- Giao diện chèn vào trang nằm trong Shadow DOM ở chế độ `closed`; mã không dùng `innerHTML` hoặc `eval`. Trang cài đặt áp dụng CSP chặt.
+- Bình luận chỉ được gửi khi người dùng đã bật "Gửi luôn khi bấm chọn câu" (mặc định tắt) và chọn một câu gợi ý. Tiện ích không quét news feed; chỉ đọc bài viết tại ô bình luận mà người dùng chọn ✨.
+- `.gitignore` loại trừ `.env*`, `*.pem`, `*.key`.
+- Giới hạn đã biết: key được lưu dạng văn bản thuần trong hồ sơ trình duyệt và có thể bị đọc bởi người dùng chung máy và hồ sơ Chrome. Trang cài đặt cung cấp chức năng xóa key.

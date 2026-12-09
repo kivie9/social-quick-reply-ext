@@ -2,8 +2,8 @@
   "manifest_version": 3,
   "name": "Gõ Giùm",
   "short_name": "Gõ Giùm",
-  "version": "0.2.0",
-  "description": "Gợi ý bình luận tiếng Việt đúng xưng hô, đúng dịp. Bạn luôn tự xem và tự gửi.",
+  "version": "0.3.0",
+  "description": "Gợi ý bình luận tiếng Việt trên Facebook, Threads và X: đúng xưng hô, đúng dịp, đúng giọng miền. Dùng AI bạn chọn.",
   "minimum_chrome_version": "120",
   "icons": {
     "16": "icons/icon-16.png",
@@ -34,13 +34,14 @@
     "https://api.groq.com/*",
     "https://openrouter.ai/*",
     "https://api.deepseek.com/*",
+    "https://api.cloudflare.com/*",
     "https://*/*",
     "http://localhost/*",
     "http://127.0.0.1/*"
   ],
   "content_scripts": [
     {
-      "matches": ["https://www.facebook.com/*"],
+      "matches": ["https://www.facebook.com/*", "https://web.facebook.com/*", "https://x.com/*", "https://twitter.com/*", "https://www.threads.com/*", "https://www.threads.net/*"],
       "js": ["src/content/loader.js"],
       "run_at": "document_idle"
     }
@@ -53,12 +54,12 @@
         "src/content/ui/*.js",
         "src/shared/*.js"
       ],
-      "matches": ["https://www.facebook.com/*"]
+      "matches": ["https://www.facebook.com/*", "https://web.facebook.com/*", "https://x.com/*", "https://twitter.com/*", "https://www.threads.com/*", "https://www.threads.net/*"]
     }
   ],
   "commands": {
     "open-panel": {
-      "suggested_key": { "default": "Alt+G" },
+      "suggested_key": { "default": "Alt+Q" },
       "description": "Mở khung Gõ Giùm ở ô bình luận đang chọn"
     }
   },

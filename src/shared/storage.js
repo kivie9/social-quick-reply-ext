@@ -1,30 +1,40 @@
 // Thin wrapper over chrome.storage. Only extension contexts import this file.
 //
 // Layout:
-//   storage.sync  persona, templates, customChoice, preferences (small, synced across devices)
-//   storage.local aiSettings, apiKeys, consent, authorBindings (this device only)
+//   storage.sync  persona, templates, customCatalog, customChoice, preferences (small, synced across devices)
+//   storage.local aiSettings, apiKeys, consent, authorBindings, recentComments,
+//                 feedback (this device only)
 //
 // API keys live in storage.local only. They are read by the service worker and
 // the options page; the content script never asks for them.
+import { setCustomCatalog as setCatalog } from './catalog.js';
 import {
   normalizeAiSettings,
+  normalizeCustomCatalog,
   normalizeBindings,
   normalizeCustomChoice,
+  normalizeFeedback,
   normalizePersona,
   normalizePreferences,
+  normalizeRecentComments,
   normalizeTemplates,
   LIMITS,
 } from './settings-model.js';
+import { normalizeStats, recordEvent } from './stats.js';
 
 export const STORAGE_KEYS = Object.freeze({
   persona: 'persona',
   templates: 'templates',
+  customCatalog: 'customCatalog',
   customChoice: 'customChoice',
   preferences: 'preferences',
   aiSettings: 'aiSettings',
   apiKeys: 'apiKeys',
   consent: 'consent',
   authorBindings: 'authorBindings',
+  recentComments: 'recentComments',
+  feedback: 'feedback',
+  stats: 'stats',
 });
 
 // Resolved lazily so this module can be imported where chrome.* is absent
@@ -56,7 +66,27 @@ export async function setPersona(persona) {
   await sync.set({ [STORAGE_KEYS.persona]: normalizePersona(persona) });
 }
 
+/**
+ * Loads what the user added to the catalog (recipient types, personalities,
+ * styles, address words) into the in-memory catalog. Templates and choices
+ * that name one of them are only valid once this has run.
+ * @returns {Promise<import('./catalog.js').CustomCatalog>}
+ */
+export async function getCustomCatalog() {
+  const catalog = normalizeCustomCatalog(await read(sync, STORAGE_KEYS.customCatalog));
+  setCatalog(catalog);
+  return catalog;
+}
+
+/** @param {Partial<import('./catalog.js').CustomCatalog>} patch  the parts to replace */
+export async function updateCustomCatalog(patch) {
+  const next = normalizeCustomCatalog({ ...(await getCustomCatalog()), ...patch });
+  await sync.set({ [STORAGE_KEYS.customCatalog]: next });
+  setCatalog(next);
+}
+
 export async function getTemplates() {
+  await getCustomCatalog();
   return normalizeTemplates(await read(sync, STORAGE_KEYS.templates));
 }
 
@@ -66,6 +96,7 @@ export async function setTemplates(templates) {
 }
 
 export async function getCustomChoice() {
+  await getCustomCatalog();
   const [raw, persona] = await Promise.all([read(sync, STORAGE_KEYS.customChoice), getPersona()]);
   return normalizeCustomChoice(raw, persona);
 }
@@ -94,19 +125,19 @@ export async function setAiSettings(settings) {
   await local.set({ [STORAGE_KEYS.aiSettings]: normalizeAiSettings(settings) });
 }
 
-/** @param {string} providerId */
-export async function getApiKey(providerId) {
+/** @param {string} connectionId  keys are stored per AI connection */
+export async function getApiKey(connectionId) {
   const keys = (await read(local, STORAGE_KEYS.apiKeys)) ?? {};
-  const key = keys[providerId];
+  const key = keys[connectionId];
   return typeof key === 'string' ? key : '';
 }
 
-/** @param {string} providerId @param {string} apiKey */
-export async function setApiKey(providerId, apiKey) {
+/** @param {string} connectionId @param {string} apiKey  an empty key deletes it */
+export async function setApiKey(connectionId, apiKey) {
   const keys = { ...((await read(local, STORAGE_KEYS.apiKeys)) ?? {}) };
   const trimmed = String(apiKey).trim().slice(0, LIMITS.maxApiKey);
-  if (trimmed) keys[providerId] = trimmed;
-  else delete keys[providerId];
+  if (trimmed) keys[connectionId] = trimmed;
+  else delete keys[connectionId];
   await local.set({ [STORAGE_KEYS.apiKeys]: keys });
 }
 
@@ -137,6 +168,56 @@ export async function setBinding(authorKey, binding) {
 
 export async function clearBindings() {
   await local.remove(STORAGE_KEYS.authorBindings);
+}
+
+export async function getRecentComments() {
+  return normalizeRecentComments(await read(local, STORAGE_KEYS.recentComments));
+}
+
+/** @param {string} text  newest first; duplicates move to the front */
+export async function addRecentComment(text) {
+  const recent = await getRecentComments();
+  await local.set({ [STORAGE_KEYS.recentComments]: normalizeRecentComments([text, ...recent]) });
+}
+
+export async function getFeedback() {
+  return normalizeFeedback(await read(local, STORAGE_KEYS.feedback));
+}
+
+/**
+ * Records or replaces the vote for one suggestion; vote null removes it.
+ * @param {{ text: string, vote: 'up' | 'down' | null, occasionId: string }} entry
+ */
+export async function setFeedback({ text, vote, occasionId }) {
+  const others = (await getFeedback()).filter((item) => item.text !== text);
+  const next = vote ? [{ text, vote, occasionId, at: Date.now() }, ...others] : others;
+  await local.set({ [STORAGE_KEYS.feedback]: normalizeFeedback(next) });
+}
+
+/** Removes the comment history and votes, keeping all settings. */
+export async function getStats() {
+  return normalizeStats(await read(local, STORAGE_KEYS.stats));
+}
+
+/**
+ * Adds one usage event. Counting never blocks or breaks the real work, so a
+ * storage failure is swallowed.
+ * @param {import('./stats.js').StatEvent} event
+ */
+export async function addStatEvent(event) {
+  try {
+    await local.set({ [STORAGE_KEYS.stats]: recordEvent(await getStats(), event, new Date()) });
+  } catch {
+    /* statistics are optional */
+  }
+}
+
+export async function clearStats() {
+  await local.remove(STORAGE_KEYS.stats);
+}
+
+export async function clearHistory() {
+  await local.remove([STORAGE_KEYS.recentComments, STORAGE_KEYS.feedback]);
 }
 
 export async function clearAll() {

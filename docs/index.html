@@ -1,0 +1,141 @@
+<!doctype html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self'; script-src 'self'; img-src 'self'; base-uri 'none'; form-action 'none'">
+  <meta name="referrer" content="strict-origin-when-cross-origin">
+  <title>Gõ Giùm: gợi ý bình luận Facebook đúng xưng hô, đúng dịp</title>
+  <meta name="description" content="Tiện ích Chrome gợi ý bình luận Facebook tiếng Việt đúng xưng hô, đúng dịp, đúng giọng miền. Dùng AI bạn chọn, bằng key của bạn. Không máy chủ, không theo dõi.">
+  <meta property="og:title" content="Gõ Giùm">
+  <meta property="og:description" content="Gợi ý bình luận Facebook tiếng Việt đúng xưng hô, đúng dịp, đúng giọng miền.">
+  <meta property="og:image" content="assets/icon-128.png">
+  <meta name="color-scheme" content="light dark">
+  <link rel="icon" href="assets/icon-32.png" sizes="32x32">
+  <link rel="stylesheet" href="site.css">
+  <script type="module" src="site.js"></script>
+</head>
+<body>
+  <a class="skip" href="#main">Bỏ qua tới nội dung</a>
+
+  <header class="top">
+    <a class="brand" href="#main">
+      <img src="assets/icon-128.png" alt="" width="32" height="32">
+      <span>Gõ Giùm</span>
+    </a>
+    <nav aria-label="Mục chính">
+      <a href="#cach-dung">Cách dùng</a>
+      <a href="#quyen-rieng-tu">Riêng tư</a>
+    </nav>
+  </header>
+
+  <main id="main">
+    <section class="hero" aria-labelledby="hero-title">
+      <div class="hero-copy">
+        <h1 id="hero-title">Biết bình luận gì, nhưng chưa biết gõ sao?</h1>
+        <p class="lead">Gõ Giùm gợi ý ngay ba câu bình luận tiếng Việt: gọi cô xưng cháu, mày tao với bạn thân, chia buồn đúng mực. Đúng vai, đúng dịp, đúng giọng.</p>
+        <div class="cta">
+          <a class="btn primary" href="https://github.com/kivie9/social-quick-reply-ext#c%C3%A0i-%C4%91%E1%BB%83-d%C3%B9ng-th%E1%BB%AD">Cài bản thử</a>
+                  </div>
+        <p class="note">Miễn phí. Sắp có trên Chrome Web Store.</p>
+      </div>
+
+      <div class="demo" id="demo" aria-label="Thử Gõ Giùm ngay trên trang này">
+        <fieldset class="pick">
+          <legend>Bạn là gì của người đăng?</legend>
+          <div class="chips" id="relation-chips"></div>
+        </fieldset>
+        <fieldset class="pick">
+          <legend>Bài viết về</legend>
+          <div class="chips" id="occasion-chips"></div>
+        </fieldset>
+
+        <article class="post">
+          <p class="post-author" id="post-author"></p>
+          <p class="post-text" id="post-text"></p>
+          <div class="comment-box">
+            <p class="comment-text" id="comment-text" aria-live="polite"></p>
+            <span class="spark" aria-hidden="true">✨</span>
+          </div>
+        </article>
+
+        <div class="sheet-wrap">
+          <p class="sheet-label" id="sheet-label"></p>
+          <ul class="sheet" id="suggestions"></ul>
+          <p class="hint" id="hint">Bấm một câu để điền vào ô bình luận.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="block" id="cach-dung" aria-labelledby="how-title">
+      <h2 id="how-title">Ba chạm là xong</h2>
+      <ol class="steps">
+        <li>
+          <h3>Chạm vào ô bình luận</h3>
+          <p>Nút ✨ hiện ngay mép ô. Quen tay hơn thì nhấn Alt+Q.</p>
+        </li>
+        <li>
+          <h3>Chọn giọng muốn nói</h3>
+          <p>Bạn thân, cô dì chú bác, sếp, thầy cô: mỗi người một kiểu nói chuyện dựng sẵn. Dịp của bài viết được nhận ra tự động.</p>
+        </li>
+        <li>
+          <h3>Chạm câu ưng ý</h3>
+          <p>Câu được điền sẵn vào ô. Đọc lại rồi nhấn Enter, hoặc bật "Gửi luôn" để gửi ngay khi chọn.</p>
+        </li>
+      </ol>
+    </section>
+
+    <section class="block" aria-labelledby="features-title">
+      <h2 id="features-title">Hết cảnh nghĩ mãi không ra câu</h2>
+      <dl class="features">
+        <div>
+          <dt>Gọi đúng người, xưng đúng vai</dt>
+          <dd>Cô gọi cô, cháu xưng cháu; thân với bạn thì mày tao. Không còn gọi nhầm "bạn" cho người lớn tuổi.</dd>
+        </div>
+        <div>
+          <dt>Hiểu bài đang đăng gì</dt>
+          <dd>Cưới hỏi, sinh nhật, đầy tháng, tân gia, tốt nghiệp, chia buồn. Bài buồn thì câu trang nghiêm, không emoji, không đùa.</dd>
+        </div>
+        <div>
+          <dt>Giọng Bắc, Trung, Nam</dt>
+          <dd>"Nhé", "hỉ" hay "nha": chọn một lần, câu nào cũng đúng giọng quê mình.</dd>
+        </div>
+        <div>
+          <dt>Nhớ từng người thân quen</dt>
+          <dd>Mỗi người một kiểu nói chuyện riêng, và câu mới không lặp lại câu bạn vừa dùng.</dd>
+        </div>
+        <div>
+          <dt>Viết lại đến khi ưng</dt>
+          <dd>Một chạm để câu ngắn hơn, vui hơn, trang trọng hơn hoặc viết hẳn câu khác.</dd>
+        </div>
+        <div>
+          <dt>Dùng thử ngay, không cần tài khoản</dt>
+          <dd>Chế độ thử chạy ngay sau khi cài. Muốn câu hay hơn, nhập key Gemini, OpenAI, Claude, Groq, OpenRouter, DeepSeek hoặc Cloudflare Workers AI.</dd>
+        </div>
+        <div>
+          <dt>Sáng tối tự đổi theo Facebook</dt>
+          <dd>Khung gợi ý hòa vào giao diện, kèm 6 màu để chọn.</dd>
+        </div>
+        <div>
+          <dt>Có mặt trên Facebook, Threads và X</dt>
+          <dd>Một công cụ, ba nơi bạn hay bình luận.</dd>
+        </div>
+      </dl>
+    </section>
+
+    <section class="block privacy" id="quyen-rieng-tu" aria-labelledby="privacy-title">
+      <h2 id="privacy-title">Bạn bình luận, không ai xem lén</h2>
+      <ul class="ticks">
+        <li>Không có máy chủ riêng: nhà phát triển không nhận được gì.</li>
+        <li>Chỉ đọc đúng bài bạn chạm ✨. Không đọc bảng tin, tin nhắn hay danh sách bạn bè.</li>
+        <li>Key và danh sách người quen nằm trên máy bạn. Không quảng cáo, không theo dõi.</li>
+      </ul>
+    </section>
+  </main>
+
+  <footer class="foot">
+    <p>Gõ Giùm không liên kết với Meta hay Facebook.</p>
+    <p><a href="https://github.com/kivie9/social-quick-reply-ext/blob/main/docs/privacy-policy.md">Chính sách quyền riêng tư</a></p>
+  </footer>
+</body>
+</html>

@@ -8,113 +8,422 @@
   <link rel="stylesheet" href="options.css">
 </head>
 <body>
-  <main>
-    <header class="page-header area-header">
-      <img src="../../icons/icon-48.png" alt="" width="40" height="40">
-      <div>
-        <h1>Gõ Giùm</h1>
-        <p class="tagline">Gợi ý bình luận tiếng Việt đúng xưng hô, đúng dịp.</p>
-      </div>
-    </header>
-
-    <section class="card area-consent" id="consent-section" aria-labelledby="consent-title">
-      <h2 id="consent-title">Dữ liệu được dùng thế nào</h2>
-      <ul class="plain">
-        <li>Chỉ khi bạn bấm ✨, Gõ Giùm đọc <strong>nội dung bài viết</strong> và <strong>tên người đăng</strong> ngay dưới ô bạn đang bình luận.</li>
-        <li>Nếu bạn bật "Đọc bình luận có sẵn", tối đa 10 bình luận đang hiện cũng được đọc, <strong>không kèm tên người bình luận</strong>.</li>
-        <li>Nội dung đó được gửi thẳng từ máy bạn tới <strong>nhà cung cấp AI bạn chọn bên cạnh</strong>, bằng API key của bạn. Gõ Giùm không có máy chủ riêng, không thu thập hay bán dữ liệu.</li>
-        <li>Mẫu, lựa chọn và danh sách người đã nhớ chỉ lưu trong trình duyệt của bạn. API key chỉ lưu trên máy này.</li>
-        <li>Gõ Giùm chỉ gửi bình luận khi bạn bật <strong>Gửi luôn khi bấm chọn câu</strong> và bấm chọn một câu. Khi tắt, bạn tự nhấn Enter.</li>
-      </ul>
-      <label class="check"><input type="checkbox" id="consent-checkbox"> Tôi đã hiểu và đồng ý</label>
-    </section>
-
-    <section class="card area-ai" aria-labelledby="ai-title">
-      <h2 id="ai-title">Nhà cung cấp AI</h2>
-      <form id="ai-form" class="grid" novalidate>
-        <label class="field">Nhà cung cấp
-          <select id="provider"></select>
-        </label>
-        <p class="muted wide" id="provider-note"></p>
-        <label class="field wide" id="base-url-field" hidden>Địa chỉ API (base URL)
-          <input type="url" id="base-url" placeholder="http://localhost:11434/v1" autocomplete="off" spellcheck="false">
-        </label>
-        <label class="field wide" data-network>API key
-          <span class="input-row">
-            <input type="password" id="api-key" autocomplete="off" spellcheck="false">
-            <button type="button" class="btn" id="toggle-key" aria-pressed="false">Hiện</button>
-          </span>
-          <a id="key-link" target="_blank" rel="noopener noreferrer">Lấy API key</a>
-        </label>
-        <label class="field wide" data-network>Mô hình
-          <span class="input-row">
-            <input type="text" id="model" list="model-list" autocomplete="off" spellcheck="false">
-            <button type="button" class="btn" id="load-models">Tải danh sách</button>
-          </span>
-          <datalist id="model-list"></datalist>
-        </label>
-        <div class="actions wide">
-          <button type="submit" class="btn primary">Lưu</button>
-          <button type="button" class="btn" id="test-connection" data-network>Kiểm tra</button>
-          <button type="button" class="btn danger" id="clear-key" data-network>Xóa key</button>
+  <div class="shell">
+    <!-- ---------- sidebar ---------- -->
+    <aside class="sidebar">
+      <div class="brand">
+        <img src="../../icons/icon-48.png" alt="" width="36" height="36">
+        <div>
+          <p class="brand-name">Gõ Giùm</p>
+          <p class="brand-sub">Cài đặt</p>
         </div>
-        <p class="status wide" id="ai-status" role="status"></p>
-      </form>
-    </section>
-
-    <section class="card area-persona" aria-labelledby="persona-title">
-      <h2 id="persona-title">Về bạn</h2>
-      <p class="muted">Dùng để chọn đúng cách xưng (anh/chị/em, cháu/con…). Tự lưu khi đổi.</p>
-      <div class="grid three">
-        <label class="field">Giới tính <select id="persona-gender"></select></label>
-        <label class="field">Tuổi <select id="persona-age"></select></label>
-        <label class="field">Giọng <select id="persona-region"></select></label>
       </div>
-      <label class="check option-row"><input type="checkbox" id="auto-send"> Gửi luôn khi bấm chọn câu</label>
-      <p class="muted small">Tắt: câu được điền vào ô, bạn tự nhấn Enter. Bật: bấm câu nào là câu đó được gửi ngay. Cũng đổi được trong khung ✨.</p>
-      <p class="status" id="persona-status" role="status"></p>
-    </section>
+      <nav class="nav" aria-label="Mục cài đặt">
+        <p class="nav-group">Thiết lập</p>
+        <a href="#start" data-page="start"><span class="nav-label">Kết nối AI</span><span class="nav-dot" id="nav-start-dot" hidden></span></a>
+        <a href="#you" data-page="you"><span class="nav-label">Về bạn</span></a>
+        <p class="nav-group">Cách viết</p>
+        <a href="#templates" data-page="templates"><span class="nav-label">Kiểu nói chuyện</span><span class="nav-count" id="nav-templates-count"></span></a>
+        <a href="#people" data-page="people"><span class="nav-label">Người quen</span><span class="nav-count" id="nav-people-count"></span></a>
+        <a href="#catalog" data-page="catalog"><span class="nav-label">Danh mục</span></a>
+        <p class="nav-group">Khung &amp; dữ liệu</p>
+        <a href="#panel" data-page="panel"><span class="nav-label">Khung ✨</span></a>
+        <a href="#data" data-page="data"><span class="nav-label">Dữ liệu</span></a>
+      </nav>
+      <div class="mode" role="group" aria-label="Màu của trang cài đặt">
+        <button type="button" data-mode="auto" aria-pressed="true">Tự động</button>
+        <button type="button" data-mode="light" aria-pressed="false">Sáng</button>
+        <button type="button" data-mode="dark" aria-pressed="false">Tối</button>
+      </div>
+      <a class="sidebar-link" href="https://github.com/kivie9/social-quick-reply-ext" target="_blank" rel="noopener noreferrer" aria-label="Mã nguồn trên GitHub (mở tab mới)"><svg viewBox="0 0 16 16" width="18" height="18" aria-hidden="true" fill="currentColor"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27s1.36.09 2 .27c1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0 0 16 8c0-4.42-3.58-8-8-8z"/></svg><span>GitHub</span></a>
+      <p class="sidebar-foot">Mở khung ✨ nhanh: <kbd>Alt</kbd>+<kbd>Q</kbd><br><span>Đổi phím tại chrome://extensions/shortcuts</span></p>
+    </aside>
 
-    <section class="card area-templates" aria-labelledby="templates-title">
-      <h2 id="templates-title">Mẫu</h2>
-      <p class="muted">Mỗi mẫu là một người nhận kèm tính cách và style. Hiện ở tab Mẫu trong khung ✨.</p>
-      <div class="split">
-        <ul class="list" id="template-list"></ul>
-        <form id="template-form" class="grid sub-card" novalidate>
-          <h3 class="wide" id="template-form-title">Thêm mẫu</h3>
-          <label class="field wide">Tên mẫu <input type="text" id="tpl-name" maxlength="40" placeholder="Cô Ba" required></label>
-          <label class="field">Quan hệ <select id="tpl-relation"></select></label>
-          <label class="field">Giới tính người nhận <select id="tpl-gender"></select></label>
-          <label class="field">Gọi người nhận là <input type="text" id="tpl-call" maxlength="20" placeholder="theo quan hệ"></label>
-          <label class="field">Tự xưng là <input type="text" id="tpl-self" maxlength="20" placeholder="theo quan hệ"></label>
+    <main>
+      <p class="setup-banner" id="setup-banner" hidden>
+        Gõ Giùm chưa chạy được: bạn cần đồng ý cách dùng dữ liệu. <a href="#start">Mở mục Kết nối AI</a>
+      </p>
+
+      <!-- ---------- 1. start: consent + AI ---------- -->
+      <section class="page cols" id="page-start" data-page="start" aria-labelledby="start-title">
+        <header class="page-head">
+          <p class="eyebrow">Thiết lập</p>
+<h1 id="start-title">Kết nối AI</h1>
+          <p>Hai bước để Gõ Giùm chạy trên Facebook, Threads và X: đồng ý cách dùng dữ liệu, rồi chọn AI viết câu.</p>
+        </header>
+
+        <div class="card step" id="consent-section">
+          <div class="step-head">
+            <span class="step-num" aria-hidden="true">1</span>
+            <div class="grow">
+              <h2>Đồng ý cách dùng dữ liệu</h2>
+              <p class="muted">Gõ Giùm không có máy chủ riêng. Dữ liệu chỉ đi từ máy bạn tới AI bạn chọn.</p>
+            </div>
+          </div>
+          <details class="notebook">
+            <summary>Xem chi tiết dữ liệu được dùng</summary>
+            <ul class="plain">
+              <li>Gõ Giùm chỉ chạy trên <strong id="consent-sites">Facebook, X và Threads</strong>. Trên các trang khác, tiện ích không làm gì.</li>
+              <li>Chỉ khi bạn bấm ✨, Gõ Giùm đọc <strong>nội dung bài viết</strong> và <strong>tên người đăng</strong> ngay chỗ ô bạn đang bình luận.</li>
+              <li>Nếu bạn bật "Đọc bình luận có sẵn", tối đa 10 bình luận đang hiện cũng được đọc, <strong>không kèm tên người bình luận</strong>.</li>
+              <li>Nội dung đó được gửi thẳng từ máy bạn tới <strong>nhà cung cấp AI bạn chọn ở bước 2</strong>, bằng API key của bạn. Gõ Giùm không thu thập hay bán dữ liệu.</li>
+              <li>Để không lặp câu, tối đa 15 câu bạn đã chọn gần đây cũng được gửi kèm tới nhà cung cấp AI đó.</li>
+              <li>API key, câu đã dùng, đánh giá 👍/👎 và danh sách người quen <strong>chỉ lưu trên máy này</strong>. Thông tin về bạn, kiểu nói chuyện và cài đặt được lưu trong Chrome và <strong>đồng bộ qua tài khoản Google</strong> của bạn nếu bạn bật đồng bộ Chrome, để dùng chung trên các máy. Nhà phát triển không xem được dữ liệu nào.</li>
+              <li>Gõ Giùm chỉ tự gửi bình luận khi bạn bật <strong>Gửi luôn khi bấm chọn câu</strong>. Khi tắt, bạn tự bấm gửi.</li>
+            </ul>
+            <p class="policy-link"><a href="https://github.com/kivie9/social-quick-reply-ext/blob/main/docs/privacy-policy.md" target="_blank" rel="noopener noreferrer">Đọc chính sách quyền riêng tư đầy đủ ↗</a></p>
+          </details>
+          <label class="consent-box"><input type="checkbox" id="consent-checkbox"> <span>Tôi đã hiểu và đồng ý</span></label>
+        </div>
+
+        <div class="card step" id="ai-step">
+          <div class="step-head">
+            <span class="step-num" aria-hidden="true">2</span>
+            <div class="grow">
+              <h2 id="ai-title">Chọn AI viết câu</h2>
+              <p class="muted">Có thể thêm nhiều AI. Gõ Giùm dùng AI trên cùng; khi AI đó lỗi (hết lượt, quá tải, sai key…), nó tự chuyển sang AI kế tiếp.</p>
+            </div>
+          </div>
+
+          <ol class="list ai-list" id="ai-list" aria-labelledby="ai-title"></ol>
+          <div class="actions">
+            <button type="button" class="btn" id="ai-new">＋ Thêm AI</button>
+            <span class="status" id="ai-list-status" role="status"></span>
+          </div>
+
+          <form id="ai-form" class="grid editor" novalidate hidden>
+            <h3 class="wide" id="ai-form-title">Thêm AI</h3>
+            <label class="field wide">Nhà cung cấp
+              <select id="provider"></select>
+            </label>
+            <p class="hint wide" id="provider-note"></p>
+            <details class="guide wide" id="key-guide" hidden>
+              <summary id="key-guide-title">Hướng dẫn lấy API key</summary>
+              <ol id="key-guide-steps"></ol>
+            </details>
+            <label class="field wide" id="account-field" hidden>Account ID
+              <input type="text" id="account-id" placeholder="32 ký tự chữ và số" autocomplete="off" spellcheck="false" maxlength="40">
+            </label>
+            <label class="field wide" id="base-url-field" hidden>Địa chỉ API (base URL)
+              <input type="url" id="base-url" placeholder="http://localhost:11434/v1" autocomplete="off" spellcheck="false">
+            </label>
+            <label class="field wide">
+              <span class="field-top">API key <a id="key-link" target="_blank" rel="noopener noreferrer">Lấy API key</a></span>
+              <span class="input-row">
+                <input type="password" id="api-key" autocomplete="off" spellcheck="false">
+                <button type="button" class="btn ghost" id="toggle-key" aria-pressed="false">Hiện</button>
+              </span>
+            </label>
+            <label class="field wide">Mô hình
+              <span class="input-row">
+                <input type="text" id="model" autocomplete="off" spellcheck="false">
+                <button type="button" class="btn ghost" id="load-models">Tải danh sách</button>
+              </span>
+            </label>
+            <div class="actions wide">
+              <button type="submit" class="btn primary" id="ai-submit">Lưu</button>
+              <button type="button" class="btn" id="test-connection">Kiểm tra kết nối</button>
+              <button type="button" class="btn ghost push" id="ai-cancel">Hủy</button>
+            </div>
+            <p class="status wide" id="ai-status" role="status"></p>
+          </form>
+        </div>
+
+        <div class="card next">
+          <h2>Các phần liên quan</h2>
+          <p class="muted">Các phần này không bắt buộc; chúng quyết định câu viết ra theo kiểu nào.</p>
+          <a class="next-link" href="#you"><strong>Về bạn</strong><span>Giới tính, tuổi, giọng vùng miền để chọn cách xưng.</span></a>
+          <a class="next-link" href="#templates"><strong>Kiểu nói chuyện</strong><span>Kiểu người nhận bạn hay gặp: người lạ, bạn thân, sếp…</span></a>
+          <a class="next-link" href="#panel"><strong>Khung ✨</strong><span>Gửi luôn, đọc bình luận, giao diện của khung.</span></a>
+        </div>
+      </section>
+
+      <!-- ---------- 2. about you ---------- -->
+      <section class="page cols" id="page-you" data-page="you" aria-labelledby="you-title" hidden>
+        <header class="page-head">
+          <p class="eyebrow">Thiết lập</p>
+          <h1 id="you-title">Về bạn</h1>
+          <p>Thông tin này quyết định cách xưng hô của câu viết (anh, chị, em, cháu, con…). Thay đổi được lưu tự động.</p>
+        </header>
+
+        <div class="card">
+          <h2>Giới tính, tuổi và giọng vùng miền</h2>
+          <p class="muted">Giọng quy định cách gọi theo vùng: "cô" hay "o", "mày" hay "mi". Mỗi kiểu nói chuyện có thể đặt giọng riêng.</p>
+          <div class="grid three">
+            <label class="field">Giới tính <select id="persona-gender"></select></label>
+            <label class="field">Tuổi <select id="persona-age"></select></label>
+            <label class="field">Giọng <select id="persona-region"></select></label>
+          </div>
+          <p class="status" id="persona-status" role="status"></p>
+        </div>
+
+        <div class="card next">
+          <h2>Các phần liên quan</h2>
+          <p class="muted">Phần tiếp theo của cách viết là người nhận.</p>
+          <a class="next-link" href="#templates"><strong>Kiểu nói chuyện</strong><span>Kiểu người nhận bạn hay gặp: người lạ, bạn thân, sếp…</span></a>
+        </div>
+      </section>
+
+      <!-- ---------- 3. templates ---------- -->
+      <section class="page split" id="page-templates" data-page="templates" aria-labelledby="templates-title" hidden>
+        <header class="page-head with-action">
+          <div>
+            <p class="eyebrow">Cách viết</p>
+            <h1 id="templates-title">Kiểu nói chuyện</h1>
+            <p>Mỗi kiểu nói chuyện ghép người nhận, tính cách và style thành một lựa chọn, hiện ở tab Kiểu nói chuyện trong khung ✨. Các thành phần được quản lý ở <a href="#catalog">Danh mục</a>; việc gắn với từng người nằm ở <a href="#people">Người quen</a>.</p>
+          </div>
+          <button type="button" class="btn primary" id="tpl-new">＋ Thêm kiểu nói chuyện</button>
+        </header>
+
+        <form id="template-form" class="card grid editor" novalidate hidden>
+          <h2 class="wide" id="template-form-title">Thêm kiểu nói chuyện</h2>
+          <label class="field wide">Tên kiểu nói chuyện <input type="text" id="tpl-name" maxlength="40" placeholder="Cô Ba" required></label>
+          <label class="field">Giọng vùng miền <select id="tpl-region"></select></label>
+          <label class="field">Đọc bình luận có sẵn <select id="tpl-comments"></select></label>
+          <label class="field">Tự nhớ kiểu nói chuyện cho người đăng bài <select id="tpl-remember"></select></label>
+          <label class="field wide">Người nhận là <select id="tpl-relation"></select></label>
+          <label class="field">Gọi người nhận là <input type="text" id="tpl-call" maxlength="20"></label>
+          <label class="field">Tự xưng là <input type="text" id="tpl-self" maxlength="20"></label>
+          <p class="hint wide" id="tpl-address-hint"></p>
           <label class="field">Tính cách <select id="tpl-personality"></select></label>
           <label class="field">Style <select id="tpl-style"></select></label>
+          <p class="hint" id="tpl-personality-hint"></p>
+          <p class="hint" id="tpl-style-hint"></p>
           <div class="actions wide">
-            <button type="submit" class="btn primary" id="tpl-submit">Thêm mẫu</button>
-            <button type="button" class="btn" id="tpl-cancel" hidden>Hủy sửa</button>
-            <button type="button" class="btn" id="tpl-reset">Khôi phục mẫu mặc định</button>
+            <button type="submit" class="btn primary" id="tpl-submit">Thêm kiểu nói chuyện</button>
+            <button type="button" class="btn" id="tpl-cancel">Hủy</button>
           </div>
-          <p class="status wide" id="template-status" role="status"></p>
         </form>
-      </div>
-    </section>
 
-    <section class="card area-bindings" aria-labelledby="bindings-title">
-      <h2 id="bindings-title">Người đã nhớ</h2>
-      <p class="muted">Gõ Giùm tự chọn mẫu đã gắn khi bạn bình luận bài của những người này. Chỉ lưu trên máy này.</p>
-      <ul class="list" id="binding-list"></ul>
-      <button type="button" class="btn danger" id="clear-bindings">Xóa tất cả</button>
-    </section>
+        <div class="card flush" id="template-card">
+          <ul class="list tiles" id="template-list"></ul>
+        </div>
+        <div class="row-between">
+          <p class="status" id="template-status" role="status"></p>
+          <button type="button" class="btn ghost small" id="tpl-reset">Khôi phục kiểu nói chuyện mặc định</button>
+        </div>
+      </section>
 
-    <section class="card area-data" aria-labelledby="data-title">
-      <h2 id="data-title">Xóa dữ liệu</h2>
-      <p class="muted">Xóa toàn bộ cài đặt, API key, mẫu và danh sách người đã nhớ.</p>
-      <button type="button" class="btn danger" id="clear-all">Xóa toàn bộ dữ liệu</button>
-      <p class="status" id="data-status" role="status"></p>
-    </section>
 
-    <footer class="muted area-footer">Phím tắt mở khung ✨: Alt+G (đổi tại chrome://extensions/shortcuts).</footer>
-  </main>
+
+      <!-- ---------- 4. remembered people ---------- -->
+      <section class="page split" id="page-people" data-page="people" aria-labelledby="people-title" hidden>
+        <header class="page-head with-action">
+          <div>
+            <p class="eyebrow">Cách viết</p>
+            <h1 id="people-title">Người quen</h1>
+            <p>Mỗi người được gắn với một <a href="#templates">kiểu nói chuyện</a>; khi bình luận bài của người đó, Gõ Giùm tự chọn kiểu nói chuyện đã gắn. Việc tự nhớ bật tắt ở <a href="#panel">Khung ✨</a>. Dữ liệu chỉ lưu trên máy này.</p>
+          </div>
+          <button type="button" class="btn primary" id="person-new">＋ Thêm người</button>
+        </header>
+
+        <form id="person-form" class="card grid editor" novalidate hidden>
+          <h2 class="wide">Thêm người</h2>
+          <label class="field">Mạng xã hội <select id="person-platform">
+            <option value="facebook">Facebook</option>
+            <option value="threads">Threads</option>
+            <option value="x">X</option>
+          </select></label>
+          <label class="field">Dùng kiểu nói chuyện <select id="person-template"></select></label>
+          <label class="field wide">Link trang cá nhân, username hoặc ID
+            <input type="text" id="person-profile" autocomplete="off" spellcheck="false" placeholder="facebook.com/ten.ban hoặc 1000123456789">
+          </label>
+          <label class="field wide">Tên để bạn nhận ra (không bắt buộc)
+            <input type="text" id="person-name" maxlength="80" placeholder="Cô Ba">
+          </label>
+          <p class="hint wide">Trong khung ✨ trên bài của người đó, ô "Nhớ cho …" cũng gắn kiểu nói chuyện cho người này.</p>
+          <div class="actions wide">
+            <button type="submit" class="btn primary">Lưu</button>
+            <button type="button" class="btn" id="person-cancel">Hủy</button>
+          </div>
+          <p class="status wide" id="person-status" role="status"></p>
+        </form>
+        <div class="card flush" id="binding-card">
+          <ul class="list tiles" id="binding-list"></ul>
+        </div>
+        <div class="row-between">
+          <span></span>
+          <button type="button" class="btn small danger subtle" id="clear-bindings">Xóa tất cả</button>
+        </div>
+      </section>
+
+      <!-- ---------- catalog ---------- -->
+      <section class="page" id="page-catalog" data-page="catalog" aria-labelledby="catalog-title" hidden>
+        <header class="page-head">
+          <p class="eyebrow">Cách viết</p>
+<h1 id="catalog-title">Danh mục</h1>
+          <p>Kho lựa chọn dùng khi tạo <a href="#templates">kiểu nói chuyện</a> hoặc viết tùy chỉnh: kiểu người nhận, từ xưng hô, tính cách và style. Mục "Có sẵn" chỉ xem được; mục "Của bạn" thêm, sửa, xóa được. Công tắc ở mỗi mục ẩn mục đó khỏi các danh sách chọn mà không xóa.</p>
+        </header>
+        <div id="catalog-root" class="catalog-root"></div>
+      </section>
+
+      <!-- ---------- panel ✨ ---------- -->
+      <section class="page cols" id="page-panel" data-page="panel" aria-labelledby="panel-title" hidden>
+        <header class="page-head">
+          <p class="eyebrow">Khung &amp; dữ liệu</p>
+          <h1 id="panel-title">Khung ✨</h1>
+          <p>Khung gợi ý hiện cạnh ô bình luận trên Facebook, Threads và X: nó hoạt động thế nào và trông ra sao. Thay đổi tự lưu.</p>
+        </header>
+
+        <div class="card">
+          <h2>Cách hoạt động</h2>
+          <label class="setting-row">
+            <span class="grow">
+              <span class="setting-title">Tự động viết khi mở khung ✨</span>
+              <span class="muted">Bật: khung mở ra và AI viết gợi ý ngay khi bấm nút ✨. Tắt: khung chỉ mở ra, AI chỉ được gọi khi bấm "Viết gợi ý".</span>
+            </span>
+            <span class="switch"><input type="checkbox" role="switch" id="auto-generate"><span class="switch-track" aria-hidden="true"></span></span>
+          </label>
+          <label class="setting-row">
+            <span class="grow">
+              <span class="setting-title">Gửi luôn khi bấm chọn câu</span>
+              <span class="muted">Tắt: câu được điền vào ô, bạn tự bấm gửi. Bật: bấm câu nào là câu đó được gửi ngay.</span>
+            </span>
+            <span class="switch"><input type="checkbox" role="switch" id="auto-send"><span class="switch-track" aria-hidden="true"></span></span>
+          </label>
+          <label class="setting-row">
+            <span class="grow">
+              <span class="setting-title">Đọc bình luận có sẵn, viết theo số đông</span>
+              <span class="muted">Bật: AI xem các bình luận đang hiện dưới bài (đã ẩn tên) và viết cùng hướng với đa số. Nội dung này được gửi tới nhà cung cấp AI cùng bài viết.</span>
+            </span>
+            <span class="switch"><input type="checkbox" role="switch" id="read-comments"><span class="switch-track" aria-hidden="true"></span></span>
+          </label>
+          <label class="setting-row">
+            <span class="grow">
+              <span class="setting-title">Tự nhớ kiểu nói chuyện cho người đăng bài</span>
+              <span class="muted">Bật: chọn kiểu nói chuyện nào trong khung ✨ là nhớ kiểu nói chuyện đó cho người đăng bài, lần sau tự chọn. Danh sách nằm ở mục Người quen.</span>
+            </span>
+            <span class="switch"><input type="checkbox" role="switch" id="auto-remember"><span class="switch-track" aria-hidden="true"></span></span>
+          </label>
+        </div>
+
+        <div class="card">
+          <h2>Cách AI viết</h2>
+          <div class="grid">
+            <label class="field">Độ dài mặc định cho các kiểu nói chuyện <select id="pref-length"></select></label>
+            <label class="field" id="pref-chars-field" hidden>Số ký tự mong muốn <input type="number" id="pref-chars" min="20" max="800" step="10" inputmode="numeric"></label>
+          </div>
+          <p class="muted">Tab Tùy chỉnh trong khung ✨ có chọn độ dài riêng.</p>
+          <label class="field">Dặn thêm AI (prompt riêng của bạn)
+            <textarea id="pref-prompt" rows="4" maxlength="800" placeholder="Không dùng từ &quot;nhé&quot;. Thêm một câu hỏi ngắn ở cuối. Viết kiểu người Sài Gòn."></textarea>
+          </label>
+          <p class="muted">Được thêm vào mọi yêu cầu gửi tới AI, cho cả kiểu nói chuyện lẫn tab Tùy chỉnh. AI vẫn giữ đúng cặp xưng hô đã chọn. <span id="pref-prompt-count"></span></p>
+          <p class="status" id="pref-status" role="status"></p>
+        </div>
+
+        <div class="card">
+          <fieldset class="theme-field">
+            <legend><h2>Giao diện của khung ✨ trên Facebook, Threads, X</h2></legend>
+            <p class="muted">Chỉ đổi diện mạo của khung gợi ý hiện cạnh ô bình luận, <strong>không đổi trang cài đặt này</strong>. Hình dưới là bản thu nhỏ của khung. Cũng đổi được bằng nút bảng màu ngay trong khung ✨.</p>
+            <div class="theme-grid" id="theme-grid"></div>
+          </fieldset>
+        </div>
+
+        <div class="card" id="prompt-card">
+          <h2>Prompt gửi cho AI</h2>
+          <p class="muted">Nội dung Gõ Giùm gửi cho AI mỗi lần viết, dựng từ các cài đặt hiện tại và kiểu nói chuyện chọn bên dưới. Phần trong ngoặc vuông được thay bằng nội dung thật của bài. Kiểu nói chuyện có thiết lập đọc bình luận riêng thì phần bình luận khác với bản xem này.</p>
+          <label class="field">Kiểu nói chuyện dùng để xem <select id="prompt-template"></select></label>
+          <h3>Chỉ thị hệ thống</h3>
+          <pre class="prompt-box" id="prompt-system" tabindex="0"></pre>
+          <h3>Yêu cầu theo từng bài</h3>
+          <pre class="prompt-box" id="prompt-user" tabindex="0"></pre>
+        </div>
+      </section>
+
+      <!-- ---------- 5. data ---------- -->
+      <section class="page cols" id="page-data" data-page="data" aria-labelledby="data-title" hidden>
+        <header class="page-head">
+          <p class="eyebrow">Khung &amp; dữ liệu</p>
+<h1 id="data-title">Dữ liệu</h1>
+          <p>Gõ Giùm lưu trong bộ nhớ của Chrome. Không có máy chủ riêng; nhà phát triển không xem được dữ liệu nào.</p>
+        </header>
+
+        <div class="card" id="access-card">
+          <h2>Trang web và quyền truy cập</h2>
+          <p class="muted">Gõ Giùm chỉ chạy trên các trang bên dưới và chỉ đọc bài viết khi bạn bấm ✨ hoặc nhấn <kbd>Alt</kbd>+<kbd>Q</kbd> ở một ô bình luận. Không có quyền đọc lịch sử duyệt web, cookie hay các tab khác.</p>
+          <div class="access-cols">
+            <div>
+              <h3>Trang web hoạt động</h3>
+              <ul class="access-list" id="access-sites"></ul>
+            </div>
+            <div>
+              <h3>Địa chỉ AI</h3>
+              <ul class="access-list" id="access-ais"></ul>
+              <p class="muted">Quyền gọi một địa chỉ AI chỉ được xin khi bạn lưu AI đó, và dừng lại khi bạn xóa toàn bộ dữ liệu.</p>
+            </div>
+          </div>
+          <p class="muted">Ngoài ra, tiện ích dùng quyền <code>storage</code> để lưu cài đặt trong Chrome.</p>
+        </div>
+
+        <div class="card" id="stats-card">
+          <div class="step-head">
+            <div class="grow">
+              <h2>Thống kê sử dụng</h2>
+              <p class="muted">Chỉ là các con số đếm trên máy này, không chứa nội dung bài viết, câu viết hay tên người. <span id="stats-since"></span></p>
+            </div>
+            <button type="button" class="btn" id="clear-stats">Xóa thống kê</button>
+          </div>
+          <div class="stat-tiles" id="stat-tiles"></div>
+          <h3>14 ngày gần đây</h3>
+          <div class="stat-bars" id="stat-bars" role="img" aria-label="Số lần viết mỗi ngày trong 14 ngày gần đây"></div>
+          <div class="stat-cols">
+            <div><h3>Theo kiểu nói chuyện</h3><ul class="stat-list" id="stat-templates"></ul></div>
+            <div><h3>Theo trang</h3><ul class="stat-list" id="stat-platforms"></ul></div>
+            <div><h3>Theo AI</h3><ul class="stat-list" id="stat-ais"></ul></div>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="storage-map">
+            <div>
+              <span class="setting-title">Chỉ trên máy này</span>
+              <span class="muted">API key, nhà cung cấp AI, người quen, câu đã dùng, đánh giá 👍/👎, thống kê sử dụng</span>
+            </div>
+            <div>
+              <span class="setting-title">Đồng bộ nếu bật Chrome Sync</span>
+              <span class="muted">Thông tin về bạn, kiểu nói chuyện, lựa chọn ở tab Tùy chỉnh, giao diện, "Gửi luôn". Chrome lưu phần này trong tài khoản Google của bạn để dùng trên máy khác.</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="card data-action">
+          <div class="setting-row">
+            <span class="grow">
+              <span class="setting-title">Câu đã dùng và đánh giá</span>
+              <span class="muted" id="history-summary"></span>
+            </span>
+            <button type="button" class="btn" id="clear-history">Xóa</button>
+          </div>
+        </div>
+
+        <div class="card data-action">
+          <div class="setting-row">
+            <span class="grow">
+              <span class="setting-title">Góp ý cho Gõ Giùm</span>
+              <span class="muted">File đánh giá chứa các câu bạn đã bấm 👍/👎. Gõ Giùm không tự gửi file này đi đâu; file có thể đính kèm khi góp ý.</span>
+            </span>
+            <span class="actions">
+              <button type="button" class="btn" id="export-feedback">Tải file đánh giá</button>
+              <a class="btn link-btn" id="feedback-link" target="_blank" rel="noopener noreferrer">Gửi góp ý ↗</a>
+            </span>
+          </div>
+        </div>
+
+        <div class="card danger-zone">
+          <div class="setting-row">
+            <span class="grow">
+              <span class="setting-title">Xóa toàn bộ dữ liệu</span>
+              <span class="muted">Gồm cả API key, kiểu nói chuyện, người quen và cài đặt, ở máy này và bản đồng bộ trong tài khoản Google. Không hoàn tác được.</span>
+            </span>
+            <button type="button" class="btn danger" id="clear-all">Xóa toàn bộ</button>
+          </div>
+        </div>
+        <p class="status" id="data-status" role="status"></p>
+      </section>
+    </main>
+  </div>
+
+  <div class="toast" id="toast" role="status" aria-live="polite" hidden></div>
   <script type="module" src="options.js"></script>
 </body>
 </html>

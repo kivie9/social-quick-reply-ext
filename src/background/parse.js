@@ -45,6 +45,31 @@ export function cleanOption(value, maxChars) {
   return cleaned.slice(0, maxChars);
 }
 
+/** @param {string} value */
+const escapeRegExp = (value) => value.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+
+/**
+ * True when `option` uses the address term as a whole word. Vietnamese words
+ * are separated by spaces or punctuation, so a letter-boundary check is enough.
+ * @param {string} option
+ * @param {string} term
+ */
+export function containsTerm(option, term) {
+  const word = term.trim();
+  if (!word) return false;
+  return new RegExp(`(?<![\\p{L}\\p{M}])${escapeRegExp(word)}(?![\\p{L}\\p{M}])`, 'iu').test(option.normalize('NFC'));
+}
+
+/**
+ * Keeps the options that address the recipient correctly: they must use the
+ * agreed call term ("cô", "bác"…) or at least the agreed self term.
+ * @param {string[]} options
+ * @param {{ call: string, self: string }} address
+ */
+export function filterByAddress(options, { call, self }) {
+  return options.filter((option) => containsTerm(option, call.normalize('NFC')) || containsTerm(option, self.normalize('NFC')));
+}
+
 /**
  * @param {string} text  raw model output
  * @param {{ maxOptions: number, maxOptionChars: number }} limits

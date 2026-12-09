@@ -360,7 +360,7 @@ Meta từng thử nút "Write with Meta AI" gợi ý 3 bình luận trên Instag
 
 ### Việc nhỏ nên có từ MVP
 
-- **Phím tắt** mở khung ✨ (ví dụ Alt+G) qua `commands` trong manifest.
+- **Phím tắt** mở khung ✨ (ví dụ Alt+Q) qua `commands` trong manifest.
 - **Phản hồi không cần analytics:** nút 👍/👎 cạnh mỗi phương án, chỉ lưu trên máy để người dùng xuất ra gửi góp ý nếu muốn; link form góp ý trong trang cài đặt.
 - **API key lưu dạng chữ thường** trong `chrome.storage.local`: extension khác không đọc được, nhưng ai dùng chung máy thì đọc được. Ghi rõ trong trang cài đặt và có nút xóa key.
 

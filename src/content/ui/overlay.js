@@ -26,6 +26,10 @@ export function createOverlay(doc, { css, zIndex }) {
       if (dark) host.setAttribute('data-theme', 'dark');
       else host.removeAttribute('data-theme');
     },
+    /** @param {string} id  a theme id from src/shared/themes.js */
+    setStyle(id) {
+      host.setAttribute('data-style', id);
+    },
     destroy() {
       host.remove();
     },
